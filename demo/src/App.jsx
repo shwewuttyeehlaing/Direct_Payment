@@ -1,0 +1,114 @@
+import { createContext, useContext, useRef, useState } from 'react'
+import { Navigate, Route, Routes } from 'react-router-dom'
+import Layout from './components/Layout'
+import DemoLogin from './pages/DemoLogin'
+import MainMenu from './pages/MainMenu'
+import NewRequest from './pages/NewRequest'
+import MyRequests from './pages/MyRequests'
+import Approvals from './pages/Approvals'
+import RequestDetail from './pages/RequestDetail'
+import HowItWorks from './pages/HowItWorks'
+import SampleRoutes from './pages/SampleRoutes'
+import { USERS, routeFor, loadRequests, nextFormId, resetRequests, saveRequests, loadDrafts, saveDrafts, amountInWords } from './data'
+
+const Ctx = createContext(null)
+export const useDemo = () => useContext(Ctx)
+
+export default function App() {
+  const [user, setUser] = useState(() => {
+    try { return USERS.find((u) => u.id === sessionStorage.getItem('dp-demo-user')) || null } catch { return null }
+  })
+  const [requests, setRequests] = useState(loadRequests)
+  // the ref always holds the latest list, so several submits in a row (drafts) each get their own form number
+  const reqRef = useRef(requests)
+  const update = (fn) => { const next = fn(reqRef.current); reqRef.current = next; saveRequests(next); setRequests(next) }
+
+  const [drafts, setDrafts] = useState(loadDrafts)
+  const draftRef = useRef(drafts)
+  const updateDrafts = (fn) => { const next = fn(draftRef.current); draftRef.current = next; saveDrafts(next); setDrafts(next) }
+  // draft = { draftId, form (fields + file names), aiCheck?, savedAt, requesterId }; files are on the server under draftId
+  const saveDraft = (d) => updateDrafts((list) => [{ ...d, requesterId: user.id, savedAt: new Date().toISOString() },
+    ...list.filter((x) => x.draftId !== d.draftId)])
+  const deleteDraft = (draftId, { keepFiles } = {}) => {
+    updateDrafts((list) => list.filter((x) => x.draftId !== draftId))
+    if (!keepFiles) fetch(`/api/files/${encodeURIComponent(draftId)}`, { method: 'DELETE' }).catch(() => {})
+  }
+  // submit one saved draft: new form number, files move to it, draft removed
+  const submitDraft = async (d) => {
+    const created = submit({ ...d.form, amount: Number(d.form.amount), amountText: amountInWords(d.form.amount, d.form.currency),
+      ...(d.aiCheck && { aiCheck: d.aiCheck }) })
+    let filesOk = false
+    try {
+      const res = await fetch(`/api/files/${encodeURIComponent(d.draftId)}/move/${encodeURIComponent(created.formId)}`, { method: 'POST' })
+      filesOk = res.ok
+    } catch { /* files stay with the draft id */ }
+    if (filesOk) patchRequest(created.formId, { filesSaved: true })
+    deleteDraft(d.draftId, { keepFiles: !filesOk })
+    return { created, filesOk }
+  }
+
+  const signIn = (u) => { setUser(u); try { sessionStorage.setItem('dp-demo-user', u.id) } catch { /* ignore */ } }
+  const signOut = () => { setUser(null); try { sessionStorage.removeItem('dp-demo-user') } catch { /* ignore */ } }
+
+  // Submit a new request: number it, build its route, first step waits.
+  const submit = (form) => {
+    const now = new Date().toISOString()
+    let created
+    update((list) => {
+      const formId = nextFormId(form.kind, form.branch, list)
+      const route = routeFor(form)
+      const steps = route.steps.map((s, i) => ({ ...s, status: i === 0 ? 'PENDING' : 'WAITING', assignedAt: i === 0 ? now : null }))
+      created = { ...form, formId, status: 'IN_APPROVAL', submittedAt: now, steps, tier: route.tier || null, routeSource: route.source,
+        requesterId: user.id, requesterName: form.requesterName, requesterEmail: user.email,
+        history: [{ action: 'Submitted', by: form.requesterName, at: now }] }
+      return [created, ...list]
+    })
+    return created
+  }
+
+  // Approve / reject the pending step. Cashier approving = PAID.
+  const decide = (formId, approve, comment) => update((list) => list.map((r) => {
+    if (r.formId !== formId) return r
+    const now = new Date().toISOString()
+    const i = r.steps.findIndex((s) => s.status === 'PENDING')
+    if (i < 0) return r
+    const steps = r.steps.map((s, k) => {
+      if (k === i) return { ...s, status: approve ? 'APPROVED' : 'REJECTED', actedAt: now, comment: comment || null }
+      if (approve && k === i + 1) return { ...s, status: 'PENDING', assignedAt: now }
+      return s
+    })
+    const last = i === r.steps.length - 1
+    const status = !approve ? 'REJECTED' : last ? 'PAID' : 'IN_APPROVAL'
+    const step = r.steps[i]
+    const action = !approve ? 'Rejected' : last ? 'Paid' : 'Approved'
+    return { ...r, steps, status, history: [...r.history, { action, by: `${step.approverName} (${step.role})`, at: now, comment }] }
+  }))
+
+  // small changes to one request (AI check result, files saved, ...)
+  const patchRequest = (formId, patch) => update((list) => list.map((r) => (r.formId === formId ? { ...r, ...patch } : r)))
+
+  const reset = () => { const list = resetRequests(); reqRef.current = list; setRequests(list); draftRef.current = []; setDrafts([]) }
+
+  if (!user) return <DemoLogin onPick={signIn} />
+
+  const home = user.isApprover ? '/inbox' : '/new'
+  return (
+    <Ctx.Provider value={{ user, requests, submit, decide, patchRequest, reset, signOut,
+      drafts: drafts.filter((d) => d.requesterId === user.id), saveDraft, deleteDraft, submitDraft }}>
+      <Routes>
+        <Route path="/menu" element={<MainMenu />} />
+        <Route element={<Layout />}>
+          <Route path="/new" element={user.isRequester ? <NewRequest /> : <Navigate to={home} replace />} />
+          <Route path="/mine" element={user.isRequester ? <MyRequests /> : <Navigate to={home} replace />} />
+          <Route path="/drafts" element={<Navigate to={user.isRequester ? '/new' : home} replace />} />
+          <Route path="/inbox" element={user.isApprover ? <Approvals /> : <Navigate to={home} replace />} />
+          <Route path="/all" element={<MyRequests all />} />
+          <Route path="/how" element={<HowItWorks />} />
+          <Route path="/routes" element={<SampleRoutes />} />
+          <Route path="/requests/:formId" element={<RequestDetail />} />
+          <Route path="*" element={<Navigate to="/menu" replace />} />
+        </Route>
+      </Routes>
+    </Ctx.Provider>
+  )
+}

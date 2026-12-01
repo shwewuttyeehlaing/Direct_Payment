@@ -1,0 +1,22 @@
+# Secrets: the Claude API key lives only in demo/.env
+.env
+.env.*
+!.env.example
+
+# Installed packages and build output
+node_modules/
+dist/
+
+# Files uploaded in the demo (may be real invoices)
+demo/uploads/
+
+# Real company files: kept on this PC only (decided 01-Dec-26)
+invoices/
+master doc/
+
+# Editor / OS clutter
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

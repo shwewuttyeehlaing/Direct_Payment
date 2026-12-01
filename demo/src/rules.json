@@ -1,0 +1,8415 @@
+{
+ "source": "SharePoint export 25-Nov-26",
+ "tiers": {
+  "MMK": {
+   "T1": 500000,
+   "T2": 2000000,
+   "T3": 15000000,
+   "T4": 50000000,
+   "T5": 250000000,
+   "T6": 250000000
+  },
+  "USD": {
+   "T1": 104,
+   "T2": 417,
+   "T3": 3125,
+   "T4": 10417,
+   "T5": 52083,
+   "T6": 52083
+  },
+  "THB": {
+   "T1": 3505,
+   "T2": 14021,
+   "T3": 105160,
+   "T4": 350533,
+   "T5": 1752664,
+   "T6": 1752664
+  }
+ },
+ "approvers": {
+  "1": {
+   "name": "Hlaing Min",
+   "temp": ""
+  },
+  "2": {
+   "name": "Zaw Min Latt",
+   "temp": ""
+  },
+  "3": {
+   "name": "Ronald Lee",
+   "temp": ""
+  },
+  "5": {
+   "name": "Kyaw Thu Soe",
+   "temp": ""
+  },
+  "6": {
+   "name": "Khin Moe Pa Pa Shwe",
+   "temp": ""
+  },
+  "7": {
+   "name": "Paelin Chen",
+   "temp": ""
+  },
+  "8": {
+   "name": "Kyaw Zayar Myint",
+   "temp": ""
+  },
+  "9": {
+   "name": "Pyae Soe Wai",
+   "temp": ""
+  },
+  "10": {
+   "name": "Zun Pwint Ngon Htwe",
+   "temp": ""
+  },
+  "11": {
+   "name": "Khine Su Yee",
+   "temp": ""
+  },
+  "12": {
+   "name": "Ko Min Min",
+   "temp": ""
+  },
+  "13": {
+   "name": "Theingi Aung",
+   "temp": ""
+  },
+  "14": {
+   "name": "Aung Ye Myat Moe",
+   "temp": ""
+  },
+  "15": {
+   "name": "Nan Yin Yin Hmwe",
+   "temp": ""
+  },
+  "16": {
+   "name": "Aye Thandar Myo",
+   "temp": ""
+  },
+  "17": {
+   "name": "Aung Pyae Phyo",
+   "temp": ""
+  },
+  "18": {
+   "name": "Yoon Hme Hme Kyaw",
+   "temp": ""
+  },
+  "19": {
+   "name": "Phyu Phyu Thein",
+   "temp": ""
+  },
+  "20": {
+   "name": "Pyae Phyo Latt",
+   "temp": ""
+  },
+  "21": {
+   "name": "Wai Mar",
+   "temp": ""
+  },
+  "22": {
+   "name": "Myat Noe Eain",
+   "temp": ""
+  },
+  "23": {
+   "name": "Wai Moe Aung",
+   "temp": ""
+  },
+  "24": {
+   "name": "Yin Yin Phyo",
+   "temp": ""
+  },
+  "25": {
+   "name": "Soung Thazin Tun",
+   "temp": ""
+  },
+  "26": {
+   "name": "Zin Wan Ko Ko",
+   "temp": ""
+  },
+  "27": {
+   "name": "Pyae Phyo Aung",
+   "temp": ""
+  },
+  "28": {
+   "name": "Soe Moe Khine",
+   "temp": ""
+  },
+  "29": {
+   "name": "Myat Cherry Khaing",
+   "temp": ""
+  },
+  "30": {
+   "name": "Khin Myo Zin",
+   "temp": ""
+  },
+  "31": {
+   "name": "Ei Zar Zar Mon",
+   "temp": ""
+  },
+  "32": {
+   "name": "Zin Thet Nwe",
+   "temp": ""
+  },
+  "33": {
+   "name": "Han Htun Win",
+   "temp": ""
+  },
+  "34": {
+   "name": "Moe Thidar Soe",
+   "temp": ""
+  },
+  "35": {
+   "name": "Pan Ei Phyu",
+   "temp": ""
+  },
+  "36": {
+   "name": "Lin Lin Soe",
+   "temp": ""
+  },
+  "37": {
+   "name": "Myo Myo Kyaw",
+   "temp": ""
+  },
+  "38": {
+   "name": "Aye Thitsar",
+   "temp": "Lin Lin Soe"
+  },
+  "39": {
+   "name": "Aye Aye Htun",
+   "temp": ""
+  },
+  "41": {
+   "name": "Ei Ei Thwe",
+   "temp": ""
+  },
+  "43": {
+   "name": "Sundaram pk",
+   "temp": ""
+  },
+  "44": {
+   "name": "Ni Ni Aung",
+   "temp": ""
+  },
+  "49": {
+   "name": "Thura Than",
+   "temp": ""
+  },
+  "50": {
+   "name": "Pwint Lann Htet Htet Swe",
+   "temp": ""
+  },
+  "51": {
+   "name": "Aye Aye Myat",
+   "temp": ""
+  },
+  "52": {
+   "name": "Thin Myat Naing",
+   "temp": ""
+  },
+  "53": {
+   "name": "Jarunee Angkurat",
+   "temp": ""
+  },
+  "54": {
+   "name": "Khin Dali Theinhan",
+   "temp": ""
+  },
+  "55": {
+   "name": "Thuzar Tun",
+   "temp": ""
+  },
+  "56": {
+   "name": "Kyaw Min Tun",
+   "temp": ""
+  },
+  "57": {
+   "name": "Yadanar Hninsi",
+   "temp": ""
+  },
+  "58": {
+   "name": "Kyaw Zin Min",
+   "temp": ""
+  },
+  "59": {
+   "name": "Sai Zin Hlaing",
+   "temp": ""
+  },
+  "60": {
+   "name": "Myat Nyein Su",
+   "temp": ""
+  },
+  "61": {
+   "name": "Phyo Wai Maung",
+   "temp": ""
+  },
+  "62": {
+   "name": "Linn Linn Khine",
+   "temp": ""
+  },
+  "63": {
+   "name": "Moe Moe Khine",
+   "temp": ""
+  },
+  "64": {
+   "name": "Yan Naung Soe",
+   "temp": ""
+  },
+  "65": {
+   "name": "Cho Nwe Myint",
+   "temp": ""
+  },
+  "66": {
+   "name": "Naing Linn Htet",
+   "temp": ""
+  },
+  "67": {
+   "name": "Nay Chi Htin",
+   "temp": ""
+  },
+  "68": {
+   "name": "Aye Myint Oo",
+   "temp": ""
+  },
+  "69": {
+   "name": "Zaw Zaw Naing",
+   "temp": ""
+  },
+  "70": {
+   "name": "San San Aung",
+   "temp": ""
+  },
+  "71": {
+   "name": "Kong Mun Keen",
+   "temp": "Paelin Chen"
+  },
+  "72": {
+   "name": "Win Pa Pa Soe",
+   "temp": "San San Aung"
+  },
+  "73": {
+   "name": "Aung Naing Win",
+   "temp": ""
+  },
+  "74": {
+   "name": "Dr.Myatthu Mynn",
+   "temp": ""
+  },
+  "75": {
+   "name": "Ye Htut Oo",
+   "temp": ""
+  },
+  "76": {
+   "name": "Ye Wint Phyo",
+   "temp": ""
+  },
+  "77": {
+   "name": "Khin Thandar Tun",
+   "temp": ""
+  },
+  "78": {
+   "name": "Zar Chi Oo",
+   "temp": ""
+  },
+  "79": {
+   "name": "Aung Khant Kyaw",
+   "temp": ""
+  },
+  "80": {
+   "name": "Phyo Min Ko",
+   "temp": ""
+  },
+  "81": {
+   "name": "Mo Mo Phone Maw",
+   "temp": ""
+  },
+  "82": {
+   "name": "Zin Mar Phyu",
+   "temp": ""
+  },
+  "83": {
+   "name": "Win Thida",
+   "temp": ""
+  },
+  "85": {
+   "name": "Yu Wah Oo",
+   "temp": ""
+  },
+  "86": {
+   "name": "Htet Htet Lwin",
+   "temp": ""
+  },
+  "87": {
+   "name": "Tin Mg Htwe",
+   "temp": ""
+  },
+  "88": {
+   "name": "Han Yin Aye",
+   "temp": ""
+  },
+  "89": {
+   "name": "Myo Thiha",
+   "temp": ""
+  },
+  "90": {
+   "name": "Ye Min Oo",
+   "temp": ""
+  },
+  "91": {
+   "name": "Cho Cho Khine",
+   "temp": ""
+  },
+  "93": {
+   "name": "Thinzar",
+   "temp": ""
+  },
+  "94": {
+   "name": "Min Soe Moe Naung",
+   "temp": ""
+  },
+  "95": {
+   "name": "Tin Tun Aung",
+   "temp": ""
+  },
+  "96": {
+   "name": "Kay Thari",
+   "temp": "Khin Thandar Tun"
+  },
+  "98": {
+   "name": "XENIYA BELAYA",
+   "temp": ""
+  },
+  "99": {
+   "name": "Aye Aye Aung",
+   "temp": ""
+  },
+  "100": {
+   "name": "Zar Lwin Moe",
+   "temp": ""
+  },
+  "101": {
+   "name": "Hnin Nwe Aung",
+   "temp": ""
+  },
+  "102": {
+   "name": "PANN EI HNIN SI",
+   "temp": ""
+  },
+  "103": {
+   "name": "Thet Htar Swe",
+   "temp": ""
+  },
+  "104": {
+   "name": "Htet Oo Thar",
+   "temp": ""
+  },
+  "105": {
+   "name": "Khaing Lin",
+   "temp": ""
+  },
+  "106": {
+   "name": "account",
+   "temp": ""
+  },
+  "107": {
+   "name": "Ni Ni Win",
+   "temp": ""
+  },
+  "108": {
+   "name": "Swe Hlaing Oo",
+   "temp": ""
+  },
+  "109": {
+   "name": "Yunn Kyi Pyar",
+   "temp": ""
+  },
+  "110": {
+   "name": "Su Sandy Linn",
+   "temp": ""
+  },
+  "111": {
+   "name": "Kay Khaing Htun",
+   "temp": ""
+  },
+  "112": {
+   "name": "Yadanar Kyaw",
+   "temp": ""
+  },
+  "113": {
+   "name": "Yu Khat Mar",
+   "temp": ""
+  },
+  "114": {
+   "name": "Moe Sandar",
+   "temp": ""
+  },
+  "115": {
+   "name": "Yan Naing",
+   "temp": ""
+  },
+  "116": {
+   "name": "Khin Moe Moe Aung",
+   "temp": ""
+  },
+  "117": {
+   "name": "Hnin Wutt Yi",
+   "temp": ""
+  },
+  "118": {
+   "name": "Khaing Zar Lin",
+   "temp": ""
+  },
+  "119": {
+   "name": "Hnin Nwe Nwe Win",
+   "temp": ""
+  },
+  "120": {
+   "name": "Honey Htwe",
+   "temp": ""
+  },
+  "121": {
+   "name": "Saung Zin Zin Wan",
+   "temp": ""
+  },
+  "122": {
+   "name": "Thi Thi Han",
+   "temp": ""
+  },
+  "123": {
+   "name": "Thandar Htet",
+   "temp": ""
+  },
+  "124": {
+   "name": "Shwe Sin Myint Hlaing",
+   "temp": ""
+  },
+  "125": {
+   "name": "Yu Yu Win",
+   "temp": ""
+  },
+  "126": {
+   "name": "Ei Cho The",
+   "temp": ""
+  },
+  "127": {
+   "name": "Lwin Lwin Oo",
+   "temp": ""
+  },
+  "128": {
+   "name": "Thi Thi Saing",
+   "temp": ""
+  },
+  "129": {
+   "name": "Myo Min Htet",
+   "temp": ""
+  },
+  "130": {
+   "name": "Win Pa Pa Tun",
+   "temp": ""
+  },
+  "131": {
+   "name": "Ei Ei Phyu",
+   "temp": ""
+  },
+  "132": {
+   "name": "Hnin Yee Thein",
+   "temp": ""
+  },
+  "133": {
+   "name": "Kyaw Min Aung",
+   "temp": ""
+  },
+  "134": {
+   "name": "Thae Ma Ma Soe",
+   "temp": ""
+  },
+  "135": {
+   "name": "THIN YU MON",
+   "temp": ""
+  },
+  "136": {
+   "name": "Wine Eaindra Kyaing",
+   "temp": ""
+  },
+  "137": {
+   "name": "Wunna Tun",
+   "temp": ""
+  },
+  "138": {
+   "name": "Min Hein Kyaw",
+   "temp": ""
+  },
+  "139": {
+   "name": "Soe Thura",
+   "temp": ""
+  },
+  "140": {
+   "name": "Thinzar Tun",
+   "temp": ""
+  },
+  "141": {
+   "name": "Aye Kyi Pyone",
+   "temp": ""
+  },
+  "142": {
+   "name": "Mi Yin Yin Htwe",
+   "temp": ""
+  },
+  "143": {
+   "name": "Cherry Myo",
+   "temp": ""
+  }
+ },
+ "supportingHO": {
+  "Admin Expense|PG|": {
+   "T1": {
+    "dpt": "38",
+    "mgt": "",
+    "acc": "120",
+    "fin": "99"
+   },
+   "T2": {
+    "dpt": "38",
+    "mgt": "",
+    "acc": "120",
+    "fin": "99"
+   },
+   "T3": {
+    "dpt": "87",
+    "mgt": "",
+    "acc": "120",
+    "fin": "39"
+   },
+   "T4": {
+    "dpt": "87",
+    "mgt": "2",
+    "acc": "120",
+    "fin": "41"
+   },
+   "T5": {
+    "dpt": "87",
+    "mgt": "2",
+    "acc": "120",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "87",
+    "mgt": "2",
+    "acc": "120",
+    "fin": "3"
+   }
+  },
+  "Admin Expense|PDG|": {
+   "T1": {
+    "dpt": "38",
+    "mgt": "",
+    "acc": "114",
+    "fin": "99"
+   },
+   "T2": {
+    "dpt": "38",
+    "mgt": "",
+    "acc": "114",
+    "fin": "99"
+   },
+   "T3": {
+    "dpt": "87",
+    "mgt": "",
+    "acc": "114",
+    "fin": "39"
+   },
+   "T4": {
+    "dpt": "87",
+    "mgt": "2",
+    "acc": "114",
+    "fin": "41"
+   },
+   "T5": {
+    "dpt": "87",
+    "mgt": "2",
+    "acc": "114",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "87",
+    "mgt": "2",
+    "acc": "114",
+    "fin": "3"
+   }
+  },
+  "Export Payment|PG|Warehouse": {
+   "T1": {
+    "dpt": "11",
+    "mgt": "12",
+    "acc": "",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "11",
+    "mgt": "12",
+    "acc": "",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "11",
+    "mgt": "12",
+    "acc": "",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "11",
+    "mgt": "12",
+    "acc": "",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "11",
+    "mgt": "12",
+    "acc": "",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "11",
+    "mgt": "12",
+    "acc": "",
+    "fin": "3"
+   }
+  },
+  "Export Payment|PG|Finance": {
+   "T1": {
+    "dpt": "12",
+    "mgt": "",
+    "acc": "",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "12",
+    "mgt": "",
+    "acc": "",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "12",
+    "mgt": "",
+    "acc": "",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "12",
+    "mgt": "",
+    "acc": "",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "12",
+    "mgt": "",
+    "acc": "",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "12",
+    "mgt": "",
+    "acc": "",
+    "fin": "3"
+   }
+  },
+  "HR Expense (C&B)|PG|": {
+   "T1": {
+    "dpt": "6",
+    "mgt": "",
+    "acc": "107",
+    "fin": "99"
+   },
+   "T2": {
+    "dpt": "6",
+    "mgt": "",
+    "acc": "107",
+    "fin": "99"
+   },
+   "T3": {
+    "dpt": "7",
+    "mgt": "",
+    "acc": "107",
+    "fin": "39"
+   },
+   "T4": {
+    "dpt": "7",
+    "mgt": "2",
+    "acc": "107",
+    "fin": "41"
+   },
+   "T5": {
+    "dpt": "7",
+    "mgt": "2",
+    "acc": "107",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "7",
+    "mgt": "2",
+    "acc": "107",
+    "fin": "3"
+   }
+  },
+  "HR Expense (C&B)|PDG|": {
+   "T1": {
+    "dpt": "6",
+    "mgt": "",
+    "acc": "121",
+    "fin": "99"
+   },
+   "T2": {
+    "dpt": "6",
+    "mgt": "",
+    "acc": "121",
+    "fin": "99"
+   },
+   "T3": {
+    "dpt": "7",
+    "mgt": "",
+    "acc": "121",
+    "fin": "39"
+   },
+   "T4": {
+    "dpt": "7",
+    "mgt": "2",
+    "acc": "121",
+    "fin": "41"
+   },
+   "T5": {
+    "dpt": "7",
+    "mgt": "2",
+    "acc": "121",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "7",
+    "mgt": "2",
+    "acc": "121",
+    "fin": "3"
+   }
+  },
+  "HR Expense (Recruitment & Training)|PG|": {
+   "T1": {
+    "dpt": "8",
+    "mgt": "",
+    "acc": "107",
+    "fin": "99"
+   },
+   "T2": {
+    "dpt": "8",
+    "mgt": "",
+    "acc": "107",
+    "fin": "99"
+   },
+   "T3": {
+    "dpt": "7",
+    "mgt": "",
+    "acc": "107",
+    "fin": "39"
+   },
+   "T4": {
+    "dpt": "7",
+    "mgt": "2",
+    "acc": "107",
+    "fin": "41"
+   },
+   "T5": {
+    "dpt": "7",
+    "mgt": "2",
+    "acc": "107",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "7",
+    "mgt": "2",
+    "acc": "107",
+    "fin": "3"
+   }
+  },
+  "HR Expense (Recruitment & Training)|PDG|": {
+   "T1": {
+    "dpt": "8",
+    "mgt": "",
+    "acc": "121",
+    "fin": "99"
+   },
+   "T2": {
+    "dpt": "8",
+    "mgt": "",
+    "acc": "121",
+    "fin": "99"
+   },
+   "T3": {
+    "dpt": "7",
+    "mgt": "",
+    "acc": "121",
+    "fin": "39"
+   },
+   "T4": {
+    "dpt": "7",
+    "mgt": "2",
+    "acc": "121",
+    "fin": "41"
+   },
+   "T5": {
+    "dpt": "7",
+    "mgt": "2",
+    "acc": "121",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "7",
+    "mgt": "2",
+    "acc": "121",
+    "fin": "3"
+   }
+  },
+  "IT Expense (ERP)|PG|": {
+   "T1": {
+    "dpt": "49",
+    "mgt": "",
+    "acc": "120",
+    "fin": "99"
+   },
+   "T2": {
+    "dpt": "49",
+    "mgt": "",
+    "acc": "120",
+    "fin": "99"
+   },
+   "T3": {
+    "dpt": "10",
+    "mgt": "",
+    "acc": "120",
+    "fin": "39"
+   },
+   "T4": {
+    "dpt": "10",
+    "mgt": "2",
+    "acc": "120",
+    "fin": "41"
+   },
+   "T5": {
+    "dpt": "10",
+    "mgt": "2",
+    "acc": "120",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "10",
+    "mgt": "2",
+    "acc": "120",
+    "fin": "3"
+   }
+  },
+  "IT Expense (ERP)|PDG|": {
+   "T1": {
+    "dpt": "49",
+    "mgt": "",
+    "acc": "121",
+    "fin": "99"
+   },
+   "T2": {
+    "dpt": "49",
+    "mgt": "",
+    "acc": "121",
+    "fin": "99"
+   },
+   "T3": {
+    "dpt": "10",
+    "mgt": "",
+    "acc": "121",
+    "fin": "39"
+   },
+   "T4": {
+    "dpt": "10",
+    "mgt": "2",
+    "acc": "121",
+    "fin": "41"
+   },
+   "T5": {
+    "dpt": "10",
+    "mgt": "2",
+    "acc": "121",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "10",
+    "mgt": "2",
+    "acc": "121",
+    "fin": "3"
+   }
+  },
+  "IT Expense (Hardware)|PG|": {
+   "T1": {
+    "dpt": "10",
+    "mgt": "",
+    "acc": "120",
+    "fin": "99"
+   },
+   "T2": {
+    "dpt": "10",
+    "mgt": "",
+    "acc": "120",
+    "fin": "99"
+   },
+   "T3": {
+    "dpt": "10",
+    "mgt": "",
+    "acc": "120",
+    "fin": "39"
+   },
+   "T4": {
+    "dpt": "10",
+    "mgt": "2",
+    "acc": "120",
+    "fin": "41"
+   },
+   "T5": {
+    "dpt": "10",
+    "mgt": "2",
+    "acc": "120",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "10",
+    "mgt": "2",
+    "acc": "120",
+    "fin": "3"
+   }
+  },
+  "IT Expense (Hardware)|PDG|": {
+   "T1": {
+    "dpt": "10",
+    "mgt": "",
+    "acc": "121",
+    "fin": "99"
+   },
+   "T2": {
+    "dpt": "10",
+    "mgt": "",
+    "acc": "121",
+    "fin": "99"
+   },
+   "T3": {
+    "dpt": "10",
+    "mgt": "",
+    "acc": "121",
+    "fin": "39"
+   },
+   "T4": {
+    "dpt": "10",
+    "mgt": "2",
+    "acc": "121",
+    "fin": "41"
+   },
+   "T5": {
+    "dpt": "10",
+    "mgt": "2",
+    "acc": "121",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "10",
+    "mgt": "2",
+    "acc": "121",
+    "fin": "3"
+   }
+  },
+  "Order Management (OM) Expense|PG|": {
+   "T1": {
+    "dpt": "13",
+    "mgt": "",
+    "acc": "120",
+    "fin": "99"
+   },
+   "T2": {
+    "dpt": "13",
+    "mgt": "",
+    "acc": "120",
+    "fin": "99"
+   },
+   "T3": {
+    "dpt": "13",
+    "mgt": "",
+    "acc": "120",
+    "fin": "39"
+   },
+   "T4": {
+    "dpt": "13",
+    "mgt": "2",
+    "acc": "120",
+    "fin": "41"
+   },
+   "T5": {
+    "dpt": "13",
+    "mgt": "2",
+    "acc": "120",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "13",
+    "mgt": "2",
+    "acc": "120",
+    "fin": "3"
+   }
+  },
+  "Order Management (OM) Expense|PDG|": {
+   "T1": {
+    "dpt": "13",
+    "mgt": "",
+    "acc": "114",
+    "fin": "99"
+   },
+   "T2": {
+    "dpt": "13",
+    "mgt": "",
+    "acc": "114",
+    "fin": "99"
+   },
+   "T3": {
+    "dpt": "13",
+    "mgt": "",
+    "acc": "114",
+    "fin": "39"
+   },
+   "T4": {
+    "dpt": "13",
+    "mgt": "2",
+    "acc": "114",
+    "fin": "41"
+   },
+   "T5": {
+    "dpt": "13",
+    "mgt": "2",
+    "acc": "114",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "13",
+    "mgt": "2",
+    "acc": "114",
+    "fin": "3"
+   }
+  },
+  "RA Expense|PG|": {
+   "T1": {
+    "dpt": "101",
+    "mgt": "",
+    "acc": "122",
+    "fin": "99"
+   },
+   "T2": {
+    "dpt": "101",
+    "mgt": "",
+    "acc": "122",
+    "fin": "99"
+   },
+   "T3": {
+    "dpt": "101",
+    "mgt": "2",
+    "acc": "122",
+    "fin": "39"
+   },
+   "T4": {
+    "dpt": "101",
+    "mgt": "2",
+    "acc": "122",
+    "fin": "41"
+   },
+   "T5": {
+    "dpt": "101",
+    "mgt": "2",
+    "acc": "122",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "101",
+    "mgt": "2",
+    "acc": "122",
+    "fin": "3"
+   }
+  },
+  "WH & Logistic Expense|PG|": {
+   "T1": {
+    "dpt": "44",
+    "mgt": "",
+    "acc": "109",
+    "fin": "99"
+   },
+   "T2": {
+    "dpt": "44",
+    "mgt": "",
+    "acc": "109",
+    "fin": "99"
+   },
+   "T3": {
+    "dpt": "44",
+    "mgt": "",
+    "acc": "109",
+    "fin": "39"
+   },
+   "T4": {
+    "dpt": "44",
+    "mgt": "2",
+    "acc": "109",
+    "fin": "41"
+   },
+   "T5": {
+    "dpt": "44",
+    "mgt": "2",
+    "acc": "109",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "44",
+    "mgt": "2",
+    "acc": "109",
+    "fin": "3"
+   }
+  },
+  "WH & Logistic Expense|PDG|": {
+   "T1": {
+    "dpt": "44",
+    "mgt": "",
+    "acc": "114",
+    "fin": "99"
+   },
+   "T2": {
+    "dpt": "44",
+    "mgt": "",
+    "acc": "114",
+    "fin": "99"
+   },
+   "T3": {
+    "dpt": "44",
+    "mgt": "",
+    "acc": "114",
+    "fin": "39"
+   },
+   "T4": {
+    "dpt": "44",
+    "mgt": "2",
+    "acc": "114",
+    "fin": "41"
+   },
+   "T5": {
+    "dpt": "44",
+    "mgt": "2",
+    "acc": "114",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "44",
+    "mgt": "2",
+    "acc": "114",
+    "fin": "3"
+   }
+  },
+  "Admin Expense(Branches Operation)|PDG|": {
+   "T1": {
+    "dpt": "78",
+    "mgt": "",
+    "acc": "",
+    "fin": "99"
+   },
+   "T2": {
+    "dpt": "78",
+    "mgt": "",
+    "acc": "",
+    "fin": "99"
+   },
+   "T3": {
+    "dpt": "87",
+    "mgt": "",
+    "acc": "",
+    "fin": "39"
+   },
+   "T4": {
+    "dpt": "87",
+    "mgt": "2",
+    "acc": "",
+    "fin": "41"
+   },
+   "T5": {
+    "dpt": "87",
+    "mgt": "2",
+    "acc": "",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "87",
+    "mgt": "2",
+    "acc": "",
+    "fin": "3"
+   }
+  },
+  "I&E Expense|PG|": {
+   "T1": {
+    "dpt": "101",
+    "mgt": "",
+    "acc": "122",
+    "fin": "99"
+   },
+   "T2": {
+    "dpt": "101",
+    "mgt": "",
+    "acc": "122",
+    "fin": "99"
+   },
+   "T3": {
+    "dpt": "101",
+    "mgt": "",
+    "acc": "122",
+    "fin": "39"
+   },
+   "T4": {
+    "dpt": "101",
+    "mgt": "",
+    "acc": "122",
+    "fin": "41"
+   },
+   "T5": {
+    "dpt": "100",
+    "mgt": "",
+    "acc": "122",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "100",
+    "mgt": "",
+    "acc": "122",
+    "fin": "3"
+   }
+  },
+  "I&E Expense|PDG|": {
+   "T1": {
+    "dpt": "101",
+    "mgt": "",
+    "acc": "127",
+    "fin": "99"
+   },
+   "T2": {
+    "dpt": "101",
+    "mgt": "",
+    "acc": "127",
+    "fin": "99"
+   },
+   "T3": {
+    "dpt": "101",
+    "mgt": "",
+    "acc": "127",
+    "fin": "39"
+   },
+   "T4": {
+    "dpt": "101",
+    "mgt": "",
+    "acc": "127",
+    "fin": "41"
+   },
+   "T5": {
+    "dpt": "100",
+    "mgt": "",
+    "acc": "127",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "100",
+    "mgt": "",
+    "acc": "127",
+    "fin": "3"
+   }
+  }
+ },
+ "supportingBR": {
+  "WH & Logistic Expense|PG|": {
+   "T6": {
+    "dpt": "44",
+    "mgt": "2",
+    "acc": "",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "78",
+    "mgt": "",
+    "acc": "",
+    "fin": "99"
+   },
+   "T5": {
+    "dpt": "44",
+    "mgt": "2",
+    "acc": "",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "78",
+    "mgt": "",
+    "acc": "",
+    "fin": "86"
+   },
+   "T3": {
+    "dpt": "44",
+    "mgt": "",
+    "acc": "",
+    "fin": "39"
+   },
+   "T4": {
+    "dpt": "44",
+    "mgt": "2",
+    "acc": "",
+    "fin": "41"
+   }
+  },
+  "HR Expense|PG|": {
+   "T3": {
+    "dpt": "7",
+    "mgt": "",
+    "acc": "",
+    "fin": "39"
+   },
+   "T2": {
+    "dpt": "6",
+    "mgt": "",
+    "acc": "",
+    "fin": "99"
+   },
+   "T4": {
+    "dpt": "7",
+    "mgt": "2",
+    "acc": "",
+    "fin": "41"
+   },
+   "T5": {
+    "dpt": "7",
+    "mgt": "2",
+    "acc": "",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "6",
+    "mgt": "",
+    "acc": "",
+    "fin": "99"
+   },
+   "T6": {
+    "dpt": "7",
+    "mgt": "2",
+    "acc": "",
+    "fin": "3"
+   }
+  },
+  "I&E Expense|PG|": {
+   "T6": {
+    "dpt": "100",
+    "mgt": "2",
+    "acc": "",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "101",
+    "mgt": "2",
+    "acc": "",
+    "fin": "41"
+   },
+   "T1": {
+    "dpt": "101",
+    "mgt": "",
+    "acc": "",
+    "fin": "99"
+   },
+   "T2": {
+    "dpt": "101",
+    "mgt": "",
+    "acc": "",
+    "fin": "99"
+   },
+   "T5": {
+    "dpt": "100",
+    "mgt": "2",
+    "acc": "",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "101",
+    "mgt": "2",
+    "acc": "",
+    "fin": "39"
+   }
+  },
+  "IT Expense (Hardware)|PG|": {
+   "T2": {
+    "dpt": "10",
+    "mgt": "",
+    "acc": "",
+    "fin": "99"
+   },
+   "T1": {
+    "dpt": "10",
+    "mgt": "",
+    "acc": "",
+    "fin": "99"
+   },
+   "T4": {
+    "dpt": "10",
+    "mgt": "2",
+    "acc": "",
+    "fin": "41"
+   },
+   "T3": {
+    "dpt": "10",
+    "mgt": "",
+    "acc": "",
+    "fin": "39"
+   },
+   "T6": {
+    "dpt": "10",
+    "mgt": "2",
+    "acc": "",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "10",
+    "mgt": "2",
+    "acc": "",
+    "fin": "3"
+   }
+  },
+  "Admin Expense|PG|": {
+   "T5": {
+    "dpt": "87",
+    "mgt": "2",
+    "acc": "",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "78",
+    "mgt": "",
+    "acc": "",
+    "fin": "99"
+   },
+   "T6": {
+    "dpt": "87",
+    "mgt": "2",
+    "acc": "",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "87",
+    "mgt": "2",
+    "acc": "",
+    "fin": "41"
+   },
+   "T1": {
+    "dpt": "78",
+    "mgt": "",
+    "acc": "",
+    "fin": "86"
+   },
+   "T3": {
+    "dpt": "87",
+    "mgt": "",
+    "acc": "",
+    "fin": "39"
+   }
+  },
+  "IT Expense (ERP)|PG|": {
+   "T2": {
+    "dpt": "49",
+    "mgt": "",
+    "acc": "",
+    "fin": "99"
+   },
+   "T1": {
+    "dpt": "49",
+    "mgt": "",
+    "acc": "",
+    "fin": "99"
+   },
+   "T6": {
+    "dpt": "10",
+    "mgt": "2",
+    "acc": "",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "10",
+    "mgt": "2",
+    "acc": "",
+    "fin": "41"
+   },
+   "T3": {
+    "dpt": "10",
+    "mgt": "",
+    "acc": "",
+    "fin": "39"
+   },
+   "T5": {
+    "dpt": "10",
+    "mgt": "2",
+    "acc": "",
+    "fin": "3"
+   }
+  },
+  "Admin Expense|PDG|": {
+   "T5": {
+    "dpt": "87",
+    "mgt": "2",
+    "acc": "",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "78",
+    "mgt": "",
+    "acc": "",
+    "fin": "99"
+   },
+   "T6": {
+    "dpt": "87",
+    "mgt": "2",
+    "acc": "",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "87",
+    "mgt": "2",
+    "acc": "",
+    "fin": "41"
+   },
+   "T1": {
+    "dpt": "78",
+    "mgt": "",
+    "acc": "",
+    "fin": "86"
+   },
+   "T3": {
+    "dpt": "87",
+    "mgt": "",
+    "acc": "",
+    "fin": "39"
+   }
+  },
+  "IT Expense (Hardware)|PDG|": {
+   "T1": {
+    "dpt": "10",
+    "mgt": "",
+    "acc": "",
+    "fin": "99"
+   },
+   "T2": {
+    "dpt": "10",
+    "mgt": "",
+    "acc": "",
+    "fin": "99"
+   },
+   "T3": {
+    "dpt": "10",
+    "mgt": "",
+    "acc": "",
+    "fin": "39"
+   },
+   "T4": {
+    "dpt": "10",
+    "mgt": "2",
+    "acc": "",
+    "fin": "41"
+   },
+   "T5": {
+    "dpt": "10",
+    "mgt": "2",
+    "acc": "",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "10",
+    "mgt": "2",
+    "acc": "",
+    "fin": "3"
+   }
+  }
+ },
+ "branchAccount": {
+  "TGU": {
+   "branchName": "Taungoo",
+   "byType": {
+    "Admin Expense": "Ni Ni Win",
+    "IT Expense (Hardware)": "Ni Ni Win",
+    "IT Expense (ERP)": "Ni Ni Win",
+    "WH & Logistic Expense": "Ni Ni Win",
+    "HR Expense": "Ni Ni Win",
+    "Order Management (OM) Expense": "Ni Ni Win"
+   }
+  },
+  "TGI": {
+   "branchName": "Taunggyi",
+   "byType": {
+    "Admin Expense": "Ni Ni Win",
+    "IT Expense (Hardware)": "Ni Ni Win",
+    "IT Expense (ERP)": "Ni Ni Win",
+    "WH & Logistic Expense": "Ni Ni Win",
+    "HR Expense": "Ni Ni Win",
+    "Order Management (OM) Expense": "Ni Ni Win"
+   }
+  },
+  "BGO": {
+   "branchName": "Bago",
+   "byType": {
+    "Admin Expense": "Hnin Wai Wai Phyo",
+    "IT Expense (Hardware)": "Hnin Wai Wai Phyo",
+    "IT Expense (ERP)": "Hnin Wai Wai Phyo",
+    "WH & Logistic Expense": "Hnin Wai Wai Phyo",
+    "HR Expense": "Hnin Wai Wai Phyo",
+    "Order Management (OM) Expense": "Hnin Wai Wai Phyo"
+   }
+  },
+  "NPT": {
+   "branchName": "Naypyitaw",
+   "byType": {
+    "Admin Expense": "Yunn Kyi Pyar",
+    "IT Expense (Hardware)": "Yunn Kyi Pyar",
+    "IT Expense (ERP)": "Yunn Kyi Pyar",
+    "WH & Logistic Expense": "Yunn Kyi Pyar",
+    "HR Expense": "Yunn Kyi Pyar",
+    "Order Management (OM) Expense": "Yunn Kyi Pyar"
+   }
+  },
+  "PTN": {
+   "branchName": "Pathein",
+   "byType": {
+    "Admin Expense": "Htet Htet Lwin",
+    "IT Expense (Hardware)": "Htet Htet Lwin",
+    "IT Expense (ERP)": "Htet Htet Lwin",
+    "WH & Logistic Expense": "Htet Htet Lwin",
+    "HR Expense": "Htet Htet Lwin",
+    "Order Management (OM) Expense": "Htet Htet Lwin"
+   }
+  },
+  "MGW": {
+   "branchName": "Magway",
+   "byType": {
+    "Admin Expense": "Htet Htet Lwin",
+    "IT Expense (Hardware)": "Htet Htet Lwin",
+    "IT Expense (ERP)": "Htet Htet Lwin",
+    "WH & Logistic Expense": "Htet Htet Lwin",
+    "HR Expense": "Htet Htet Lwin",
+    "Order Management (OM) Expense": "Htet Htet Lwin"
+   }
+  }
+ },
+ "marketing": {
+  "PG|Marketing|Aurora|Aurora Preserved Fruits": {
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Danuphyu Daw Saw Yee|Danuphyu Daw Saw Yee": {
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Glamdust|Excel Care": {
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "142",
+    "mgt": "81",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "142",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T1": {
+    "dpt": "142",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   }
+  },
+  "PG|Marketing|Diamond And Sweety|Sweety": {
+   "T1": {
+    "dpt": "60",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "60",
+    "mgt": "81",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "60",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|CMP Fruits Garden|May Kha Lar": {
+   "T1": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T2": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "126",
+    "mgt": "81",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Great Ever Top One|Coffee Cherry": {
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PG|Doca|-|-": {
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "",
+    "fin": "39"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "",
+    "fin": "99"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "",
+    "fin": "99"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "",
+    "fin": "41"
+   }
+  },
+  "PG|Marketing|Gullon|Gullon": {
+   "T2": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T1": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "126",
+    "mgt": "81",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Constellation|Phwer Htwe": {
+   "T6": {
+    "dpt": "126",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "134",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "126",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "134",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "126",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "134",
+    "mgt": "126",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|MDLZ|Halls": {
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T1": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "126",
+    "mgt": "81",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Kellogg's|Pringle": {
+   "T2": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T1": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "126",
+    "mgt": "81",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Maymyo Fresh|Maymyo Fresh": {
+   "T3": {
+    "dpt": "133",
+    "mgt": "62",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "62",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "133",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T1": {
+    "dpt": "133",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "62",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "62",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Htoo Kaung Myat|Pai Snack": {
+   "T1": {
+    "dpt": "88",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T2": {
+    "dpt": "88",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "126",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "88",
+    "mgt": "126",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "126",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "126",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|MDLZ|Oreo": {
+   "T1": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "126",
+    "mgt": "81",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|MDLZ|Clorets": {
+   "T1": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "126",
+    "mgt": "81",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Kellogg's|Kellogg's-Cereal": {
+   "T2": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "126",
+    "mgt": "81",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|MDLZ|Ritz": {
+   "T1": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "126",
+    "mgt": "81",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Merisant|Equal": {
+   "T4": {
+    "dpt": "62",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "133",
+    "mgt": "62",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "62",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "62",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "133",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T1": {
+    "dpt": "133",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   }
+  },
+  "PG|Marketing|O'Ma Ma|O'Ma Ma Rusk": {
+   "T2": {
+    "dpt": "88",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T1": {
+    "dpt": "88",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "88",
+    "mgt": "126",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "126",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "126",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "126",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|MDLZ|Tiger": {
+   "T3": {
+    "dpt": "126",
+    "mgt": "81",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T2": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Nagar Pyan|Nagar Pyan": {
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Nong Shim|NONG SHIM": {
+   "T4": {
+    "dpt": "60",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "116",
+    "mgt": "60",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "116",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "60",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "60",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "116",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   }
+  },
+  "PG|Marketing|Nestrade|Nescafe Gold": {
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   }
+  },
+  "PG|Marketing|O'Ma Ma|O'Ma Ma Bread": {
+   "T2": {
+    "dpt": "88",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "88",
+    "mgt": "126",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "126",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "126",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "88",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "126",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Honesty|Moshi": {
+   "T6": {
+    "dpt": "126",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "126",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "126",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "88",
+    "mgt": "126",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "88",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T1": {
+    "dpt": "88",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   }
+  },
+  "PG|Marketing|P&G|Ariel": {
+   "T2": {
+    "dpt": "142",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "142",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "142",
+    "mgt": "81",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Orion|Orion": {
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|P&G|Head&Shoulder": {
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "142",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T2": {
+    "dpt": "142",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "142",
+    "mgt": "81",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|P&G|Ambi Pur": {
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "142",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "142",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "142",
+    "mgt": "81",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|P&G|Downy": {
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "142",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "142",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "142",
+    "mgt": "81",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|P&G|Olay": {
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "142",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "142",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "142",
+    "mgt": "81",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|P&G|Pantene": {
+   "T2": {
+    "dpt": "142",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "142",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "142",
+    "mgt": "81",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|P&G|Gillette": {
+   "T1": {
+    "dpt": "142",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T2": {
+    "dpt": "142",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "142",
+    "mgt": "81",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Pharma Care|Nature's Way": {
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Pepsico|Cheetos": {
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "126",
+    "mgt": "81",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T1": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   }
+  },
+  "PG|Marketing|P&G|Whispers": {
+   "T2": {
+    "dpt": "142",
+    "mgt": "",
+    "acc": "107",
+    "ar": "",
+    "fin": ""
+   },
+   "T3": {
+    "dpt": "142",
+    "mgt": "81",
+    "acc": "107",
+    "ar": "",
+    "fin": ""
+   },
+   "T1": {
+    "dpt": "142",
+    "mgt": "",
+    "acc": "107",
+    "ar": "",
+    "fin": ""
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|P&G|Oral-B": {
+   "T1": {
+    "dpt": "142",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T2": {
+    "dpt": "142",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "142",
+    "mgt": "81",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Pyar Dee|Pyar Dee": {
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Pepsico|Doritos": {
+   "T3": {
+    "dpt": "126",
+    "mgt": "81",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T1": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Pepsico|LAYS STAX": {
+   "T2": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "126",
+    "mgt": "81",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   }
+  },
+  "PG|Marketing|Vitaspring|Mingalarpar": {
+   "T5": {
+    "dpt": "62",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "62",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "133",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "62",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "133",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "133",
+    "mgt": "62",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Pepsico|Quaker Oat": {
+   "T3": {
+    "dpt": "126",
+    "mgt": "81",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T1": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Yathar Taw Win|May Yee Mon": {
+   "T3": {
+    "dpt": "134",
+    "mgt": "126",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "126",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "134",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "126",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "126",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "134",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   }
+  },
+  "PG|Marketing|Royal Fantastic|Zann": {
+   "T4": {
+    "dpt": "126",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "88",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T1": {
+    "dpt": "88",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "126",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "88",
+    "mgt": "126",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "126",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Omi Snack|Omi": {
+   "T3": {
+    "dpt": "88",
+    "mgt": "126",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "126",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "88",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "126",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "126",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "88",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   }
+  },
+  "PDG|Sponsorship|PDG_ALL(Sponsorship)|PDG_ALL(Sponsorship)": {
+   "T2": {
+    "dpt": "81",
+    "mgt": "",
+    "acc": "111",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "81",
+    "mgt": "",
+    "acc": "111",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "81",
+    "mgt": "",
+    "acc": "111",
+    "ar": "117",
+    "fin": "51"
+   }
+  },
+  "PG|Marketing|TVO|Healthy Chef": {
+   "T1": {
+    "dpt": "60",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "60",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "60",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "60",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "60",
+    "mgt": "81",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "60",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Wai Phyoe Food|Wai Phyoe": {
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Trine|P1": {
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Trine|Mobicorn": {
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Brand's Suntory|Emerging": {
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Calbee|Calbee": {
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|GBA CORPORATION SDN.BHD|FISHERMAN'S FRIEND": {
+   "T2": {
+    "dpt": "88",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "126",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "126",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "126",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "88",
+    "mgt": "126",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "88",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   }
+  },
+  "PG|Marketing|New A1 Family|Ah Phwar Lay": {
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|MPT|WCDMA Sim": {
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Brand's Suntory|MR Sales": {
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Brand's Suntory|GT Sales": {
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Brand's Suntory|Brands": {
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|MPT|Top-up Card": {
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|MPT|E-Top up": {
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|MPT|Beautiful Sim": {
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|BARRY CALLEBAUT|CALLEBAUT": {
+   "T1": {
+    "dpt": "136",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "136",
+    "mgt": "141",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "136",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|AB MAURI|AB MAURI": {
+   "T6": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "136",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "136",
+    "mgt": "141",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "136",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|BARRY CALLEBAUT|VAN HOUTEN": {
+   "T5": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "136",
+    "mgt": "141",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "136",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "136",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   }
+  },
+  "PG|Marketing|MPT|Blank Sim": {
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Xiamen|Premium Dashi": {
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Myat HtarNi|Mr. Shine": {
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "142",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "142",
+    "mgt": "81",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "142",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|HASBRO|HASBRO": {
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|EUREMO (THAILAND) LIMITED|San Remo": {
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   }
+  },
+  "PDG|Marketing|LOACKER AG|LOACKER": {
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|LUCKY UNION FOOD|LUCKY UNION FOOD": {
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|TTO-Shaloot|Shaloot": {
+   "T1": {
+    "dpt": "116",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "116",
+    "mgt": "60",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "60",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "116",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "60",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "60",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|DLA NATURALS INC|DLA": {
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|KAN SEIN FOOD|KAN SEIN": {
+   "T5": {
+    "dpt": "126",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "88",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "126",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "126",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "88",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "88",
+    "mgt": "126",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Nutripure|Ayeyarwaddy": {
+   "T1": {
+    "dpt": "60",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "60",
+    "mgt": "81",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "60",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|HEINEKEN MYANMAR ENTERPRISE CO|ABC (BEER)": {
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|EMERALD BREWERY MYANMAR.,LTD|CHANG BEER": {
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   }
+  },
+  "PDG|Marketing|CHUPITOS FOOD LTD|CHUPITOS": {
+   "T3": {
+    "dpt": "126",
+    "mgt": "81",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   }
+  },
+  "PDG|Marketing|ROYAL INDUSTRIES (THAILAND)PUB|PUR": {
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "142",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T2": {
+    "dpt": "142",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "142",
+    "mgt": "81",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|CARLSBERG MYANMAR CO.LTD|BLACK EAGLE": {
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|KYELMINN FOOD MANUFACTURING|Premium Food": {
+   "T3": {
+    "dpt": "141",
+    "mgt": "81",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "141",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "141",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|SHENZHEN JIABEI FOOD CO.LTD|JIABEI": {
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|NUTRI TASTE SDN BHD|NUTRI TASTE": {
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|UNILEVER INTERNATIONAL|Simple, St.Ives": {
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|POLAR FACTORY OUTLET|POLAR": {
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|BAKELS DAIRY|BAKELS": {
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|CENTRAL ONE CO;LTD|SWE GYI MYO GYI": {
+   "T5": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "103",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "103",
+    "mgt": "141",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "103",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   }
+  },
+  "PDG|Marketing|Uhrenholt|Emborg": {
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "141",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "141",
+    "mgt": "81",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "141",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|TAR YAR LIN|TAR YAR LIN": {
+   "T1": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "126",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "126",
+    "mgt": "81",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "81",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|SWEET JAM|Premium Food": {
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "126",
+    "mgt": "81",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   }
+  },
+  "PDG|Marketing|F&N United Limited|MAGNOLIA": {
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|ROCKHILL ASIA LIMITE|PREMIUM": {
+   "T6": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "136",
+    "mgt": "141",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "136",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "136",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|FONTERRA|Anchor": {
+   "T3": {
+    "dpt": "141",
+    "mgt": "81",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "141",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T2": {
+    "dpt": "141",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|MYANMAR VINEYARD ESTATE|LABO DEGA": {
+   "T1": {
+    "dpt": "103",
+    "mgt": "",
+    "acc": "114",
+    "ar": "119",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "114",
+    "ar": "119",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "114",
+    "ar": "119",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "103",
+    "mgt": "",
+    "acc": "114",
+    "ar": "119",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "114",
+    "ar": "119",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "103",
+    "mgt": "141",
+    "acc": "114",
+    "ar": "119",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|MYANMAR VINEYARD ESTATE|LWINT": {
+   "T1": {
+    "dpt": "103",
+    "mgt": "",
+    "acc": "114",
+    "ar": "119",
+    "fin": "51"
+   },
+   "T2": {
+    "dpt": "103",
+    "mgt": "",
+    "acc": "114",
+    "ar": "119",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "103",
+    "mgt": "141",
+    "acc": "114",
+    "ar": "119",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "114",
+    "ar": "119",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "114",
+    "ar": "119",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "114",
+    "ar": "119",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|OFH|OFH": {
+   "T2": {
+    "dpt": "136",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "136",
+    "mgt": "141",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "136",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|MYANMAR VINEYARD ESTATE|MONTE VINO": {
+   "T3": {
+    "dpt": "103",
+    "mgt": "141",
+    "acc": "114",
+    "ar": "119",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "103",
+    "mgt": "",
+    "acc": "114",
+    "ar": "119",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "114",
+    "ar": "119",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "114",
+    "ar": "119",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "103",
+    "mgt": "",
+    "acc": "114",
+    "ar": "119",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "114",
+    "ar": "119",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|NEW SEVEGEP|FONTANA": {
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|MYANMAR VINEYARD ESTATE|AYTHAYA": {
+   "T2": {
+    "dpt": "103",
+    "mgt": "",
+    "acc": "114",
+    "ar": "119",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "114",
+    "ar": "119",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "114",
+    "ar": "119",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "114",
+    "ar": "119",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "103",
+    "mgt": "",
+    "acc": "114",
+    "ar": "119",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "103",
+    "mgt": "141",
+    "acc": "114",
+    "ar": "119",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|SUN-IN CO.LTD|Premium Food": {
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "141",
+    "mgt": "81",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "141",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T2": {
+    "dpt": "141",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   }
+  },
+  "PDG|Marketing|YATHAR KAUNG|YATHAR KAUNG": {
+   "T6": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "136",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T1": {
+    "dpt": "136",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "136",
+    "mgt": "141",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|SHWE Q Q CO.,LTD|PO PO KAUNG": {
+   "T5": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "136",
+    "mgt": "141",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "136",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "136",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   }
+  },
+  "PDG|Marketing|CASELLA FAMILY|YELLOW TAIL": {
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|ROHTO MENTHOLATUM (MYANMAR) CO|MELANO CC": {
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   }
+  },
+  "PDG|Marketing|ARC GLASSWARE (NANJING)|LUMINARC": {
+   "T2": {
+    "dpt": "142",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "142",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "142",
+    "mgt": "81",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|SHWIN CHANG LONE MFC CO.,LTD|Premium Beverage": {
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|LOCK & LOCK|LOCK & LOCK": {
+   "T1": {
+    "dpt": "142",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "142",
+    "mgt": "81",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "142",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|THE SECRET SPICE CO.LTD|MASTER KING": {
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "60",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T2": {
+    "dpt": "60",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "60",
+    "mgt": "81",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|Premium Distribution|Clearance Sales": {
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "132",
+    "mgt": "81",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "132",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "132",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|LAN SAI SI NON-WOVEN PRODUCTS|Premium": {
+   "T1": {
+    "dpt": "136",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "136",
+    "mgt": "141",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "136",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|NUT-THING|Premium Food": {
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "126",
+    "mgt": "81",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   }
+  },
+  "PDG|Marketing|MYANMAR VINEYARD ESTATE|KAROO MOUNTAIN": {
+   "T3": {
+    "dpt": "103",
+    "mgt": "141",
+    "acc": "114",
+    "ar": "119",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "114",
+    "ar": "119",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "114",
+    "ar": "119",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "103",
+    "mgt": "",
+    "acc": "114",
+    "ar": "119",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "114",
+    "ar": "119",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "103",
+    "mgt": "",
+    "acc": "114",
+    "ar": "119",
+    "fin": "51"
+   }
+  },
+  "PDG|Marketing|3M TECHNOLOGIES (S) PTE LTD|SCOTCH": {
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|XIAMEN RISING STAR FOODSTUFFS|Premium Food": {
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|MVE|WILLDER": {
+   "T5": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "123",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "103",
+    "mgt": "",
+    "acc": "123",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "123",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "103",
+    "mgt": "",
+    "acc": "123",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "123",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "103",
+    "mgt": "141",
+    "acc": "123",
+    "ar": "117",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|MYANMAR VINEYARD ESTATE|WILLDER": {
+   "T3": {
+    "dpt": "103",
+    "mgt": "141",
+    "acc": "114",
+    "ar": "119",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "103",
+    "mgt": "",
+    "acc": "114",
+    "ar": "119",
+    "fin": "51"
+   },
+   "T1": {
+    "dpt": "103",
+    "mgt": "",
+    "acc": "114",
+    "ar": "119",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "114",
+    "ar": "119",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "114",
+    "ar": "119",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "114",
+    "ar": "119",
+    "fin": "3"
+   }
+  },
+  "PG|New Product Sample Expense|Product Research-PG|Product Research-PG": {
+   "T1": {
+    "dpt": "81",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "81",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "81",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|VENUS MEDIA&ADVERTISING AGENCY|PREMIUM": {
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|MVE|KAROO MOUNTAIN": {
+   "T1": {
+    "dpt": "103",
+    "mgt": "",
+    "acc": "123",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T2": {
+    "dpt": "103",
+    "mgt": "",
+    "acc": "123",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "103",
+    "mgt": "141",
+    "acc": "123",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "123",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "123",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "123",
+    "ar": "117",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|MVE|LABO DEGA": {
+   "T2": {
+    "dpt": "103",
+    "mgt": "",
+    "acc": "123",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "123",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "123",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "123",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "103",
+    "mgt": "141",
+    "acc": "123",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "103",
+    "mgt": "",
+    "acc": "123",
+    "ar": "117",
+    "fin": "51"
+   }
+  },
+  "PDG|New Product Sample Expense|Product Research-PDG|Product Research-PDG": {
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|TTO-Ovaltine|Ovaltine": {
+   "T1": {
+    "dpt": "62",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "62",
+    "mgt": "81",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "62",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|ITALIAN TRADING|CANTINA DI SOAVE": {
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   }
+  },
+  "PG|Marketing|Nut-Thing|Joy Joy": {
+   "T1": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "126",
+    "mgt": "81",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "118",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "107",
+    "ar": "118",
+    "fin": "51"
+   }
+  },
+  "PG|Marketing|MVE|LWINT": {
+   "T3": {
+    "dpt": "103",
+    "mgt": "141",
+    "acc": "123",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "123",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "103",
+    "mgt": "",
+    "acc": "123",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T1": {
+    "dpt": "103",
+    "mgt": "",
+    "acc": "123",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "123",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "123",
+    "ar": "117",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|MVE|MONTE VINO": {
+   "T3": {
+    "dpt": "103",
+    "mgt": "141",
+    "acc": "123",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "123",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "103",
+    "mgt": "",
+    "acc": "123",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "123",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "123",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "103",
+    "mgt": "",
+    "acc": "123",
+    "ar": "117",
+    "fin": "51"
+   }
+  },
+  "PG|Marketing|MVE|AYTHAYA": {
+   "T4": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "123",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "103",
+    "mgt": "",
+    "acc": "123",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "123",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "103",
+    "mgt": "",
+    "acc": "123",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "141",
+    "mgt": "2",
+    "acc": "123",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "103",
+    "mgt": "141",
+    "acc": "123",
+    "ar": "117",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|TTO-Ovaltine|Ovaltine": {
+   "T1": {
+    "dpt": "62",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "62",
+    "mgt": "81",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "62",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|MONDELEZ INTERNATIONAL AMEA|CADBURY": {
+   "T3": {
+    "dpt": "126",
+    "mgt": "81",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T2": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Vitaspring|Sam Par Oo": {
+   "T1": {
+    "dpt": "133",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T2": {
+    "dpt": "133",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "133",
+    "mgt": "62",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "62",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "62",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "62",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Abbott|CRM": {
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Abbott|MR Sales": {
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Abbott|IRA": {
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Abbott|GT Sales": {
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Abbott|Ethical": {
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|PDG_ALL(NonOEM)_PCG|PDG_ALL(NonOEM)_PCG": {
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "51",
+    "ar": "119",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "3",
+    "ar": "119",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "3",
+    "ar": "119",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "51",
+    "ar": "119",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "3",
+    "ar": "119",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "3",
+    "ar": "119",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|PDG_ALL(OEM)|PDG_ALL(OEM)": {
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "51",
+    "ar": "119",
+    "fin": "51"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "3",
+    "ar": "119",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "3",
+    "ar": "119",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "3",
+    "ar": "119",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "51",
+    "ar": "119",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "3",
+    "ar": "119",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Abbott|Emerging": {
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Abbott|Nutrition Sales": {
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|PDG_ALL(NonOEM)_FSI|PDG_ALL(NonOEM)_FSI": {
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "3",
+    "ar": "119",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "3",
+    "ar": "119",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "51",
+    "ar": "119",
+    "fin": "51"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "51",
+    "ar": "119",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "3",
+    "ar": "119",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "3",
+    "ar": "119",
+    "fin": "3"
+   }
+  },
+  "PG|Marketing|Abbott|Trade": {
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "107",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|VIGNERONS ARDECHOIS|VIGNERONS ARDECHOIS": {
+   "T2": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T1": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T6": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T3": {
+    "dpt": "",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|CT FRESH|CT FRESH": {
+   "T1": {
+    "dpt": "141",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T2": {
+    "dpt": "141",
+    "mgt": "",
+    "acc": "111",
+    "ar": "110",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "141",
+    "mgt": "81",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "111",
+    "ar": "110",
+    "fin": "3"
+   }
+  },
+  "PDG|Marketing|Sky Food|CU CU": {
+   "T1": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T2": {
+    "dpt": "126",
+    "mgt": "",
+    "acc": "107",
+    "ar": "117",
+    "fin": "51"
+   },
+   "T3": {
+    "dpt": "126",
+    "mgt": "81",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T4": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T5": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   },
+   "T6": {
+    "dpt": "81",
+    "mgt": "2",
+    "acc": "107",
+    "ar": "117",
+    "fin": "3"
+   }
+  }
+ },
+ "marketingSourceBU": {
+  "PG|Marketing|Abbott|CRM": "PG_",
+  "PG|Marketing|Abbott|MR Sales": "PG_",
+  "PG|Marketing|Abbott|IRA": "PG_",
+  "PG|Marketing|Abbott|GT Sales": "PG_",
+  "PG|Marketing|Abbott|Ethical": "PG_",
+  "PDG|Marketing|PDG_ALL(NonOEM)_PCG|PDG_ALL(NonOEM)_PCG": "Premium",
+  "PDG|Marketing|PDG_ALL(OEM)|PDG_ALL(OEM)": "Premium",
+  "PG|Marketing|Abbott|Emerging": "PG_",
+  "PG|Marketing|Abbott|Nutrition Sales": "PG_",
+  "PDG|Marketing|PDG_ALL(NonOEM)_FSI|PDG_ALL(NonOEM)_FSI": "Premium",
+  "PG|Marketing|Abbott|Trade": "PG_",
+  "PDG|Marketing|VIGNERONS ARDECHOIS|VIGNERONS ARDECHOIS": "PDG-PSL",
+  "PDG|Marketing|CT FRESH|CT FRESH": "PDG-PSL",
+  "PDG|Marketing|Sky Food|CU CU": "PDG-PSL"
+ },
+ "marketingConflicts": {
+  "PDG|Marketing|Premium Distribution|Clearance Sales": "PDG-PSL"
+ },
+ "principals": {
+  "PG": {
+   "Abbott": [
+    "CRM",
+    "Emerging",
+    "Ethical",
+    "GT Sales",
+    "IRA",
+    "MR Sales",
+    "Nutrition Sales",
+    "Trade"
+   ],
+   "Aurora": [
+    "Aurora Preserved Fruits"
+   ],
+   "Brand's Suntory": [
+    "Brands",
+    "Emerging",
+    "GT Sales",
+    "MR Sales"
+   ],
+   "Calbee": [
+    "Calbee"
+   ],
+   "CMP Fruits Garden": [
+    "May Kha Lar"
+   ],
+   "Constellation": [
+    "Phwer Htwe"
+   ],
+   "Danuphyu Daw Saw Yee": [
+    "Danuphyu Daw Saw Yee"
+   ],
+   "Diamond And Sweety": [
+    "Sweety"
+   ],
+   "GBA CORPORATION SDN.BHD": [
+    "FISHERMAN'S FRIEND"
+   ],
+   "Glamdust": [
+    "Excel Care"
+   ],
+   "Great Ever Top One": [
+    "Coffee Cherry"
+   ],
+   "Gullon": [
+    "Gullon"
+   ],
+   "Honesty": [
+    "Moshi"
+   ],
+   "Htoo Kaung Myat": [
+    "Pai Snack"
+   ],
+   "Kellogg's": [
+    "Kellogg's-Cereal",
+    "Pringle"
+   ],
+   "Maymyo Fresh": [
+    "Maymyo Fresh"
+   ],
+   "MDLZ": [
+    "Clorets",
+    "Halls",
+    "Oreo",
+    "Ritz",
+    "Tiger"
+   ],
+   "Merisant": [
+    "Equal"
+   ],
+   "MPT": [
+    "Beautiful Sim",
+    "Blank Sim",
+    "E-Top up",
+    "Top-up Card",
+    "WCDMA Sim"
+   ],
+   "MVE": [
+    "AYTHAYA",
+    "KAROO MOUNTAIN",
+    "LABO DEGA",
+    "LWINT",
+    "MONTE VINO",
+    "WILLDER"
+   ],
+   "Myat HtarNi": [
+    "Mr. Shine"
+   ],
+   "Nagar Pyan": [
+    "Nagar Pyan"
+   ],
+   "Nestrade": [
+    "Nescafe Gold"
+   ],
+   "New A1 Family": [
+    "Ah Phwar Lay"
+   ],
+   "Nong Shim": [
+    "NONG SHIM"
+   ],
+   "Nut-Thing": [
+    "Joy Joy"
+   ],
+   "Nutripure": [
+    "Ayeyarwaddy"
+   ],
+   "O'Ma Ma": [
+    "O'Ma Ma Bread",
+    "O'Ma Ma Rusk"
+   ],
+   "Omi Snack": [
+    "Omi"
+   ],
+   "Orion": [
+    "Orion"
+   ],
+   "P&G": [
+    "Ambi Pur",
+    "Ariel",
+    "Downy",
+    "Gillette",
+    "Head&Shoulder",
+    "Olay",
+    "Oral-B",
+    "Pantene",
+    "Whispers"
+   ],
+   "Pepsico": [
+    "Cheetos",
+    "Doritos",
+    "LAYS STAX",
+    "Quaker Oat"
+   ],
+   "Pharma Care": [
+    "Nature's Way"
+   ],
+   "Pyar Dee": [
+    "Pyar Dee"
+   ],
+   "Royal Fantastic": [
+    "Zann"
+   ],
+   "Trine": [
+    "Mobicorn",
+    "P1"
+   ],
+   "TTO-Ovaltine": [
+    "Ovaltine"
+   ],
+   "TTO-Shaloot": [
+    "Shaloot"
+   ],
+   "TVO": [
+    "Healthy Chef"
+   ],
+   "Vitaspring": [
+    "Mingalarpar",
+    "Sam Par Oo"
+   ],
+   "Wai Phyoe Food": [
+    "Wai Phyoe"
+   ],
+   "Xiamen": [
+    "Premium Dashi"
+   ],
+   "Yathar Taw Win": [
+    "May Yee Mon"
+   ]
+  },
+  "PDG": {
+   "3M TECHNOLOGIES (S) PTE LTD": [
+    "SCOTCH"
+   ],
+   "AB MAURI": [
+    "AB MAURI"
+   ],
+   "ARC GLASSWARE (NANJING)": [
+    "LUMINARC"
+   ],
+   "BAKELS DAIRY": [
+    "BAKELS"
+   ],
+   "BARRY CALLEBAUT": [
+    "CALLEBAUT",
+    "VAN HOUTEN"
+   ],
+   "CARLSBERG MYANMAR CO.LTD": [
+    "BLACK EAGLE"
+   ],
+   "CASELLA FAMILY": [
+    "YELLOW TAIL"
+   ],
+   "CENTRAL ONE CO;LTD": [
+    "SWE GYI MYO GYI"
+   ],
+   "CHUPITOS FOOD LTD": [
+    "CHUPITOS"
+   ],
+   "CT FRESH": [
+    "CT FRESH"
+   ],
+   "DLA NATURALS INC": [
+    "DLA"
+   ],
+   "EMERALD BREWERY MYANMAR.,LTD": [
+    "CHANG BEER"
+   ],
+   "EUREMO (THAILAND) LIMITED": [
+    "San Remo"
+   ],
+   "F&N United Limited": [
+    "MAGNOLIA"
+   ],
+   "FONTERRA": [
+    "Anchor"
+   ],
+   "HASBRO": [
+    "HASBRO"
+   ],
+   "HEINEKEN MYANMAR ENTERPRISE CO": [
+    "ABC (BEER)"
+   ],
+   "ITALIAN TRADING": [
+    "CANTINA DI SOAVE"
+   ],
+   "KAN SEIN FOOD": [
+    "KAN SEIN"
+   ],
+   "KYELMINN FOOD MANUFACTURING": [
+    "Premium Food"
+   ],
+   "LAN SAI SI NON-WOVEN PRODUCTS": [
+    "Premium"
+   ],
+   "LOACKER AG": [
+    "LOACKER"
+   ],
+   "LOCK & LOCK": [
+    "LOCK & LOCK"
+   ],
+   "LUCKY UNION FOOD": [
+    "LUCKY UNION FOOD"
+   ],
+   "MONDELEZ INTERNATIONAL AMEA": [
+    "CADBURY"
+   ],
+   "MYANMAR VINEYARD ESTATE": [
+    "AYTHAYA",
+    "KAROO MOUNTAIN",
+    "LABO DEGA",
+    "LWINT",
+    "MONTE VINO",
+    "WILLDER"
+   ],
+   "NEW SEVEGEP": [
+    "FONTANA"
+   ],
+   "NUT-THING": [
+    "Premium Food"
+   ],
+   "NUTRI TASTE SDN BHD": [
+    "NUTRI TASTE"
+   ],
+   "OFH": [
+    "OFH"
+   ],
+   "PDG_ALL(NonOEM)_FSI": [
+    "PDG_ALL(NonOEM)_FSI"
+   ],
+   "PDG_ALL(NonOEM)_PCG": [
+    "PDG_ALL(NonOEM)_PCG"
+   ],
+   "PDG_ALL(OEM)": [
+    "PDG_ALL(OEM)"
+   ],
+   "POLAR FACTORY OUTLET": [
+    "POLAR"
+   ],
+   "Premium Distribution": [
+    "Clearance Sales"
+   ],
+   "ROCKHILL ASIA LIMITE": [
+    "PREMIUM"
+   ],
+   "ROHTO MENTHOLATUM (MYANMAR) CO": [
+    "MELANO CC"
+   ],
+   "ROYAL INDUSTRIES (THAILAND)PUB": [
+    "PUR"
+   ],
+   "SHENZHEN JIABEI FOOD CO.LTD": [
+    "JIABEI"
+   ],
+   "SHWE Q Q CO.,LTD": [
+    "PO PO KAUNG"
+   ],
+   "SHWIN CHANG LONE MFC CO.,LTD": [
+    "Premium Beverage"
+   ],
+   "Sky Food": [
+    "CU CU"
+   ],
+   "SUN-IN CO.LTD": [
+    "Premium Food"
+   ],
+   "SWEET JAM": [
+    "Premium Food"
+   ],
+   "TAR YAR LIN": [
+    "TAR YAR LIN"
+   ],
+   "THE SECRET SPICE CO.LTD": [
+    "MASTER KING"
+   ],
+   "TTO-Ovaltine": [
+    "Ovaltine"
+   ],
+   "Uhrenholt": [
+    "Emborg"
+   ],
+   "UNILEVER INTERNATIONAL": [
+    "Simple, St.Ives"
+   ],
+   "VENUS MEDIA&ADVERTISING AGENCY": [
+    "PREMIUM"
+   ],
+   "VIGNERONS ARDECHOIS": [
+    "VIGNERONS ARDECHOIS"
+   ],
+   "XIAMEN RISING STAR FOODSTUFFS": [
+    "Premium Food"
+   ],
+   "YATHAR KAUNG": [
+    "YATHAR KAUNG"
+   ]
+  }
+ },
+ "fixedPrincipal": {
+  "PG|Doca": {
+   "principal": "-",
+   "brand": "-"
+  },
+  "PDG|Sponsorship": {
+   "principal": "PDG_ALL(Sponsorship)",
+   "brand": "PDG_ALL(Sponsorship)"
+  },
+  "PG|New Product Sample Expense": {
+   "principal": "Product Research-PG",
+   "brand": "Product Research-PG"
+  },
+  "PDG|New Product Sample Expense": {
+   "principal": "Product Research-PDG",
+   "brand": "Product Research-PDG"
+  }
+ },
+ "marketingSkipped": {
+  "PG (TEST)": 4
+ }
+}
