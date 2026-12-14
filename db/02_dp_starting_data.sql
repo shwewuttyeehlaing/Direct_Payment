@@ -506,20 +506,20 @@ INSERT INTO dp.rule_supporting (office, bu, expense_type, department, tier, dpt_
   ('BR', 'PDG', 'IT Expense (Hardware)', '', 'T6', 10, 2, NULL, 3);
 
 -- Branches (BICApproversList.csv) + HO cashier
-INSERT INTO dp.branches (branch_code, branch_name, is_mini, bic_approver_id, mini_t2_approver_id, mini_t3_approver_id, branch_account_name, branch_account_email, ho_account_id, cashier_name, cashier_email, cashier_email2) VALUES
-  ('HO', 'Yangon (Head Office)', FALSE, NULL, NULL, NULL, NULL, NULL, NULL, 'Cashier (nilar.pg / cashier@)', 'nilar.pg@pahtama.com', 'cashier@pahtama.com'),
-  ('BGO', 'Bago', FALSE, 16, NULL, NULL, 'Bago branch account', 'bago@pahtama.com', 120, 'Bago cashier', 'bgo-finance@pahtama.com', NULL),
-  ('MGW', 'Magway', FALSE, 19, NULL, NULL, 'Magway branch account', 'magway@pahtama.com', 86, 'Magway cashier', 'mgw-finance@pahtama.com', NULL),
-  ('MDY', 'Mandalay', FALSE, 24, NULL, NULL, 'Mandalay branch account', 'mdy-account@pahtama.com', 123, 'Mandalay cashier', 'ayarlwin@pahtama.com', NULL),
-  ('MLM', 'Mawlamyine', FALSE, 21, NULL, NULL, 'Mawlamyine branch account', 'mawlamyine@pahtama.com', 123, 'Mawlamyine cashier', 'mlm-finance@pahtama.com', NULL),
-  ('NPT', 'Naypyitaw', FALSE, 26, NULL, NULL, 'Naypyitaw branch account', 'naypyitaw@pahtama.com', 109, 'Naypyitaw cashier', 'npt-finance@pahtama.com', NULL),
-  ('PTN', 'Pathein', FALSE, 29, NULL, NULL, 'Pathein branch account', 'pathein@pahtama.com', 86, 'Pathein cashier', 'ptn-finance@pahtama.com', NULL),
-  ('TGU', 'Taungoo', FALSE, 34, NULL, NULL, 'Taungoo branch account', 'taungoo@pahtama.com', 107, 'Taungoo cashier', 'tgo-finance@pahtama.com', NULL),
-  ('TGI', 'Taunggyi', FALSE, 35, NULL, NULL, 'Taunggyi branch account', 'taunggyi@pahtama.com', 107, 'Taunggyi cashier', 'tgi-finance@pahtama.com', NULL),
-  ('MDYPDG', 'MDY-PDG', FALSE, 24, NULL, NULL, 'MDY-PDG branch account', 'acc-ap02@pahtama.com', 121, 'MDY-PDG cashier', 'mdy-finofficer01@premiumgroup.com.mm', NULL),
-  ('HTD', 'Hinthada', TRUE, 131, 61, 69, 'Hinthada branch account', 'hinthada@pahtama.com', 86, 'Hinthada cashier', 'htd-finance@pahtama.com', NULL),
-  ('PYP', 'Pyapon', TRUE, 131, 61, 69, 'Pyapon branch account', 'pyapon@pahtama.com', 109, 'Pyapon cashier', 'pyp-finance@pahtama.com', NULL),
-  ('MYA', 'Myaungmya', TRUE, 115, 61, 69, 'Myaungmya branch account', 'myaungmya@pahtama.com', 107, 'Myaungmya cashier', 'mya-finance@pahtama.com', NULL);
+INSERT INTO dp.branches (branch_code, branch_name, is_mini, bic_approver_id, mini_t2_approver_id, mini_t3_approver_id, branch_account_name, branch_account_email, ho_account_id, cashier_name, cashier_email, cashier_email2, is_active) VALUES
+  ('HO', 'Yangon (Head Office)', FALSE, NULL, NULL, NULL, NULL, NULL, NULL, 'Cashier (nilar.pg / cashier@)', 'nilar.pg@pahtama.com', 'cashier@pahtama.com', TRUE),
+  ('BGO', 'Bago', FALSE, 16, NULL, NULL, 'Bago branch account', 'bago@pahtama.com', 120, 'Bago cashier', 'bgo-finance@pahtama.com', NULL, TRUE),
+  ('MGW', 'Magway', FALSE, 19, NULL, NULL, 'Magway branch account', 'magway@pahtama.com', 86, 'Magway cashier', 'mgw-finance@pahtama.com', NULL, TRUE),
+  ('MDY', 'Mandalay', FALSE, 24, NULL, NULL, 'Mandalay branch account', 'mdy-account@pahtama.com', 123, 'Mandalay cashier', 'ayarlwin@pahtama.com', NULL, TRUE),
+  ('MLM', 'Mawlamyine', FALSE, 21, NULL, NULL, 'Mawlamyine branch account', 'mawlamyine@pahtama.com', 123, 'Mawlamyine cashier', 'mlm-finance@pahtama.com', NULL, TRUE),
+  ('NPT', 'Naypyitaw', FALSE, 26, NULL, NULL, 'Naypyitaw branch account', 'naypyitaw@pahtama.com', 109, 'Naypyitaw cashier', 'npt-finance@pahtama.com', NULL, TRUE),
+  ('PTN', 'Pathein', FALSE, 29, NULL, NULL, 'Pathein branch account', 'pathein@pahtama.com', 86, 'Pathein cashier', 'ptn-finance@pahtama.com', NULL, TRUE),
+  ('TGU', 'Taungoo', FALSE, 34, NULL, NULL, 'Taungoo branch account', 'taungoo@pahtama.com', 107, 'Taungoo cashier', 'tgo-finance@pahtama.com', NULL, TRUE),
+  ('TGI', 'Taunggyi', FALSE, 35, NULL, NULL, 'Taunggyi branch account', 'taunggyi@pahtama.com', 107, 'Taunggyi cashier', 'tgi-finance@pahtama.com', NULL, TRUE),
+  ('MDYPDG', 'MDY-PDG', FALSE, 24, NULL, NULL, 'MDY-PDG branch account', 'acc-ap02@pahtama.com', 121, 'MDY-PDG cashier', 'mdy-finofficer01@premiumgroup.com.mm', NULL, FALSE),
+  ('HTD', 'Hinthada', TRUE, 131, 61, 69, 'Hinthada branch account', 'hinthada@pahtama.com', 86, 'Hinthada cashier', 'htd-finance@pahtama.com', NULL, TRUE),
+  ('PYP', 'Pyapon', TRUE, 131, 61, 69, 'Pyapon branch account', 'pyapon@pahtama.com', 109, 'Pyapon cashier', 'pyp-finance@pahtama.com', NULL, TRUE),
+  ('MYA', 'Myaungmya', TRUE, 115, 61, 69, 'Myaungmya branch account', 'myaungmya@pahtama.com', 107, 'Myaungmya cashier', 'mya-finance@pahtama.com', NULL, TRUE);
 
 -- Marketing "Charged to" -> Account check / AR principal check (Power App, read 09-Dec-26)
 INSERT INTO dp.rule_charged_to (budget_source, acc_check_id, ar_from_rule, ar_check_id) VALUES

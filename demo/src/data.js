@@ -41,9 +41,8 @@ export function oldFormOf(kind, branch) {
 
 /* Branch dropdown, REAL (live forms, 19-Nov-26):
    - Head Office forms (main, MKT, Supplier) list only "Yangon"  -> HO
-   - BR forms list the 12 branches below.
-   value = code used in the form number. Known from real numbers: BGO, MGW, MDY, NPT, TGI.
-   The other codes are GUESSES (first letters) until the team confirms them. */
+   - BR forms list the 11 branches below (senior, 14-Dec-26: MDY-PDG closed).
+   value = code used in the form number (BICApproversList BranchCode). */
 export const BRANCHES = [
   { value: 'HO', label: 'Yangon (Head Office)', meta: 'Head Office' },
   { value: 'BGO', label: 'Bago', meta: 'Branch' },
@@ -51,7 +50,6 @@ export const BRANCHES = [
   { value: 'MGW', label: 'Magway', meta: 'Branch' },
   { value: 'MDY', label: 'Mandalay', meta: 'Branch' },
   { value: 'MLM', label: 'Mawlamyine', meta: 'Branch' },
-  { value: 'MDYPDG', label: 'MDY-PDG', meta: 'Branch' },
   { value: 'MYA', label: 'Myaungmya', meta: 'Branch' },
   { value: 'NPT', label: 'Naypyitaw', meta: 'Branch' },
   { value: 'PTN', label: 'Pathein', meta: 'Branch' },

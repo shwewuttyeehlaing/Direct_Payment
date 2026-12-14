@@ -13,6 +13,9 @@ npm run dev
 ```
 Open http://localhost:5190 and pick a demo user.
 
+On a server (AWS test server): `npm ci`, `npm run build`, then `node server.js`.
+`.env` in this folder: `PORT=8130` (the port the admin gives) and `ANTHROPIC_API_KEY=` (empty = no AI check).
+
 ## The idea
 Two questions replace 5 apps:
 1. **What are you paying?** Expense / Marketing / Supplier payment

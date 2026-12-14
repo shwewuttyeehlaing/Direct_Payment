@@ -91,16 +91,20 @@ const sup = uniq(supRows, (r) => [r.office, r.bu, r.type, r.dept, r.tier].join('
 const idByEmail = Object.fromEntries(approvers.filter((r) => r.ApproverEmail).map((r) => [r.ApproverEmail.toLowerCase(), r.ID]))
 const idOk = (v) => (/^\d+$/.test(v || '') && people[v] ? v : '')
 const formBranches = new Set(BRANCHES.map((b) => b.value))
+// a branch with an HO account that is not on the form (MDYPDG, closed 14-Dec-26) is kept with is_active FALSE
 const branchRows = [[q('HO'), q(branchName('HO')), 'FALSE', 'NULL', 'NULL', 'NULL', 'NULL', 'NULL', 'NULL',
-  q('Cashier (nilar.pg / cashier@)'), q('nilar.pg@pahtama.com'), q('cashier@pahtama.com')]]
+  q('Cashier (nilar.pg / cashier@)'), q('nilar.pg@pahtama.com'), q('cashier@pahtama.com'), 'TRUE']]
+const inactiveBranches = []
 for (const r of readCsv('BICApproversList.csv')) {
   if (!r.BranchCode || !r.HOAccEmail) continue
-  if (!formBranches.has(r.BranchCode)) warnings.push(`BICApproversList branch ${r.BranchCode} is not in the form's branch list`)
+  const active = formBranches.has(r.BranchCode)
+  if (!active) inactiveBranches.push(r.BranchCode)
   const ho = idByEmail[r.HOAccEmail.toLowerCase()] || ''
   if (!ho) warnings.push(`HO account ${r.HOAccEmail} of ${r.BranchName} is not in Approvers for dp`)
-  const nm = branchName(r.BranchCode)
+  const nm = active ? branchName(r.BranchCode) : r.BranchName
   branchRows.push([q(r.BranchCode), q(nm), r.IsMini === 'Y' ? 'TRUE' : 'FALSE', n(idOk(r.UserID)), n(idOk(r.UserID2)), n(idOk(r.UserID3)),
-    r.BRACCEmail ? q(`${nm} branch account`) : 'NULL', q(r.BRACCEmail), n(ho), q(`${nm} cashier`), q(r.BRCashierEmail), 'NULL'])
+    r.BRACCEmail ? q(`${nm} branch account`) : 'NULL', q(r.BRACCEmail), n(ho), q(`${nm} cashier`), q(r.BRCashierEmail), 'NULL',
+    active ? 'TRUE' : 'FALSE'])
 }
 for (const b of BRANCHES) if (!branchRows.some((r) => r[0] === q(b.value))) warnings.push(`form branch ${b.value} is not in BICApproversList`)
 
@@ -189,7 +193,7 @@ ${insert('dp.rule_supporting', ['office', 'bu', 'expense_type', 'department', 't
   sup.map((r) => [q(r.office), q(r.bu), q(r.type), `'${r.dept.replace(/'/g, "''")}'`, q(r.tier), n(r.dpt), n(r.mgt), n(r.acc), n(r.fin)]))}
 -- Branches (BICApproversList.csv) + HO cashier
 ${insert('dp.branches', ['branch_code', 'branch_name', 'is_mini', 'bic_approver_id', 'mini_t2_approver_id', 'mini_t3_approver_id',
-  'branch_account_name', 'branch_account_email', 'ho_account_id', 'cashier_name', 'cashier_email', 'cashier_email2'], branchRows)}
+  'branch_account_name', 'branch_account_email', 'ho_account_id', 'cashier_name', 'cashier_email', 'cashier_email2', 'is_active'], branchRows)}
 -- Marketing "Charged to" -> Account check / AR principal check (Power App, read 09-Dec-26)
 ${insert('dp.rule_charged_to', ['budget_source', 'acc_check_id', 'ar_from_rule', 'ar_check_id'],
   Object.entries(CHARGED_TO).map(([k, v]) => [q(k), n(v.acc), v.ar === 'rule' ? 'TRUE' : 'FALSE', v.ar === 'rule' ? 'NULL' : n(v.ar)]))}
@@ -295,7 +299,7 @@ FROM dp_route_check;
 `
 fs.writeFileSync(path.join(HERE, '03_dp_check_routes.sql'), check)
 
-console.log(`02_dp_starting_data.sql: ${approvers.length} approvers, ${sup.length} supporting rule rows, ${branchRows.length} branches, ${SUPPLIERS.length} suppliers, ${mk.length} marketing rule rows, ${kindRows.length} expense types, ${listRows.length} list values`)
+console.log(`02_dp_starting_data.sql: ${approvers.length} approvers, ${sup.length} supporting rule rows, ${branchRows.length} branches (inactive: ${inactiveBranches.join(', ') || 'none'}), ${SUPPLIERS.length} suppliers, ${mk.length} marketing rule rows, ${kindRows.length} expense types, ${listRows.length} list values`)
 console.log(`sub expenses: ${subRows.length} rows (${usedPairs.size} Expense For + expense type pairs)${SUB_EXPENSES_ARE_SAMPLE ? ' - SAMPLE' : ''}`)
 console.log(`03_dp_check_routes.sql: ${cases.length} checks (${noRoute} forms with no route in the demo skipped)`)
 console.log('not loaded:', skipped)
