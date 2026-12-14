@@ -6,6 +6,7 @@ import { useDemo } from '../App'
 import { ChainTimeline, Field, Modal, SearchSelect, Segmented, Spinner, useToast } from '../components/ui'
 import AiCheckResult, { aiIssues, compare, issueSummary } from '../components/AiCheck'
 import DraftsCard from '../components/DraftsCard'
+import { useDbRoute } from '../lib/useDbRoute'
 import useStickySide from '../components/useStickySide'
 import AiProgress, { AiProgressText } from '../components/AiProgress'
 import { BRANCHES, KINDS, LISTS, amountInWords, branchName, routeFor, expenseForOptions, expenseTypeOptions, kindsFor, money, needsBankInfo,
@@ -82,9 +83,10 @@ export default function NewRequest() {
   const isMkt = f.kind === 'MARKETING'
   const isSup = f.kind === 'SUPPLIER'
   const isBranch = f.branch !== 'HO'
-  const rt = useMemo(() => (f.kind ? routeFor(f) : { steps: [], problems: [] }),
+  const localRt = useMemo(() => (f.kind ? routeFor(f) : { steps: [], problems: [] }),
     [f.kind, f.branch, f.expenseFor, f.expenseType, f.amount, f.currency, f.department, f.principal, f.brand, f.supplier,
-      (f.lines || []).map((l) => `${l.principal}|${l.brand}`).join(';')])   // Marketing: each line's principal + brand
+      (f.lines || []).map((l) => `${l.principal}|${l.brand}`).join(';'), f.budgetSource])   // Marketing: each line's principal + brand
+  const rt = useDbRoute(f, localRt)   // from the database when the server has one (14-Dec-26)
   const route = rt.steps
   // Bill to always follows the business unit, whatever set it (the box, the bulk upload, an old draft)
   const buNow = isSup ? f.paymentFor : f.expenseFor
@@ -779,7 +781,8 @@ export default function NewRequest() {
         {/* shown once the approvers are known (user 30-Nov-26: no "fill these" list) */}
         {(route.length > 0 || rt.problems?.length > 0) && (
           <div className="card side-card">
-            <div className="side-title">Approval route {rt.tier && <span className="pill neutral" title={rt.tier.label}>{rt.tier.tier} · {rt.tier.label}</span>}</div>
+            <div className="side-title">Approval route {rt.tier && <span className="pill neutral" title={rt.tier.label}>{rt.tier.tier} · {rt.tier.label}</span>}
+              {rt.source === 'db' && <span className="pill neutral">Database</span>}</div>
             {route.length > 0 && <ChainTimeline steps={route} preview />}
             {rt.problems?.map((p, i) => <div key={i} className="alert warn small">{p}</div>)}
             {rt.source === 'sample' && rt.note && <div className="alert info small">{rt.note}</div>}

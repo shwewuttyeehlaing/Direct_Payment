@@ -16,6 +16,9 @@ Open http://localhost:5190 and pick a demo user.
 On a server (AWS test server): `npm ci`, `npm run build`, then `node server.js`.
 `.env` in this folder: `PORT=8130` (the port the admin gives) and `ANTHROPIC_API_KEY=` (empty = no AI check).
 
+Database: `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` in `.env` → the New request page takes the
+approval route from `dp.route_preview` (tag "Database"). Empty `DB_HOST` = the demo's own rules.
+
 ## The idea
 Two questions replace 5 apps:
 1. **What are you paying?** Expense / Marketing / Supplier payment

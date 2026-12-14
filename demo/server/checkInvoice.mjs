@@ -33,6 +33,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import Anthropic from '@anthropic-ai/sdk'
 import { expandAttachment } from './containers.mjs'
+import { dbPool, dbRoute } from './db.mjs'
 
 const MODEL = process.env.AI_MODEL || 'claude-opus-5-5'           // .env AI_MODEL / AI_EFFORT change speed vs care
 const EFFORT = process.env.AI_EFFORT || 'low'          // user 01-Dec-26: low effort (about a third faster than high)
@@ -264,6 +265,22 @@ export function createApi(env) {
         res.setHeader('Content-Type', m.type)
         res.setHeader('Content-Disposition', `inline; filename="${encodeURIComponent(m.name)}"`)
         return res.end(await fs.readFile(path.join(UPLOADS, formId, m.stored)))
+      }
+
+      // ---- database (14-Dec-26): the approval route from dp.route_preview. No DB_HOST in .env -> { db: false }
+      if (parts[0] === 'db') {
+        const db = dbPool(env)
+        if (!db) return send(res, 200, { db: false })
+        if (req.method === 'GET' && parts[1] === 'health') {
+          const { rows } = await db.query('SELECT current_database() AS database, current_user AS "user"')
+          return send(res, 200, { db: true, ...rows[0] })
+        }
+        if (req.method === 'POST' && parts[1] === 'route') {
+          const form = await readJson(req)
+          try { return send(res, 200, { db: true, ...(await dbRoute(db, form)) }) }
+          catch (e) { console.log(`[db] route: ${e.message}`); return send(res, 502, { db: true, error: `Database: ${e.message}` }) }
+        }
+        return send(res, 404, { error: 'Not found' })
       }
 
       // ---- AI amount check (approver)
