@@ -7,6 +7,7 @@ import { ChainTimeline, Field, Modal, SearchSelect, Segmented, Spinner, useToast
 import AiCheckResult, { aiIssues, compare, issueSummary } from '../components/AiCheck'
 import DraftsCard from '../components/DraftsCard'
 import { useDbRoute } from '../lib/useDbRoute'
+import { dbPayload, dbSaveDraft, dbSubmit } from '../lib/dbSave'
 import useStickySide from '../components/useStickySide'
 import AiProgress, { AiProgressText } from '../components/AiProgress'
 import { BRANCHES, KINDS, LISTS, amountInWords, branchName, routeFor, expenseForOptions, expenseTypeOptions, kindsFor, money, needsBankInfo,
@@ -323,9 +324,15 @@ export default function NewRequest() {
   const send = async () => {
     if (tooBig()) { toast('Attachments are over 30 MB in total. Please compress the PDFs.', 'bad'); return }
     setSending(true)
+    const aiCheck = ai.result && !aiStale ? aiFinal() : null
+    let db
+    try {
+      db = await dbSubmit(dbPayload(f, aiCheck, user, { dbId: drafts.find((x) => x.draftId === draftId)?.dbId, folder: draftId }))
+    } catch (e) { db = { error: e.message } }
+    if (db.error) { toast(`Not submitted: ${db.error}`, 'bad'); setSending(false); return }
     const created = submit({ ...f, amount: Number(f.amount), amountText: words, lines: linesForSave(f),
       attachments: f.attachments.map(({ name, size, type, group }) => ({ name, size, type, group: group || 'voucher' })),
-      ...(ai.result && !aiStale && { aiCheck: aiFinal() }) })
+      ...(aiCheck && { aiCheck }) }, db.db ? db : null)
     try {
       const files = await filesPayload()
       const res = await fetch(`/api/files/${encodeURIComponent(created.formId)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ files }) })
@@ -348,9 +355,13 @@ export default function NewRequest() {
     try {
       const res = await fetch(`/api/files/${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ files: await filesPayload() }) })
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || `HTTP ${res.status}`)
-      saveDraft({ draftId: id, form: { ...f, attachments: f.attachments.map(({ name, size, type, group }) => ({ name, size, type, group: group || 'voucher' })) },
-        aiCheck: ai.result && !aiStale ? aiFinal() : null })
-      toast(`Draft saved${checks.every((c) => c.ok) ? ' — ready to submit' : ''}`)
+      const aiCheck = ai.result && !aiStale ? aiFinal() : null
+      const form = { ...f, attachments: f.attachments.map(({ name, size, type, group }) => ({ name, size, type, group: group || 'voucher' })) }
+      const db = await dbSaveDraft(dbPayload(form, aiCheck, user, { dbId: drafts.find((x) => x.draftId === id)?.dbId, folder: id }))
+        .catch((e) => ({ db: true, error: e.message }))
+      saveDraft({ draftId: id, form, aiCheck, ...(db.dbId && { dbId: db.dbId }) })
+      if (db.error) toast(`Draft saved here, but not in the database: ${db.error}`, 'bad')
+      else toast(`Draft saved${checks.every((c) => c.ok) ? ' — ready to submit' : ''}`)
       startNew()                               // the draft is in the Drafts card; the form is ready for the next one
     } catch (e) {
       toast(`Draft not saved: ${e.message}`, 'bad')

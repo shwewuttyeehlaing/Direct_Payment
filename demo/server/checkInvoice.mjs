@@ -34,6 +34,7 @@ import { fileURLToPath } from 'node:url'
 import Anthropic from '@anthropic-ai/sdk'
 import { expandAttachment } from './containers.mjs'
 import { dbPool, dbRoute } from './db.mjs'
+import { saveDraftDb, submitDb, deleteDraftDb } from './dbRequests.mjs'
 
 const MODEL = process.env.AI_MODEL || 'claude-opus-5-5'           // .env AI_MODEL / AI_EFFORT change speed vs care
 const EFFORT = process.env.AI_EFFORT || 'low'          // user 01-Dec-26: low effort (about a third faster than high)
@@ -279,6 +280,20 @@ export function createApi(env) {
           const form = await readJson(req)
           try { return send(res, 200, { db: true, ...(await dbRoute(db, form)) }) }
           catch (e) { console.log(`[db] route: ${e.message}`); return send(res, 502, { db: true, error: `Database: ${e.message}` }) }
+        }
+        // drafts + submit into dp.requests (part 2)
+        const dbCall = async (what, fn) => {
+          try { return send(res, 200, { db: true, ...(await fn()) }) }
+          catch (e) { console.log(`[db] ${what}: ${e.message}`); return send(res, 422, { db: true, error: e.message }) }
+        }
+        if (req.method === 'POST' && parts[1] === 'draft' && parts.length === 2) {
+          const p = await readJson(req)
+          return dbCall('draft', () => saveDraftDb(db, p))
+        }
+        if (req.method === 'DELETE' && parts[1] === 'draft' && parts.length === 3) return dbCall('delete draft', () => deleteDraftDb(db, parts[2]))
+        if (req.method === 'POST' && parts[1] === 'submit' && parts.length === 2) {
+          const p = await readJson(req)
+          return dbCall('submit', () => submitDb(db, p))
         }
         return send(res, 404, { error: 'Not found' })
       }

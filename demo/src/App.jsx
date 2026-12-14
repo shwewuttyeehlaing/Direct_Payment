@@ -9,6 +9,7 @@ import Approvals from './pages/Approvals'
 import RequestDetail from './pages/RequestDetail'
 import HowItWorks from './pages/HowItWorks'
 import SampleRoutes from './pages/SampleRoutes'
+import { dbPayload, dbSubmit, dbDeleteDraft, stepsFromDb } from './lib/dbSave'
 import { USERS, routeFor, loadRequests, nextFormId, resetRequests, saveRequests, loadDrafts, saveDrafts, amountInWords, linesForSave, billToOf } from './data'
 
 const Ctx = createContext(null)
@@ -27,17 +28,22 @@ export default function App() {
   const draftRef = useRef(drafts)
   const updateDrafts = (fn) => { const next = fn(draftRef.current); draftRef.current = next; saveDrafts(next); setDrafts(next) }
   // draft = { draftId, form (fields + file names), aiCheck?, savedAt, requesterId }; files are on the server under draftId
-  const saveDraft = (d) => updateDrafts((list) => [{ ...d, requesterId: user.id, savedAt: new Date().toISOString() },
+  // dbId = its dp.requests row (DRAFT), kept when the draft is saved again
+  const saveDraft = (d) => updateDrafts((list) => [{ dbId: list.find((x) => x.draftId === d.draftId)?.dbId, ...d, requesterId: user.id, savedAt: new Date().toISOString() },
     ...list.filter((x) => x.draftId !== d.draftId)])
   const deleteDraft = (draftId, { keepFiles } = {}) => {
+    const d = draftRef.current.find((x) => x.draftId === draftId)
     updateDrafts((list) => list.filter((x) => x.draftId !== draftId))
     if (!keepFiles) fetch(`/api/files/${encodeURIComponent(draftId)}`, { method: 'DELETE' }).catch(() => {})
+    dbDeleteDraft(d?.dbId)                    // only a DRAFT row is deleted; a submitted one stays
   }
   // submit one saved draft: new form number, files move to it, draft removed
   const submitDraft = async (d) => {
+    const db = await dbSubmit(dbPayload(d.form, d.aiCheck, user, { dbId: d.dbId, folder: d.draftId }))
+    if (db.error) throw new Error(db.error)
     const created = submit({ ...d.form, amount: Number(d.form.amount), amountText: amountInWords(d.form.amount, d.form.currency), lines: linesForSave(d.form),
       billTo: billToOf(d.form.kind === 'SUPPLIER' ? d.form.paymentFor : d.form.expenseFor),   // follows the BU (07-Dec-26)
-      ...(d.aiCheck && { aiCheck: d.aiCheck }) })
+      ...(d.aiCheck && { aiCheck: d.aiCheck }) }, db.db ? db : null)
     let filesOk = false
     try {
       const res = await fetch(`/api/files/${encodeURIComponent(d.draftId)}/move/${encodeURIComponent(created.formId)}`, { method: 'POST' })
@@ -52,14 +58,17 @@ export default function App() {
   const signOut = () => { setUser(null); try { sessionStorage.removeItem('dp-demo-user') } catch { /* ignore */ } }
 
   // Submit a new request: number it, build its route, first step waits.
-  const submit = (form) => {
+  // db = { formId, steps, dbId } when the database took it (dp.submit_request): its number and steps are used
+  const submit = (form, db = null) => {
     const now = new Date().toISOString()
     let created
     update((list) => {
-      const formId = nextFormId(form.kind, form.branch, list)
+      const formId = db?.formId || nextFormId(form.kind, form.branch, list)
       const route = routeFor(form)
-      const steps = route.steps.map((s, i) => ({ ...s, status: i === 0 ? 'PENDING' : 'WAITING', assignedAt: i === 0 ? now : null }))
-      created = { ...form, formId, status: 'IN_APPROVAL', submittedAt: now, steps, tier: route.tier || null, routeSource: route.source,
+      const steps = db ? stepsFromDb(db.steps)
+        : route.steps.map((s, i) => ({ ...s, status: i === 0 ? 'PENDING' : 'WAITING', assignedAt: i === 0 ? now : null }))
+      created = { ...form, formId, status: 'IN_APPROVAL', submittedAt: now, steps, tier: route.tier || null,
+        routeSource: db ? 'db' : route.source, ...(db && { dbId: db.dbId }),
         requesterId: user.id, requesterName: form.requesterName, requesterEmail: user.email,
         history: [{ action: 'Submitted', by: form.requesterName, at: now }] }
       return [created, ...list]

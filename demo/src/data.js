@@ -96,7 +96,7 @@ export function namesMatch(a, b) {
    "... (LFT365/2026) & ... (LFT366/2026) ...". Compared without spaces / case, Myanmar digits as 0-9.
    "LFT365" in the description also counts for the invoice "LFT365/2026". */
 const MM_DIGITS = '၀၁၂၃၄၅၆၇၈၉'
-const normNo = (s) => String(s || '').replace(/[၀-၉]/g, (d) => MM_DIGITS.indexOf(d)).toUpperCase()
+export const normNo = (s) => String(s || '').replace(/[၀-၉]/g, (d) => MM_DIGITS.indexOf(d)).toUpperCase()
   .replace(/^(?:(?:INVOICE|RECEIPT)\s*NO|NO)[.:#\s]+/, '').replace(/\s+/g, '')   // "No. LFT365" -> "LFT365" (keeps "INV-1001")
 const baseNo = (n) => n.split('/')[0]
 export function descHasInvoiceNo(description, invoiceNo) {

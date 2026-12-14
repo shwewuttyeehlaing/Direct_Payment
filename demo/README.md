@@ -18,6 +18,9 @@ On a server (AWS test server): `npm ci`, `npm run build`, then `node server.js`.
 
 Database: `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` in `.env` → the New request page takes the
 approval route from `dp.route_preview` (tag "Database"). Empty `DB_HOST` = the demo's own rules.
+Save draft writes `dp.requests` (DRAFT) + lines, files, invoice payments, AI check; Submit calls `dp.submit_request`
+(form number + `dp.steps`). If the database refuses, the request is not submitted and the reason is shown.
+Approve / reject are still in the browser only.
 
 ## The idea
 Two questions replace 5 apps:
