@@ -5,7 +5,7 @@ import RULES from '../rules.json'
 
 /* Demo page for showing the approval idea to a supervisor.
    Routes come from routeFor() = the REAL SharePoint rule files (exported 25-Nov-26).
-   Cashier and the whole Supplier route are still SAMPLE names (not in the rule files). */
+   Branch steps come from BICApproversList (09-Dec-26). The Supplier route is REAL (07-Dec-26). */
 
 const BASE = { kind: 'SUPPORTING', branch: 'HO', expenseFor: 'PG', expenseType: 'Admin Expense', currency: 'MMK' }
 
@@ -15,10 +15,13 @@ const BY_AMOUNT = [300000, 30000000, 300000000].map((amount) => ({ ...BASE, amou
 // 2) one example per form type
 const EXAMPLES = [
   { title: 'Supporting · Head Office', what: 'Admin Expense · PG', f: { ...BASE, amount: 1200000 } },
+  { title: 'Supporting · Branch · small amount', what: 'Admin Expense · PG · Branch in charge', f: { ...BASE, branch: 'TGU', amount: 300000 } },
   { title: 'Supporting · Branch', what: 'Admin Expense · PG', f: { ...BASE, branch: 'TGU', amount: 1200000 } },
-  { title: 'Marketing · Head Office', what: 'Marketing · PG · P&G / Oral-B', f: { kind: 'MARKETING', branch: 'HO', expenseFor: 'PG', expenseType: 'Marketing', principal: 'P&G', brand: 'Oral-B', amount: 3000000, currency: 'MMK' } },
-  { title: 'Marketing · Branch', what: 'Sponsorship · PDG', f: { kind: 'MARKETING', branch: 'MDY', expenseFor: 'PDG', expenseType: 'Sponsorship', amount: 800000, currency: 'MMK' } },
-  { title: 'Supplier · Head Office only', what: 'Supplier payment', f: { kind: 'SUPPLIER', branch: 'HO', amount: 5000000, currency: 'MMK' } },
+  { title: 'Marketing · Head Office', what: 'Marketing · PG · P&G / Oral-B · Principal Claims', f: { kind: 'MARKETING', branch: 'HO', expenseFor: 'PG', expenseType: 'Marketing', principal: 'P&G', brand: 'Oral-B', budgetSource: 'Principal Claims', amount: 3000000, currency: 'MMK' } },
+  { title: 'Marketing · Head Office · PG Budget', what: 'Marketing · PG · P&G / Oral-B · no AR step', f: { kind: 'MARKETING', branch: 'HO', expenseFor: 'PG', expenseType: 'Marketing', principal: 'P&G', brand: 'Oral-B', budgetSource: 'PG Budget', amount: 3000000, currency: 'MMK' } },
+  { title: 'Marketing · Branch', what: 'Sponsorship · PDG', f: { kind: 'MARKETING', branch: 'MDY', expenseFor: 'PDG', expenseType: 'Sponsorship', budgetSource: 'PDG Principal Claims', amount: 800000, currency: 'MMK' } },
+  { title: 'Supplier · Head Office only · local supplier', what: 'Supplier payment', f: { kind: 'SUPPLIER', branch: 'HO', supplier: 'Arctic Sun Co., Ltd', amount: 5000000, currency: 'MMK' } },
+  { title: 'Supplier · Head Office only · import supplier', what: 'Supplier payment', f: { kind: 'SUPPLIER', branch: 'HO', supplier: 'ABC International Ltd', amount: 5000000, currency: 'MMK' } },
 ]
 
 function Flow({ f, compareTo }) {
@@ -39,7 +42,7 @@ export default function SampleRoutes() {
         <div className="grow">
           <div className="eyebrow">Who approves a direct payment?</div>
           <h2>The form picks the approvers by itself. The requester never chooses them.</h2>
-          <p className="muted small">Names come from the real approval rule lists (exported 25-Nov-26). Cashier and the Supplier route are still sample names.</p>
+          <p className="muted small">Names come from the real approval rule lists (exported 25-Nov-26). Branch steps (BIC, branch account, HO account, cashier) come from BICApproversList.</p>
           <div className="decide-chips">
             <span className="chip static">1 · Form type</span>
             <span className="chip static">2 · Head Office or branch</span>

@@ -5,6 +5,7 @@
    entry forms (19-Nov-26): Direct Payment Request_v7, -MKT_v3, (Supplier Payment)_v2, BR_..._v5, BR_...-MKT_v4
    ===================================================================== */
 import RULES from './rules.json'
+import SUPPLIER_ROWS from './suppliers.json'
 
 /* ---------- form type + branch replace the 5 apps ----------
    (team, 19-Nov-26) Supporting HO/Br · Marketing HO/Br · Supplier HO only · Intercompany HO only (not in demo yet)
@@ -46,15 +47,15 @@ export function oldFormOf(kind, branch) {
 export const BRANCHES = [
   { value: 'HO', label: 'Yangon (Head Office)', meta: 'Head Office' },
   { value: 'BGO', label: 'Bago', meta: 'Branch' },
-  { value: 'HTD', label: 'Hinthada', meta: 'Branch · code guessed' },
+  { value: 'HTD', label: 'Hinthada', meta: 'Branch' },
   { value: 'MGW', label: 'Magway', meta: 'Branch' },
   { value: 'MDY', label: 'Mandalay', meta: 'Branch' },
-  { value: 'MLM', label: 'Mawlamyine', meta: 'Branch · code guessed' },
-  { value: 'MDYPDG', label: 'MDY-PDG', meta: 'Branch · code guessed' },
-  { value: 'MMY', label: 'Myaungmya', meta: 'Branch · code guessed' },
+  { value: 'MLM', label: 'Mawlamyine', meta: 'Branch' },
+  { value: 'MDYPDG', label: 'MDY-PDG', meta: 'Branch' },
+  { value: 'MYA', label: 'Myaungmya', meta: 'Branch' },
   { value: 'NPT', label: 'Naypyitaw', meta: 'Branch' },
-  { value: 'PTN', label: 'Pathein', meta: 'Branch · code guessed' },
-  { value: 'PPN', label: 'Pyapon', meta: 'Branch · code guessed' },
+  { value: 'PTN', label: 'Pathein', meta: 'Branch' },
+  { value: 'PYP', label: 'Pyapon', meta: 'Branch' },
   { value: 'TGI', label: 'Taunggyi', meta: 'Branch' },
   { value: 'TGU', label: 'Taungoo', meta: 'Branch' },
 ]
@@ -67,6 +68,8 @@ export const branchName = (code) => BRANCHES.find((b) => b.value === code)?.labe
    "Pahtama Group Distribution" also accepts how invoices often write it: Pahtama, Pahtama Group,
    Pahtama Group Company Limited, ပထမ ကုမ္ပဏီ (any case / dots / "Co., Ltd"). */
 export const BILL_TO = ['Pahtama Group Distribution', 'Premium Distribution']
+// Bill to follows the business unit (user 07-Dec-26): Expense for (Supporting / Marketing) or Payment for (Supplier)
+export const billToOf = (bu) => ({ PG: 'Pahtama Group Distribution', PDG: 'Premium Distribution' }[bu] || '')
 const IS_PAHTAMA = /pahtama|pa\s*hta\s*ma|ပထမ/i
 const IS_PREMIUM = /premium\s*distribution/i
 // is the Bill to written on an invoice the company chosen on the form? (nothing chosen: any of the two)
@@ -130,15 +133,27 @@ export const LISTS = {
   expenseFor: ['PDG', 'PG'],
   paymentFor: ['PDG', 'PG'],   // REAL (Supplier form)
   // REAL (same on main, MKT and BR; BR calls it "Payment Method")
-  paymentType: ['Cash (with receipt)', 'Cash (without receipt)', 'Bank Transfer (with receipt)', 'Bank Transfer (without receipt)', 'Cheque'],
+  paymentType: ['Cash (with receipt)', 'Cash (without receipt)', 'Bank Transfer (with receipt)', 'Bank Transfer (without receipt)', 'Cheque',
+    'Pay'],   // 'Pay' = mobile wallet (user 07-Dec-26): then Pay service + Pay phone no + Payee name
+  // mobile wallets for Payment type "Pay" (07-Dec-26)
+  payService: ['KBZPay', 'WavePay', 'CB Pay', 'AYA Pay', 'UAB Pay', 'OnePay', 'MPitesan', 'OK Dollar', 'Other'],
+  payServiceAlias: { kpay: 'KBZPay', kbzpay: 'KBZPay', wave: 'WavePay', wavemoney: 'WavePay', cbpay: 'CB Pay', ayapay: 'AYA Pay', uabpay: 'UAB Pay' },
   currency: [{ value: 'MMK', label: 'Myanmar Kyats' }, { value: 'USD', label: 'USD' }, { value: 'THB', label: 'THB' }],   // REAL
   budgetSource: ['Principal Claims', 'PG Budget', 'PDG Budget', 'PDG Principal Claims'],   // REAL (radio buttons)
   departments: ['Abbott Marketing', 'Account', 'Audit, Risk, and Compliance', 'Business Development', 'Corporate Service',
     'Finance', 'General Trade', 'Human Resources', 'Import and Export', 'Information Technology', 'Management',
     'Market Development', 'Modern Trade & Food Service', 'Order Management', 'Sub-Distribution', 'Warehouse & Logistics'],   // REAL
-  // REAL names, but only the first 8 of a long list (real site: load from SAP / DWBI)
-  suppliers: ['ABC International Ltd', 'ACE MYANMAR DISTRIBUTION GROUP CO.,', 'All Time Top Co.,Ltd', 'Arctic Sun Co., Ltd',
-    'ASIA GOLDEN SEA CO.LTD', 'Asiatic Mart Holding PTE LTD', 'Aung Naing Thitsar Co., Ltd', 'Aurora Confectionery'],
+  // REAL (08-Dec-26): master doc\DirectPaymentRequest(SupplierPayment)_List.csv -> tools/import-suppliers.mjs -> suppliers.json
+  suppliers: SUPPLIER_ROWS.map((s) => s.name),
+}
+
+/* Supplier form: the GL account depends on the SUPPLIER (user 05-Dec-26) - and on Payment for (PG 61..., PDG 62...).
+   SAMPLE mapping until Finance sends the real supplier -> GL list (DB: dp.supplier_gl). */
+export const SUPPLIER_GL_IS_SAMPLE = true
+export function supplierGlOf(bu, supplier) {
+  const i = LISTS.suppliers.indexOf(supplier)
+  if (i < 0 || !bu) return null
+  return { glCode: `${bu === 'PDG' ? '62' : '61'}20000${String(i + 1).padStart(4, '0')}`, glName: `Purchases - ${supplier}` }
 }
 
 /* Principal / brand, REAL: the Marketing rules file lists every principal + brand that has approvers,
@@ -211,8 +226,23 @@ export const expenseTypeOptions = (kind, branch, expenseFor) => {
 /* Payee bank info. Live forms (19-Nov-26): Bank Transfer (with/without receipt) or Cheque shows
    Payee Name + Bank Account Number. Cash shows nothing. Marketing BR never shows them; Supplier has no payment type.
    New site (user, 25-Nov-26): the typed account number is replaced by Payee's bank -> Payee's bank account dropdowns. */
+/* Attachments in two groups (user 07-Dec-26): 'voucher' (invoice / receipt, read by the AI) and 'other' (kept, not read).
+   Vouchers are required unless EVERY payment of the request is "... (without receipt)" - then any attachment is enough. */
+export function vouchersRequired(f) {
+  const types = usesLines(f.kind) ? (f.lines || []).map((l) => l.paymentType) : [f.paymentType]
+  return !(types.length > 0 && types.every((t) => /without receipt/i.test(t || '')))
+}
+
+/* Payment type "Pay" = mobile wallet (user 07-Dec-26): Pay service (KBZPay, WavePay ...), Pay phone no, Payee name.
+   Phone: a Myanmar mobile number 09xxxxxxx(xx) or +959...; spaces and dashes are dropped when saved. */
+export const needsPayInfo = (paymentType) => paymentType === 'Pay'
+export const cleanPhone = (s) => String(s || '').replace(/[\s\-().]/g, '')
+export const isMyanmarMobile = (s) => /^(09|\+?959)\d{7,9}$/.test(cleanPhone(s))
+export const payInfoOk = (x) => !!(x.payService && isMyanmarMobile(x.payPhone) && (x.payeeName || '').trim())
+
+// Supplier too since 05-Dec-26 (user: "add payment type ... like in supporting and marketing"); branch Marketing: no
 export const needsBankInfo = (kind, branch, paymentType) =>
-  kind !== 'SUPPLIER' && !(kind === 'MARKETING' && branch !== 'HO') && /^(Bank Transfer|Cheque)/.test(paymentType || '')
+  !(kind === 'MARKETING' && branch !== 'HO') && /^(Bank Transfer|Cheque)/.test(paymentType || '')
 // Expense For options: PDG / PG for every form type and branch
 export const expenseForOptions = () => LISTS.expenseFor
 
@@ -231,11 +261,38 @@ export const BANKS = {
    - Supporting: REAL rules from the SharePoint export (src/rules.json, made by tools/import-rules.mjs)
        route = expense type + business unit (Expense For) + amount tier (T1-T6 by currency)
        HO: Department approver -> Management (if set) -> Account check (if set) -> Finance
-       BR: Department approver -> Management (if set) -> Branch account (BR-AccApprovers) -> Finance
-       + Cashier at the end (not in the rule files; kept from the old forms, sample name)
-   - Marketing: REAL rules (EXP-MKT) · Supplier: FIXED 5 people for any amount (sample names for now)
+       BR: Branch in charge or Department approver -> Management (if set) -> Branch account -> HO account (if needed) -> Finance
+       + Cashier at the end (HO: nilar.pg / cashier@ mailbox; branch: the branch cashier from BICApproversList)
+   - Marketing: REAL rules (EXP-MKT); branch: + BIC, branch account, HO account, branch cashier · Supplier: fixed people
    ===================================================================== */
 const TIERS = ['T1', 'T2', 'T3', 'T4', 'T5', 'T6']
+
+/* Branch in charge (BICApproversList, 09-Dec-26). Supporting branch, Admin Expense / WH & Logistic Expense only:
+     T1        -> "Branch in charge" step (the branch's own BIC) instead of the Department approver
+     mini branch (Hinthada, Pyapon, Myaungmya): T2 -> UserID2, T3+ -> UserID3 as Department approver
+     anything else -> null (rule file)
+   The Power App puts the BIC into the Department Head box; here it is its own step (user 09-Dec-26). */
+export const BIC_EXPENSE_TYPES = ['Admin Expense', 'WH & Logistic Expense']
+function branchFirstStep(f, tier) {
+  if (f.branch === 'HO' || !BIC_EXPENSE_TYPES.includes(f.expenseType)) return null
+  const b = RULES.bic?.[f.branch]
+  if (!b) return null
+  if (tier === 'T1' && b.bic) return { role: 'Branch in charge', ...person(b.bic) }
+  if (b.mini && tier === 'T2' && b.t2) return { role: 'Department approver', ...person(b.t2) }
+  if (b.mini && tier !== 'T2' && b.t3) return { role: 'Department approver', ...person(b.t3) }
+  return null
+}
+
+/* Branch steps from BICApproversList (09-Dec-26), like the Power Apps:
+     Branch account = the branch's account mailbox (BRACCEmail, e.g. bago@)
+     HO account     = HOAccEmail person. Supporting BR skips it for PDG, and for Admin / WH at T1.
+     Cashier        = branch cashier mailbox (BRCashierEmail). Head Office: nilar.pg@ and cashier@ (both get it). */
+const branchOf = (f) => (f.branch && f.branch !== 'HO' ? RULES.bic?.[f.branch] : null)
+const branchAccountStep = (f) => branchOf(f)?.hasBrAcc ? { role: 'Branch account', approverName: `${branchName(f.branch)} branch account`, temp: '' } : null
+const hoAccountStep = (f) => branchOf(f)?.hoAcc ? { role: 'HO account', ...person(branchOf(f).hoAcc) } : null
+const cashierStep = (f) => branchOf(f)?.hasCashier
+  ? { role: 'Cashier', approverName: `${branchName(f.branch)} cashier`, temp: '' }
+  : { role: 'Cashier', approverName: 'Cashier (nilar.pg / cashier@)', temp: '' }
 
 // amount -> tier, e.g. 1,200,000 MMK -> T2 "≤ 2,000,000 MMK"
 export function tierOf(amount, currency = 'MMK') {
@@ -258,7 +315,7 @@ const waitingFor = (missing) => ({ steps: [], source: 'rules', problems: [], mis
 
 export function routeFor(f) {
   if (f.kind === 'MARKETING') return marketingRoute(f)
-  if (f.kind === 'SUPPLIER') return { steps: supplierRoute(), source: 'sample', problems: [], note: SUPPLIER_ROUTE_IS_SAMPLE ? 'Sample names' : null }
+  if (f.kind === 'SUPPLIER') return supplierRoute(f.supplier)   // real people; Local / Import from the supplier list (07-Dec-26)
   const missing = [!f.expenseFor && 'Expense For', !f.expenseType && 'Expense Type', !(Number(f.amount) > 0) && 'Amount'].filter(Boolean)
   if (missing.length) return waitingFor(missing)
   const t = tierOf(f.amount, f.currency)
@@ -272,29 +329,74 @@ export function routeFor(f) {
     return { steps: [], source: 'rules', tier: t, problems: [`No approval rule for "${f.expenseType}" (${f.expenseFor}) in ${list}${deptKey ? `, department ${deptKey}` : ''}. Ask the team to add it.`] }
   }
   const problems = []
-  const s = [{ role: 'Department approver', ...person(rule.dpt) }]
+  const s = [branchFirstStep(f, t.tier) || { role: 'Department approver', ...person(rule.dpt) }]
   if (rule.mgt) s.push({ role: 'Management', ...person(rule.mgt) })
   if (ho) {
     if (rule.acc) s.push({ role: 'Account check', ...person(rule.acc) })
   } else {
-    const acc = RULES.branchAccount[f.branch]?.byType[f.expenseType]
-    if (acc) s.push({ role: 'Branch account', approverName: acc, temp: '' })
-    else problems.push(`Branch account person not set for ${branchName(f.branch)} / ${f.expenseType} (SPEXP-BR-AccApprovers)`)
+    const brAcc = branchAccountStep(f)
+    if (brAcc) s.push(brAcc)
+    else problems.push(`${branchName(f.branch)} is not in BICApproversList (branch account, HO account, cashier).`)
+    const skipHo = f.expenseFor === 'PDG' || (BIC_EXPENSE_TYPES.includes(f.expenseType) && t.tier === 'T1')
+    const hoAcc = !skipHo && hoAccountStep(f)
+    if (hoAcc) s.push(hoAcc)
   }
   s.push({ role: 'Finance', ...person(rule.fin) })
-  s.push({ role: 'Cashier (not in rule files)', approverName: APPROVERS.Cashier, temp: '' })
+  s.push(cashierStep(f))
   return { steps: s.map((x, i) => ({ ...x, stepNo: i + 1 })), source: 'rules', tier: t, problems }
 }
 
 /* Marketing: REAL rules (EXP-MKT) - BU + expense type + principal + brand + tier
    -> Department? -> Management? -> Account check -> AR principal check? -> Finance (+ sample Cashier) */
+/* Marketing lines (user 02-Dec-26): each line has its own Principal, Brand and Branch.
+   Like the Promotion form (doa.build_chain_multi): every (principal, brand)'s own approvers sign, in role order
+   (all Department approvers, then Management, Account check, AR principal check, Finance, Cashier);
+   nobody is asked twice (same person for several brands = one step). Tier = the request total. */
+/* "Charged to" decides Account check (HO) and AR principal check, like the Power App radio (read 09-Dec-26).
+   The AccCheckID column of EXP-MKT is NOT used by the Power App. Branch Marketing: HO account comes from the branch list instead.
+   IDs = Approvers list: 123 Thandar Htet (acc-payable04), 114 Moe Sandar (acc-payable03), 119 Hnin Nwe Nwe Win (acc-arprincipal04). */
+export const CHARGED_TO = {
+  'Principal Claims': { acc: '123', ar: 'rule' },      // AR = the principal's AR person in EXP-MKT
+  'PG Budget': { acc: '123', ar: '' },                  // no AR step
+  'PDG Principal Claims': { acc: '114', ar: '119' },
+  'PDG Budget': { acc: '114', ar: '' },                 // no AR step
+}
+const MKT_ROLE_ORDER = ['Branch in charge', 'Department approver', 'Management', 'Branch account', 'HO account', 'Account check', 'AR principal check', 'Finance']
 function marketingRoute(f) {
   const fixed = fixedPrincipalOf(f.expenseFor, f.expenseType)
-  const principal = fixed?.principal ?? f.principal
-  const brand = fixed?.brand ?? f.brand
+  const lines = f.lines || []
+  const pairs = fixed ? [[fixed.principal, fixed.brand]]
+    : lines.length ? [...new Map(lines.filter((l) => l.principal && l.brand).map((l) => [`${l.principal}|${l.brand}`, [l.principal, l.brand]])).values()]
+    : [[f.principal, f.brand]]
+  if (pairs.length <= 1) return marketingRouteOne(f, ...(pairs[0] || ['', '']))
+  const several = new Set(pairs.map(([p]) => p)).size > 1
+  const label = ([p, b]) => (several ? `${p} / ${b}` : b)
+  const chains = pairs.map(([p, b]) => marketingRouteOne(f, p, b))
+  if (chains.every((c) => !c.steps.length)) return chains[0]
+  const rank = (role) => { const k = MKT_ROLE_ORDER.indexOf(role); return k < 0 ? 99 : k }
+  const all = chains.flatMap((c, ci) => c.steps.map((s, si) => ({ s, ci, si, r: rank(s.role) })))
+    .sort((a, b) => a.r - b.r || a.ci - b.ci || a.si - b.si)
+  const merged = [], seen = new Map()
+  for (const { s, ci } of all) {
+    const prev = seen.get(s.approverName)
+    if (prev) {                                            // nobody asked twice; the Cashier pays the whole request
+      if (!s.role.startsWith('Cashier') && !prev.forWhat.includes(label(pairs[ci]))) prev.forWhat.push(label(pairs[ci]))
+      continue
+    }
+    const st = { ...s, forWhat: s.role.startsWith('Cashier') ? [] : [label(pairs[ci])] }
+    seen.set(s.approverName, st); merged.push(st)
+  }
+  const problems = [...new Set(chains.flatMap((c, ci) => (c.problems || []).map((p) => `${label(pairs[ci])}: ${p}`)))]
+  return { steps: merged.map((s, i) => ({ ...s, forWhat: s.forWhat.join(', '), stepNo: i + 1 })), source: 'rules', tier: chains[0].tier, problems,
+    note: chains.map((c) => c.note).find(Boolean) || null }
+}
+function marketingRouteOne(f, principalIn, brand) {
+  const fixed = fixedPrincipalOf(f.expenseFor, f.expenseType)
+  const principal = fixed?.principal ?? principalIn
   const missing = [!f.expenseFor && 'Expense For', !f.expenseType && 'Expense Type', !principal && 'Principal', !brand && 'Brand',
-    !(Number(f.amount) > 0) && 'Amount'].filter(Boolean)
+    !f.budgetSource && 'Charged to', !(Number(f.amount) > 0) && 'Amount'].filter(Boolean)
   if (missing.length) return waitingFor(missing)
+  const charged = CHARGED_TO[f.budgetSource] || {}
   const t = tierOf(f.amount, f.currency)
   const mkKey = `${f.expenseFor}|${f.expenseType}|${principal}|${brand}`
   const rule = RULES.marketing[mkKey]?.[t.tier]
@@ -303,37 +405,59 @@ function marketingRoute(f) {
   }
   const problems = []
   const s = []
+  // branch Marketing (Power App BR_..._MKT): BIC first, branch account after Management, HO account instead of Account check
+  const br = branchOf(f)
+  if (f.branch !== 'HO' && !br) problems.push(`${branchName(f.branch)} is not in BICApproversList (BIC, branch account, HO account, cashier).`)
+  if (br?.bic) s.push({ role: 'Branch in charge', ...person(br.bic) })
   if (rule.dpt) s.push({ role: 'Department approver', ...person(rule.dpt) })
   if (rule.mgt) s.push({ role: 'Management', ...person(rule.mgt) })
-  if (rule.acc) s.push({ role: 'Account check', ...person(rule.acc) })
-  if (rule.ar) s.push({ role: 'AR principal check', ...person(rule.ar) })
-  else if (f.expenseType !== 'Doca') problems.push('No AR principal check in the rule file for this brand and tier.')
+  if (br) {
+    const brAcc = branchAccountStep(f), hoAcc = hoAccountStep(f)
+    if (brAcc) s.push(brAcc)
+    if (hoAcc) s.push(hoAcc)
+  } else if (charged.acc) s.push({ role: 'Account check', ...person(charged.acc) })
+  if (charged.ar === 'rule') {
+    if (rule.ar) s.push({ role: 'AR principal check', ...person(rule.ar) })
+    else problems.push('No AR principal check in the rule file for this principal and tier.')
+  } else if (charged.ar) s.push({ role: 'AR principal check', ...person(charged.ar) })
   if (rule.fin) s.push({ role: 'Finance', ...person(rule.fin) })
   else problems.push('No Finance approver in the rule file for this brand and tier.')
-  s.push({ role: 'Cashier (not in rule files)', approverName: APPROVERS.Cashier, temp: '' })
+  s.push(cashierStep(f))
   // sub-group BUs in the CSV (PG_ -> PG, Premium / PDG-PSL -> PDG), added 25-Nov-26
   const fromBU = RULES.marketingSourceBU?.[mkKey]
   const clash = RULES.marketingConflicts?.[mkKey]
   if (clash) problems.push(`${principal} / ${brand} is also in rule group "${clash}" with different approvers. This uses the ${f.expenseFor} version — the team should confirm.`)
   const notes = [
     fromBU && `Rule from EXP-MKT group "${fromBU}", counted as ${f.expenseFor}.`,
-    f.branch !== 'HO' && 'Branch steps (Branch In-charge, branch account) are not in the Marketing rule file — same route as Head Office for now.',
   ].filter(Boolean)
   return { steps: s.map((x, i) => ({ ...x, stepNo: i + 1 })), source: 'rules', tier: t, problems, note: notes.join(' ') || null }
 }
 
-/* SUPPLIER (user, 01-Dec-26): the DOA is FIXED - the same 5 people for every supplier payment, any amount
-   (Supplier = Head Office only). Roles = the approver boxes on the old Supplier form.
-   SAMPLE names until the user sends the real 5 people: replace the names and set SUPPLIER_ROUTE_IS_SAMPLE = false. */
-export const SUPPLIER_ROUTE_IS_SAMPLE = true
+/* SUPPLIER (user, 07-Dec-26): REAL and FIXED - the same people for every supplier payment, any amount (HO only).
+   4 steps, 5 people: step 2 depends on the supplier being LOCAL or IMPORT (from the supplier list).
+     1 Theingi Aung (tga@)  ->  2 Account: local = Thandar Htet (acc-payable04@) / import = Moe Sandar (acc-payable03@)
+     ->  3 Ronald Lee (ronaldlee@)  ->  4 Cashier: nilar.pg@ (cashier@ mailbox can act too)
+   DB: dp.rule_supplier (supplier_type ALL / LOCAL / IMPORT) + dp.suppliers (Local / Import). */
+export const SUPPLIER_ROUTE_IS_SAMPLE = false
 export const SUPPLIER_ROUTE = [
-  { role: 'Department Head', approverName: 'Daw Thida Oo' },
-  { role: 'Management', approverName: 'U Zaw Min' },
-  { role: 'Management 2', approverName: 'Daw Su Mon' },
-  { role: 'Account', approverName: 'Ko Htet Aung' },
-  { role: 'Finance', approverName: 'Daw May Thu' },
+  { role: 'Department approver', approverName: 'Theingi Aung', for: 'ALL' },
+  { role: 'Account check', approverName: 'Thandar Htet', for: 'LOCAL' },
+  { role: 'Account check', approverName: 'Moe Sandar', for: 'IMPORT' },
+  { role: 'Finance', approverName: 'Ronald Lee', for: 'ALL' },
+  { role: 'Cashier', approverName: 'Cashier (nilar.pg / cashier@)', for: 'ALL' },   // either mailbox can act
 ]
-const supplierRoute = () => SUPPLIER_ROUTE.map((x, i) => ({ stepNo: i + 1, ...x, temp: '' }))
+/* Local / Import of each supplier - REAL (08-Dec-26, supplier list "comtype": Local | Foreign = Import) */
+export const SUPPLIER_TYPES_ARE_SAMPLE = false
+export const SUPPLIERS = SUPPLIER_ROWS
+const SUPPLIER_TYPE = Object.fromEntries(SUPPLIER_ROWS.map((s) => [s.name, s.type]))
+export const supplierTypeOf = (supplier) => SUPPLIER_TYPE[supplier] || null
+function supplierRoute(supplier) {
+  const type = supplierTypeOf(supplier)
+  if (!supplier) return waitingFor(['Supplier name'])
+  if (!type) return { steps: [], source: 'rules', problems: [`Local or Import is not set for ${supplier} in the supplier list.`] }
+  const steps = SUPPLIER_ROUTE.filter((x) => x.for === 'ALL' || x.for === type).map(({ for: _f, ...x }, i) => ({ stepNo: i + 1, temp: '', ...x }))
+  return { steps, source: 'rules', problems: [], note: SUPPLIER_TYPES_ARE_SAMPLE ? `${type === 'LOCAL' ? 'Local' : 'Import'} supplier (sample list)` : null }
+}
 
 // One made-up person per role, for SAMPLE routes only
 export const APPROVERS = {
@@ -357,7 +481,15 @@ export const USERS = [
   { id: 'u2', name: 'Min Thant', email: 'min.thant@demo.local', position: 'Sales Supervisor', department: 'Sub-Distribution', branch: 'MGW', isRequester: true },
   { id: 'u3', name: 'Hnin Wai', email: 'hnin.wai@demo.local', position: 'Promotion Team Leader', department: 'Market Development', branch: 'MDY', isRequester: true },
   { id: 'u4', name: 'Demo Approver', email: 'approver@demo.local', position: 'Acts as every approver', department: 'Finance', branch: 'HO', isApprover: true, actsAsAll: true },
+  // one test account per approval step (user, 08-Dec-26): acts only when the waiting step has this role, whoever the real person is
+  ...[['u12', 'Branch in charge'], ['u5', 'Department approver'], ['u6', 'Management'], ['u7', 'Account check'], ['u8', 'Branch account'], ['u13', 'HO account'],
+    ['u9', 'AR principal check'], ['u10', 'Finance'], ['u11', 'Cashier']].map(([id, role]) => (
+    { id, name: `Test ${role}`, email: `${id}@demo.local`, position: `${role} step`, department: 'Test', branch: 'HO', isApprover: true, actsAs: role })),
 ]
+// 'Cashier (not in rule files)' -> 'Cashier'
+export const stepRole = (role) => String(role || '').replace(/\s*\(.*\)$/, '')
+// can this signed-in approver act on this step?
+export const actsOn = (user, step) => !!(user?.isApprover && step && (user.actsAsAll || user.actsAs === stepRole(step.role)))
 
 /* ---------- status ---------- */
 export const STATUS_META = {
@@ -366,6 +498,7 @@ export const STATUS_META = {
   APPROVED: { label: 'Approved', tone: 'good' },
   PAID: { label: 'Paid', tone: 'good' },
   REJECTED: { label: 'Rejected', tone: 'bad' },
+  CANCELLED: { label: 'Cancelled', tone: 'neutral' },   // by the requester (07-Dec-26)
   PENDING: { label: 'Pending', tone: 'info' },
   WAITING: { label: 'Waiting', tone: 'neutral' },
 }
@@ -427,34 +560,45 @@ function sample({ formId, kind, branch, status, doneSteps: wanted, rejectAt, req
   const u = USERS.find((x) => x.id === requester)
   const history = [{ action: 'Submitted', by: u.name, at: submittedAt },
     ...steps.filter((s) => s.actedAt).map((s) => ({ action: s.status === 'APPROVED' ? 'Approved' : 'Rejected', by: `${s.approverName} (${s.role})`, at: s.actedAt, comment: s.comment }))]
+  // samples look like today's forms (08-Dec-26): Bill to from the BU, GL filled, Supporting/Marketing as one sub-expense line
+  const bu = kind === 'SUPPLIER' ? rest.paymentFor : rest.expenseFor
+  const gl = kind === 'SUPPLIER' ? supplierGlOf(bu, rest.supplier) : glOf(rest.expenseFor, rest.expenseType, rest.subExpense)
+  const extra = { billTo: billToOf(bu), glCode: gl?.glCode || '', glName: gl?.glName || '' }
+  if (kind !== 'SUPPLIER' && rest.subExpense) {
+    extra.lines = [{ id: 'L0', lineNo: 1, principal: rest.principal || '', brand: rest.brand || '', branch,
+      subExpense: rest.subExpense, glCode: extra.glCode, glName: extra.glName, glEdited: false,
+      amount: rest.amount, currency: 'MMK', amountText: amountInWords(rest.amount, 'MMK'), supplier: rest.supplierName || '',
+      paymentType: rest.paymentType, payeeName: '', bank: '', bankAccount: '', payService: '', payPhone: '',
+      description: rest.description, payMode: 'full', payPct: '' }]
+  }
   return {
     formId, kind, branch, status, submittedAt, steps, history,
     requesterId: u.id, requesterName: u.name, requesterEmail: u.email, requesterPosition: u.position, department: u.department,
-    ccEmails: '', attachments: [], currency: 'MMK', ...rest,
+    ccEmails: '', attachments: [], currency: 'MMK', amountText: amountInWords(rest.amount, 'MMK'), ...extra, ...rest,
   }
 }
 
 export const SAMPLE_REQUESTS = [
   sample({ formId: 'DPF-MGW-41688', kind: 'SUPPORTING', branch: 'MGW', status: 'IN_APPROVAL', doneSteps: 1, requester: 'u2', daysAgo: 3,
-    expenseFor: 'PG', expenseType: 'Admin Expense', amount: 58423, paymentType: 'Cash (without receipt)',
-    description: 'SD bank charges for Aug 2026 (1.8.2026 – 31.8.2026).',
-    attachments: [{ name: 'Bank charges Aug.xlsx' }, { name: 'Bank statement Aug.pdf' }] }),
+    expenseFor: 'PG', expenseType: 'Admin Expense', subExpense: 'Electricity Bill', principal: "Brand's Suntory", brand: 'Emerging', supplierName: 'Magway Electricity Office', amount: 58423, paymentType: 'Cash (without receipt)',
+    description: 'Electricity bill for Aug 2026, Magway office.',
+    attachments: [{ name: 'Electricity bill Aug.pdf' }] }),
   sample({ formId: 'DPFM-MDY-41690', kind: 'MARKETING', branch: 'MDY', status: 'IN_APPROVAL', doneSteps: 3, requester: 'u3', daysAgo: 5,
-    expenseFor: 'PG', expenseType: 'Marketing', principal: 'Nagar Pyan', brand: 'Nagar Pyan', budgetSource: 'Principal Claims',
+    expenseFor: 'PG', expenseType: 'Marketing', principal: 'Nagar Pyan', brand: 'Nagar Pyan', budgetSource: 'Principal Claims', subExpense: 'Promoter Salary', supplierName: 'Promoter team (Mandalay)',
     amount: 240000, paymentType: 'Cash (with receipt)',
     description: 'Promoter gift fee for Nagar Pyan activation, GT outlets (16–19 Jan). Principal claim NP/4/01/006.',
     attachments: [{ name: 'Promoter list.xlsx' }] }),
   sample({ formId: 'DPS-HO-41692', kind: 'SUPPLIER', branch: 'HO', status: 'IN_APPROVAL', doneSteps: 2, requester: 'u1', daysAgo: 2,
-    paymentFor: 'Invoice payment', supplier: 'Golden Pack Co., Ltd.', amount: 3850000,
+    paymentFor: 'PG', supplier: 'Arctic Sun Co., Ltd', amount: 3850000, paymentType: 'Bank Transfer (with receipt)',
     description: 'Carton boxes for Q4 repacking – invoice GP-2026-1182.', attachments: [{ name: 'Invoice GP-2026-1182.pdf' }] }),
   sample({ formId: 'DPF-HO-41685', kind: 'SUPPORTING', branch: 'HO', status: 'PAID', doneSteps: 5, requester: 'u1', daysAgo: 12,
-    expenseFor: 'PG', expenseType: 'Admin Expense', amount: 175000, paymentType: 'Bank Transfer (with receipt)',
+    expenseFor: 'PG', expenseType: 'Admin Expense', subExpense: 'Office Repair', principal: "Brand's Suntory", brand: 'Emerging', supplierName: 'Cool Air Service', amount: 175000, paymentType: 'Bank Transfer (with receipt)',
     description: 'Air-conditioner repair, 3rd floor meeting room.', attachments: [{ name: 'Repair quotation.pdf' }] }),
   sample({ formId: 'DPFM-HO-41687', kind: 'MARKETING', branch: 'HO', status: 'REJECTED', doneSteps: 2, rejectAt: 2, requester: 'u3', daysAgo: 6,
-    expenseFor: 'PG', expenseType: 'Marketing', principal: 'P&G', brand: 'Oral-B', budgetSource: 'PG Budget',
+    expenseFor: 'PG', expenseType: 'Marketing', principal: 'P&G', brand: 'Oral-B', budgetSource: 'PG Budget', subExpense: 'Display / POSM', supplierName: 'Shwe Print House',
     amount: 25000, paymentType: 'Cash (with receipt)', description: 'Oral-B shelf talkers printing.' }),
   sample({ formId: 'DPF-MGW-41689', kind: 'SUPPORTING', branch: 'MGW', status: 'IN_APPROVAL', doneSteps: 5, requester: 'u2', daysAgo: 9,
-    expenseFor: 'PG', expenseType: 'WH & Logistic Expense', amount: 173000, paymentType: 'Cash (with receipt)',
+    expenseFor: 'PG', expenseType: 'WH & Logistic Expense', subExpense: 'Vehicle Repair', principal: "Brand's Suntory", brand: 'Emerging', supplierName: 'Myo Tyre Shop', amount: 173000, paymentType: 'Cash (with receipt)',
     description: 'Truck tyre replacement for delivery van YGN-4B/2231.' }),
 ]
 // The last step is the Cashier: when the cashier approves, the request is PAID.
@@ -491,18 +635,24 @@ export const newDraftId = () => `DFT-${Date.now().toString(36).toUpperCase()}${M
 /* What must be filled before Submit (mirrors the * on the live forms). Used by the form and by My drafts. */
 /* Invoice date must be within one month before today (user, 29-Nov-26): today 29-Nov-26 -> 29-Oct-26 to 29-Nov-26 is OK.
    Uses the AI's invoice_date_iso; checked on the day of Submit, so an old draft is checked again.
-   old = too old (blocks Submit) · future = after today · noDate = no date read (both: the approver looks) */
-export function invoiceDateCheck(aiCheck, now = new Date()) {
+   old = too old (blocks Submit) · future = after today · noDate = no date read (both: the approver looks)
+   oldLater = too old, but the same invoice was paid in part in another request (user 07-Dec-26): a 2nd / 3rd payment
+   comes months later, so it is NOT blocked - shown as a note */
+// % of this invoice in other requests (in approval / paid)
+export const pctBefore = (i, paidBefore = []) => paidBefore.filter((x) => sameInvoice(i, x)).reduce((s, x) => s + x.pct, 0)
+// a later payment = the earlier payment(s) left something (user 08-Dec-26: only part payments may repeat an invoice)
+export const isLaterPayment = (i, paidBefore = []) => { if (i?.duplicate_of) return false; const b = pctBefore(i, paidBefore); return b > 0 && b < 99.5 }
+export function invoiceDateCheck(aiCheck, now = new Date(), paidBefore = []) {
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
   const y = today.getFullYear(), m = today.getMonth() - 1
   const from = new Date(y, m, Math.min(today.getDate(), new Date(y, m + 1, 0).getDate()))   // 31-Mar -> 28/29-Feb
-  const out = { from, old: [], future: [], noDate: [] }
+  const out = { from, old: [], oldLater: [], future: [], noDate: [] }
   for (const inv of aiCheck?.invoices || []) {
     if (inv.duplicate_of || inv.invoice_date_iso === undefined) continue   // undefined = result from before this rule
     const d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(inv.invoice_date_iso)
     if (!d) { out.noDate.push(inv); continue }
     const day = new Date(+d[1], +d[2] - 1, +d[3])
-    if (day < from) out.old.push(inv)
+    if (day < from) (isLaterPayment(inv, paidBefore) ? out.oldLater : out.old).push(inv)
     else if (day > today) out.future.push(inv)
   }
   return out
@@ -510,26 +660,70 @@ export function invoiceDateCheck(aiCheck, now = new Date()) {
 
 /* aiCheck: the latest AI result for these files. Invoices marked "Paid" (27-Nov-26) and invoices
    older than one month (29-Nov-26) block Submit. */
-export function requestChecks(f, aiCheck) {
+/* invoices paid in parts: this request may pay only what is left (user 07-Dec-26) -> the over-paid invoices */
+export function overPaidInvoices(aiCheck, paidBefore = []) {
+  return (aiCheck?.invoices || []).filter((i) => {
+    if (i.duplicate_of || !i.invoice_no) return false
+    const before = pctBefore(i, paidBefore)
+    return before > 0 && before < 99.5 && before + payOf(aiCheck, i).pct > 100.5
+  })
+}
+/* Duplicate invoices are NOT allowed (user 08-Dec-26), except the next part of a part payment:
+   paidInFull = already paid 100% in other requests · duplicateInvoices = the same invoice twice in THIS request */
+export const paidInFull = (aiCheck, paidBefore = []) => (aiCheck?.invoices || []).filter((i) => !i.duplicate_of && i.invoice_no && pctBefore(i, paidBefore) >= 99.5)
+export function duplicateInvoices(aiCheck) {
+  const invs = aiCheck?.invoices || []
+  const free = invs.filter((i) => !i.duplicate_of && i.invoice_no)
+  return invs.filter((i) => i.duplicate_of || free.some((j) => j !== i && free.indexOf(j) < free.indexOf(i) && sameInvoice(i, { invoiceNo: j.invoice_no, seller: j.seller })))
+}
+
+export function requestChecks(f, aiCheckIn, paidBefore = []) {
+  const aiCheck = withFormPay(f, aiCheckIn)   // Full / Part % from the form (07-Dec-26)
   const isSup = f.kind === 'SUPPLIER', isMkt = f.kind === 'MARKETING'
   const route = f.kind ? routeFor(f).steps : []
   return [
     { k: 'Form type', ok: !!f.kind },
     ...(isSup ? [{ k: 'Payment for & supplier', ok: !!(f.paymentFor && f.supplier) }] : []),
+    ...(isSup ? [{ k: 'GL account', ok: !!f.glCode }] : []),   // from the supplier (05-Dec-26)
     ...(f.kind && !isSup ? [{ k: 'Expense for & type', ok: !!(f.expenseFor && f.expenseType) }] : []),
-    ...(isMkt ? [{ k: 'Principal, brand & budget', ok: !!(f.principal && f.brand && f.budgetSource) }] : []),
-    ...(!isSup && subExpenseOptions(f.expenseFor, f.expenseType).length ? [{ k: 'Sub expense', ok: !!f.subExpense }] : []),
-    ...(f.kind ? [{ k: 'Bill to', ok: BILL_TO.includes(f.billTo) }] : []),
-    ...(f.kind && !isSup ? [{ k: 'Supplier name', ok: !!(f.supplierName || '').trim() }] : []),
-    { k: 'Description', ok: !!(f.description || '').trim() },
-    { k: 'Amount & currency', ok: Number(f.amount) > 0 && !!f.currency },
-    ...(f.kind && !isSup ? [{ k: 'Payment type', ok: !!f.paymentType }] : []),
-    ...(needsBankInfo(f.kind, f.branch, f.paymentType) ? [{ k: "Payee's name, bank & account", ok: !!((f.payeeName || '').trim() && f.bank && f.bankAccount) }] : []),
+    ...(isMkt ? [{ k: 'Charged to', ok: !!f.budgetSource }] : []),          // principal + brand are on each line (02-Dec-26)
+    ...(usesLines(f.kind) ? [] : [   // Supporting: these are checked per sub-expense line below (02-Dec-26)
+      ...(!isSup && subExpenseOptions(f.expenseFor, f.expenseType).length ? [{ k: 'Sub expense', ok: !!f.subExpense }] : []),
+      ...(f.kind && !isSup ? [{ k: 'Supplier name', ok: !!(f.supplierName || '').trim() }] : []),
+    ]),
+    ...(f.kind ? [{ k: 'Bill to', ok: !!f.billTo && f.billTo === billToOf(isSup ? f.paymentFor : f.expenseFor) }] : []),
+    ...(usesLines(f.kind) ? [] : [{ k: 'Description', ok: !!(f.description || '').trim() }]),   // lines: each line has one
+    ...(usesLines(f.kind) ? (() => {
+      const lines = linesOf(f)
+      const curs = new Set(lines.map((l) => l.currency))
+      return [
+        { k: 'Sub expense lines', ok: lines.length > 0 && lines.every((l) => lineMissing(f, l).length === 0) },
+        ...(curs.size > 1 ? [{ k: 'One currency for all lines', ok: false }] : []),
+      ]
+    })() : [
+      { k: 'Amount & currency', ok: Number(f.amount) > 0 && !!f.currency },
+      ...(f.payMode === 'part' ? [{ k: 'Part %', ok: pctOk(f.payPct) }] : []),
+      ...(f.kind ? [{ k: 'Payment type', ok: !!f.paymentType }] : []),   // Supplier too (05-Dec-26)
+      ...(needsBankInfo(f.kind, f.branch, f.paymentType) ? [{ k: "Payee's name, bank & account", ok: !!((f.payeeName || '').trim() && f.bank && f.bankAccount) }] : []),
+      ...(needsPayInfo(f.paymentType) ? [{ k: 'Pay service, phone & payee', ok: payInfoOk(f) }] : []),
+    ]),
     { k: 'Requester details', ok: !!(f.requesterName && f.requesterPosition && f.department && f.branch) },
-    { k: 'At least one attachment', ok: (f.attachments || []).length > 0 },
+    // Vouchers (invoices / receipts) are required, except when every payment is "without receipt" (07-Dec-26)
+    ...(vouchersRequired(f)
+      ? [{ k: 'Vouchers (invoices / receipts)', ok: (f.attachments || []).some((a) => a.group !== 'other') }]
+      : [{ k: 'At least one attachment', ok: (f.attachments || []).length > 0 }]),
     ...(f.kind === 'SUPPORTING' || f.kind === 'MARKETING' ? [{ k: 'Approval rule found', ok: route.length > 0 }] : []),
-    ...(paidMarks(aiCheck).length ? [{ k: 'Remove paid invoices', ok: false }] : []),
-    ...(invoiceDateCheck(aiCheck).old.length ? [{ k: 'Invoices within one month', ok: false }] : []),
+    ...(paidMarks(aiCheck, paidBefore).length ? [{ k: 'Remove paid invoices', ok: false }] : []),
+    ...(invoiceDateCheck(aiCheck, undefined, paidBefore).old.length ? [{ k: 'Invoices within one month', ok: false }] : []),
+    ...(paidInFull(aiCheck, paidBefore).length ? [{ k: 'No invoice paid in full before', ok: false }] : []),
+    ...(duplicateInvoices(aiCheck).length ? [{ k: 'Each invoice attached once', ok: false }] : []),
+    ...(overPaidInvoices(aiCheck, paidBefore).length ? [{ k: 'Not more than the % left of an invoice', ok: false }] : []),
+    // later payment of an invoice: same details as the earlier request (07-Dec-26)
+    ...(laterDetailsMismatch(f, aiCheck, paidBefore).length ? [{ k: 'Same details as the earlier payment', ok: false }] : []),
+    ...(f.laterOf && aiCheck && !(aiCheck.invoices || []).some((i) => !i.duplicate_of && sameInvoice(i, f.laterOf))
+      ? [{ k: `Invoice ${f.laterOf.invoiceNo} in the vouchers`, ok: false }] : []),
+    // invoices total must equal the form Amount (user 03-Dec-26); handwritten invoices: approver checks instead
+    ...(aiCheck && compare(aiCheck, f.amount)?.status === 'different' ? [{ k: 'Invoices total = Amount', ok: false }] : []),
     ...((aiCheck?.invoices || []).some((i) => !i.duplicate_of && i.bill_to && !billToMatches(i.bill_to, f.billTo)) ? [{ k: `Invoices billed to ${f.billTo || 'Pahtama'}`, ok: false }] : []),
   ]
 }
@@ -537,4 +731,341 @@ export function requestChecks(f, aiCheck) {
 // "Paid" marks (user 01-Dec-26: Burmese words like "ရှင်းပြီး" never count, only the English word "Paid")
 export const isPaidText = (t) => /paid/i.test(t || 'Paid')
 export const isPaidInvoice = (i) => !!i?.paid_mark && isPaidText(i.paid_mark_text)
-export const paidMarks = (aiCheck) => (aiCheck?.paid || []).filter((p) => isPaidText(p.text))
+/* paidBefore given: a "Paid" mark on an invoice that was paid in part in another request does not count
+   (user 07-Dec-26: the supplier may stamp "Paid 60%" after the 1st payment) - shown as a note for the approver */
+export const paidMarks = (aiCheck, paidBefore = []) => (aiCheck?.paid || []).filter((p) => isPaidText(p.text)
+  && !(aiCheck.invoices || []).some((i) => i.file_name === p.file_name && (i.page || 0) === (p.page || 0) && isLaterPayment(i, paidBefore)))
+
+/* ---------- Sub-expense lines (user, 02-Dec-26) ----------
+   Supporting form: one request can hold several sub expenses (e.g. Fuel 30,000 + Transport 70,000).
+   Each line is one full record: Sub expense, GL, Amount, Currency, Supplier, Payment type, payee bank
+   (Bank Transfer / Cheque), Description, Amount in words.
+   Marketing (02-Dec-26): the same lines + Principal, Brand and Branch on each line (like the Promotion form).
+   The form total = sum of the lines; all lines must use one currency (the DOA tier needs one total).
+   DB: dp.request_lines. */
+export const usesLines = (kind) => kind === 'SUPPORTING' || kind === 'MARKETING'
+let lineSeq = 0
+/* A new line starts EMPTY - nothing is copied from the line above (user 03-Dec-26). Only defaults:
+   branch = the requester's branch, currency = line 1's (all lines must use one currency),
+   principal + brand only for the types with one fixed principal (Doca, Sponsorship, New Product Sample). */
+export const emptyLine = (_unused, defaults = {}) => ({
+  id: `L${Date.now().toString(36)}${lineSeq++}`, subExpense: '', glCode: '', glName: '', glEdited: false,
+  amount: '', currency: defaults.currency || 'MMK', supplier: '', paymentType: '',
+  payeeName: '', bank: '', bankAccount: '', payService: '', payPhone: '', description: '',
+  payMode: 'full', payPct: '',                                               // Full / Part % of its invoice (07-Dec-26)
+  principal: defaults.principal || '',                                      // required on every line (08-Dec-26)
+  brand: defaults.brand || '', branch: defaults.branch || '',
+})
+// old drafts / samples (before lines): one line made from the old single fields
+export const linesOf = (f) => (f.lines?.length ? f.lines : usesLines(f.kind) && (f.subExpense || f.amount || f.paymentType || f.brand)
+  ? [{ ...emptyLine(), id: 'L0', subExpense: f.subExpense || '', glCode: f.glCode || '', glName: f.glName || '', glEdited: !!f.glEdited,
+      amount: f.amount ?? '', currency: f.currency || 'MMK', supplier: f.supplierName || '',
+      paymentType: f.paymentType || '', payeeName: f.payeeName || '', bank: f.bank || '', bankAccount: f.bankAccount || '', description: f.description || '',
+      principal: f.kind === 'MARKETING' ? f.principal || '' : '', brand: f.kind === 'MARKETING' ? f.brand || '' : '', branch: f.branch || '' }]
+  : [])
+const uniq = (a) => [...new Set(a.filter(Boolean))]
+// the header values the rest of the app uses (route tier, AI check, lists), worked out from the lines
+export function linesSummary(lines) {
+  const total = lines.reduce((s, l) => s + (Number(l.amount) || 0), 0)
+  const curs = uniq(lines.map((l) => l.currency))
+  return {
+    amount: total > 0 ? String(Math.round(total * 100) / 100) : '',
+    currency: curs[0] || 'MMK',
+    subExpense: uniq(lines.map((l) => l.subExpense)).join(', '),
+    supplierName: uniq(lines.map((l) => (l.supplier || '').trim())).join('; '),
+    paymentType: uniq(lines.map((l) => l.paymentType)).join(' / '),
+    description: uniq(lines.map((l) => (l.description || '').trim())).join('; '),   // no Description box on the form (03-Dec-26)
+    principal: uniq(lines.map((l) => l.principal)).join(', '),  // Marketing: the lines' principals + brands (titles, lists)
+    brand: uniq(lines.map((l) => l.brand)).join(', '),
+  }
+}
+// what a line still needs (empty = complete)
+export function lineMissing(f, l) {
+  const subs = subExpenseOptions(f.expenseFor, f.expenseType)
+  return [
+    ...(subs.length && !l.subExpense ? ['Sub expense'] : []),
+    ...(!l.principal ? ['Principal'] : []),   // Principal + Brand + Branch: required on every line (user 08-Dec-26)
+    ...(!l.brand ? ['Brand'] : []),
+    ...(!l.branch ? ['Branch'] : []),
+    ...(Number(l.amount) > 0 && l.currency ? [] : ['Amount']),
+    ...(l.payMode === 'part' && !pctOk(l.payPct) ? ['Part %'] : []),
+    ...((l.supplier || '').trim() ? [] : ['Supplier']),
+    ...(l.paymentType ? [] : ['Payment type']),
+    ...(needsBankInfo(f.kind, f.branch, l.paymentType) && !((l.payeeName || '').trim() && l.bank && l.bankAccount) ? ['Payee bank'] : []),
+    ...(needsPayInfo(l.paymentType) && !payInfoOk(l) ? ['Pay service, phone & payee'] : []),
+    ...((l.description || '').trim() ? [] : ['Description']),
+  ]
+}
+/* ---------- What each step may change (user 05-Dec-26) ----------
+   The switches live in the database table dp.step_permissions (permission + role -> on/off) and are changed there
+   with SQL - no admin page. step_permissions.json is the demo's copy of that table (same rows, same names):
+   change a row's is_allowed there to try it. Now: only Finance may change the GL ('edit_gl').
+   The screens only ask canStep(role, 'edit_gl'). 'REQUESTER' = the person filling the form.
+   A role without a row = not allowed (same as dp.can_do). */
+import STEP_PERMISSION_ROWS from './step_permissions.json'
+export const canStep = (role, permission) => {
+  const r = String(role || '').replace(/\s*\(.*\)$/, '')   // 'Cashier (not in rule files)' -> 'Cashier'
+  return STEP_PERMISSION_ROWS.some((x) => x.permission === permission && x.role === r && x.is_allowed)
+}
+
+/* ---------- Export to Excel (user, 08-Dec-26) ----------
+   Who sees what:  requester = own requests;  approver = requests with one of their steps;
+                   roles switched on for 'export_all' in step_permissions (Finance, Account check, Cashier) = every request.
+   One row per sub-expense line (Supplier form: one row per request) + a second sheet with every approval step.
+   DB: dp.v_request_export / dp.v_request_export_steps + dp.export_requests(email, ...) does the same filtering. */
+export function exportScope(user) {
+  if (user?.actsAsAll || (user?.actsAs && canStep(user.actsAs, 'export_all'))) return 'ALL'
+  return user?.isApprover ? 'MY_STEPS' : 'OWN'
+}
+export const EXPORT_SCOPE_LABEL = { ALL: 'All requests', MY_STEPS: 'Requests with your approval step', OWN: 'Your requests' }
+export function requestsForExport(requests, user) {
+  const scope = exportScope(user)
+  if (scope === 'ALL') return requests
+  if (scope === 'OWN') return requests.filter((r) => r.requesterId === user.id)
+  // demo test accounts stand for a role; the real site matches the step's approver / temp email
+  return requests.filter((r) => r.steps.some((s) => s.status !== 'WAITING' && s.status !== 'CANCELLED' && actsOn(user, s)))
+}
+export function exportFilter(list, f) {
+  const day = (iso) => (iso ? iso.slice(0, 10) : '')
+  return list.filter((r) => (!f.from || day(r.submittedAt) >= f.from) && (!f.to || day(r.submittedAt) <= f.to)
+    && (!f.status || r.status === f.status) && (!f.kind || r.kind === f.kind) && (!f.branch || r.branch === f.branch)
+    && (!f.expenseType || r.expenseType === f.expenseType))
+}
+const xDate = (iso) => (iso ? new Date(iso).toLocaleString('sv-SE', { hour12: false }).slice(0, 16) : '')
+const stepAt = (r, role) => xDate(r.steps.find((s) => stepRole(s.role) === role && s.status === 'APPROVED')?.actedAt)
+export const EXPORT_COLUMNS = ['Form number', 'Submitted', 'Status', 'Form type', 'Branch', 'Requester', 'Position', 'Department',
+  'Expense for / Payment for', 'Expense type', 'Bill to', 'Line', 'Principal', 'Brand', 'Line branch', 'Sub expense', 'GL account', 'GL changed by',
+  'Supplier', 'Payment type', 'Payee name', "Payee's bank", "Payee's bank account", 'Pay service', 'Pay phone no', 'Description',
+  'Currency', 'Amount', 'Full / Part', 'Part %', 'Request total', 'Waiting at', 'Finance approved', 'Paid', 'Reject / cancel reason', 'Copied from']
+export function exportRows(list) {
+  return list.flatMap((r) => {
+    const pending = r.steps.find((s) => s.status === 'PENDING')
+    const rejected = r.steps.find((s) => s.status === 'REJECTED')
+    const head = [r.formId, xDate(r.submittedAt), STATUS_META[r.status]?.label || r.status, KINDS[r.kind]?.label || r.kind, branchName(r.branch),
+      r.requesterName, r.requesterPosition || '', r.department || '', r.kind === 'SUPPLIER' ? r.paymentFor : r.expenseFor, r.expenseType || '', r.billTo || '']
+    const tail = [Number(r.amount) || 0, pending ? `${stepRole(pending.role)} (${pending.approverName})` : '',
+      stepAt(r, 'Finance'), r.status === 'PAID' ? stepAt(r, 'Cashier') : '',
+      r.status === 'CANCELLED' ? r.cancelReason || '' : rejected?.comment || '', r.copiedFrom || '']
+    const pay = (x) => [x.payMode === 'part' ? 'Part' : 'Full', x.payMode === 'part' ? Number(x.payPct) || '' : '']
+    if (!usesLines(r.kind)) {
+      return [[...head, 1, '', '', '', '', r.glCode || '', r.glEdited ? r.glEditedBy || 'yes' : '', r.supplier || r.supplierName || '', r.paymentType || '',
+        r.payeeName || '', r.bank || '', r.bankAccount || r.bankAccountNo || '', r.payService || '', r.payPhone || '', r.description || '',
+        r.currency, Number(r.amount) || 0, ...pay(r), ...tail]]
+    }
+    return linesOf(r).map((l, i) => [...head, i + 1, l.principal || '', l.brand || '', l.branch ? branchName(l.branch) : '', l.subExpense || '',
+      l.glCode || '', l.glEdited ? l.glEditedBy || 'yes' : '', l.supplier || '', l.paymentType || '', l.payeeName || '', l.bank || '', l.bankAccount || '',
+      l.payService || '', l.payPhone || '', l.description || '', l.currency || r.currency, Number(l.amount) || 0, ...pay(l), ...tail])
+  })
+}
+export const EXPORT_STEP_COLUMNS = ['Form number', 'Step', 'Role', 'Approver', 'Status', 'For', 'Acted at', 'Remarks']
+export const exportStepRows = (list) => list.flatMap((r) => r.steps.map((s) => [r.formId, s.stepNo, stepRole(s.role), s.approverName,
+  s.status, s.forWhat || '', xDate(s.actedAt), s.comment || '']))
+
+// saved with the request: each line keeps its own Amount in words
+// the lines sent to the AI so it can say which line each invoice pays (08-Dec-26)
+export const linesForAi = (f) => linesOf(f).map((l) => ({ id: l.id, subExpense: l.subExpense, supplier: l.supplier, description: l.description,
+  amount: l.amount, pct: l.payMode === 'part' && pctOk(l.payPct) ? l.payPct : 100 }))
+export const linesForSave = (f) => (usesLines(f.kind) ? linesOf(f).map((l, i) => ({ ...l, lineNo: i + 1, amount: Number(l.amount), amountText: amountInWords(l.amount, l.currency) })) : undefined)
+
+/* ---------- Partial payment per invoice (user, 02-Dec-26) ----------
+   An invoice can be paid in parts over several requests (e.g. 20% + 30% + 50%).
+   The requester sets Pay = Full (default) or Part % on each invoice the AI found; saved in aiCheck.pay:
+     { "<file_name>#<page>": { mode: 'part', pct: 30, total: 1000000 } }   (total: typed by hand when the AI could not read it)
+   The same invoice in earlier requests = same invoice number + same supplier. Rejected requests do not count.
+   DB: dp.invoice_payments. */
+export const invoiceKey = (i) => `${i.file_name}#${i.page || 0}`
+export function payOf(aiCheck, i) {
+  const p = aiCheck?.pay?.[invoiceKey(i)] || {}
+  const part = p.mode === 'part'
+  const pct = part ? Math.min(100, Math.max(0, Number(p.pct) || 0)) : 100
+  const readTotal = i.total_found && i.readable ? Number(i.total) : null
+  const total = readTotal ?? (p.total != null && p.total !== '' ? Number(p.total) : null)
+  return { part, pct, total, typedTotal: readTotal == null && total != null, paying: total == null ? null : Math.round(total * pct) / 100 }
+}
+/* Full / Part % is chosen NEXT TO THE AMOUNT (user 07-Dec-26), not in the AI check box:
+   Supplier form: one choice for its invoice(s) (f.payMode / f.payPct); Supporting + Marketing: one per line
+   (one invoice per line). The Amount = what is paid now. aiCheck.pay is worked out from these:
+   each line is paired with the invoice whose total x % = the line amount, the rest in order. */
+export const pctOk = (v) => { const n = Number(v); return n > 0 && n < 100 }
+const pctOf = (x) => (x?.payMode === 'part' && pctOk(x.payPct) ? Number(x.payPct) : 100)
+export function linePairs(f, result) {
+  const free = (result?.invoices || []).filter((i) => !i.duplicate_of)
+  const lines = linesOf(f)
+  const pairs = lines.map(() => null)
+  const totalOf = (i) => payOf(result, i).total
+  // 1) the line the AI matched by what was bought, the supplier and the amount (user 08-Dec-26)
+  lines.forEach((l, n) => {
+    const k = free.findIndex((i) => i.line_id && i.line_id === l.id)
+    if (k >= 0) pairs[n] = free.splice(k, 1)[0]
+  })
+  // 2) the rest: total x % = the line amount, then in order
+  lines.forEach((l, n) => {
+    if (pairs[n]) return
+    const k = free.findIndex((i) => totalOf(i) != null && Math.abs(Math.round(totalOf(i) * pctOf(l)) / 100 - Number(l.amount)) < 0.5)
+    if (k >= 0) pairs[n] = free.splice(k, 1)[0]
+  })
+  lines.forEach((_, n) => { if (!pairs[n] && free.length) pairs[n] = free.shift() })
+  return pairs
+}
+export function withFormPay(f, result) {
+  if (!result?.invoices || !f) return result
+  const old = result.pay || {}
+  const pay = {}
+  const put = (i, x) => {
+    const k = invoiceKey(i), part = x?.payMode === 'part' && pctOk(x.payPct)   // % not typed yet = Full (the form asks for it)
+    pay[k] = { ...(old[k]?.total != null && old[k].total !== '' && { total: old[k].total }), mode: part ? 'part' : 'full', ...(part && { pct: x.payPct }) }
+  }
+  if (usesLines(f.kind)) { const ls = linesOf(f); linePairs(f, result).forEach((i, n) => { if (i) put(i, ls[n]) }) }
+  else for (const i of result.invoices.filter((x) => !x.duplicate_of)) put(i, f)
+  return { ...result, pay }
+}
+export const hasPayChanges = (aiCheck) => Object.values(aiCheck?.pay || {}).some((p) => p.mode === 'part' || (p.total != null && p.total !== ''))
+// every invoice payment in other requests: { formId, status, invoiceNo, seller, pct, paying }
+export function invoicePaymentsIn(requests, exceptFormId) {
+  const out = []
+  for (const r of requests || []) {
+    if (r.formId === exceptFormId || r.status === 'REJECTED' || r.status === 'CANCELLED' || !r.aiCheck?.invoices) continue   // cancelled = frees the %
+    for (const i of r.aiCheck.invoices) {
+      if (i.duplicate_of || !i.invoice_no) continue
+      const p = payOf(r.aiCheck, i)
+      out.push({ formId: r.formId, status: r.status, invoiceNo: i.invoice_no, seller: i.seller, pct: p.pct, paying: p.paying,
+        request: r, inv: i })   // the earlier request + its invoice: a later payment copies its details (07-Dec-26)
+    }
+  }
+  return out
+}
+/* Invoices total vs form Amount (moved here 03-Dec-26 so the Submit checklist can use it).
+   - sum = what is paid NOW (Part payments: invoice total x %)
+   - "different" BLOCKS Submit (user 03-Dec-26) - but only when the AI read every invoice cleanly:
+     a handwritten / corrected / partly unreadable invoice makes it "unclear" (Can't confirm) instead, because the AI
+     may misread handwriting and nobody may change the AI amount (Finance, 03-Dec-26). The approver checks those by hand.
+   - result.sumEdited: from before 03-Dec-26 (the Edit pencil is gone), still read for old requests */
+export function handwrittenInvoices(result) {
+  return (result?.invoices || []).filter((i) => !i.duplicate_of && (i.handwritten || i.has_corrections || i.unreadable_parts?.length))
+}
+export function compare(result, amount = result?.amount) {
+  if (!result) return null
+  const edited = result.sumEdited != null
+  const payMode = !edited && hasPayChanges(result)
+  const pays = (result.invoices || []).filter((i) => !i.duplicate_of).map((i) => payOf(result, i))
+  const sum = edited ? Number(result.sumEdited) : payMode ? pays.reduce((s, p) => s + (p.paying || 0), 0) : Number(result.sum || 0)
+  const amt = Number(amount || 0)
+  const known = payMode && pays.length > 0 && pays.every((p) => p.total != null)
+  let status = edited || known || result.status === 'match' || result.status === 'different'
+    ? (Math.abs(sum - amt) < 0.5 ? 'match' : 'different') : result.status
+  const handwritten = !edited && status === 'different' && handwrittenInvoices(result).length > 0
+  if (handwritten) status = 'unclear'
+  return { sum, amount: amt, difference: sum - amt, status, edited, payMode, handwritten }
+}
+
+// same invoice = same invoice number (+ same supplier when both are known)
+export const sameInvoice = (inv, earlier) => !!inv.invoice_no && !!earlier.invoiceNo && normNo(inv.invoice_no) === normNo(earlier.invoiceNo)
+  && (!inv.seller || !earlier.seller || namesMatch(inv.seller, earlier.seller))
+
+/* ---------- Later payment of an invoice = the SAME details as the earlier request (user 07-Dec-26) ----------
+   2nd / 3rd payment of an invoice: Expense for, Expense type, Bill to, Sub expense, GL, Supplier, Principal, Brand,
+   Branch, Currency must be the same as the 1st payment (one invoice = one GL). Payment type may change.
+   Two ways in, both copy the details: (1) upload the invoice first -> "Copy its details"; (2) "Pay the rest" on the
+   earlier request. The copied fields are locked on the form (f.laterOf = { formId, invoiceNo, seller }). */
+const LATER_HEAD = { kind: 'Form type', expenseFor: 'Expense for', expenseType: 'Expense type', billTo: 'Bill to', budgetSource: 'Charged to',
+  paymentFor: 'Payment for', supplier: 'Supplier', glCode: 'GL account', currency: 'Currency' }
+const LATER_LINE = { subExpense: 'Sub expense', glCode: 'GL account', supplier: 'Supplier', principal: 'Principal', brand: 'Brand', branch: 'Branch', currency: 'Currency' }
+const headKeysOf = (kind) => (kind === 'SUPPLIER' ? ['kind', 'paymentFor', 'supplier', 'glCode', 'billTo', 'currency']
+  : ['kind', 'expenseFor', 'expenseType', 'billTo', ...(kind === 'MARKETING' ? ['budgetSource'] : [])])
+const LINE_COPY = ['subExpense', 'glCode', 'glName', 'glEdited', 'supplier', 'principal', 'brand', 'branch', 'currency',
+  'paymentType', 'payeeName', 'bank', 'bankAccount', 'payService', 'payPhone', 'description']
+// the line of a SAVED request that paid this invoice (paired by the amount paid then, the rest in order)
+export function savedLineOf(r, inv) {
+  if (!usesLines(r.kind) || !r.aiCheck) return null
+  const lines = linesOf(r)
+  const free = (r.aiCheck.invoices || []).filter((i) => !i.duplicate_of)
+  const pairs = lines.map(() => null)
+  lines.forEach((l, n) => { const k = free.findIndex((i) => i.line_id && i.line_id === l.id); if (k >= 0) pairs[n] = free.splice(k, 1)[0] })
+  lines.forEach((l, n) => {
+    if (pairs[n]) return
+    const k = free.findIndex((i) => { const p = payOf(r.aiCheck, i).paying; return p != null && Math.abs(p - Number(l.amount)) < 0.5 })
+    if (k >= 0) pairs[n] = free.splice(k, 1)[0]
+  })
+  lines.forEach((_, n) => { if (!pairs[n] && free.length) pairs[n] = free.shift() })
+  const n = pairs.findIndex((i) => i && invoiceKey(i) === invoiceKey(inv))
+  return n >= 0 ? lines[n] : null
+}
+// invoices of this form that were paid before: [{ i, first }] (first = the earliest earlier payment)
+export function laterPaymentsIn(aiCheck, paidBefore = []) {
+  const byTime = [...paidBefore].sort((a, b) => String(a.request?.submittedAt || '').localeCompare(String(b.request?.submittedAt || '')))
+  return (aiCheck?.invoices || []).filter((i) => !i.duplicate_of && i.invoice_no)
+    .map((i) => ({ i, first: byTime.find((x) => x.request && sameInvoice(i, x)) })).filter((x) => x.first)
+}
+// a later payment whose details are NOT the same as the earlier request -> [{ formId, invoiceNo, fields: [...] }]
+export function laterDetailsMismatch(f, aiCheck, paidBefore = []) {
+  const out = []
+  const later = laterPaymentsIn(aiCheck, paidBefore)
+  if (!later.length) return out
+  const lines = linesOf(f)
+  const pairs = usesLines(f.kind) ? linePairs(f, aiCheck) : []
+  for (const { i, first } of later) {
+    const r = first.request
+    const bad = headKeysOf(r.kind).filter((k) => String(f[k] ?? '') !== String(r[k] ?? '')).map((k) => LATER_HEAD[k])
+    if (!bad.length && usesLines(r.kind)) {
+      const was = savedLineOf(r, first.inv)
+      const n = pairs.findIndex((x) => x && invoiceKey(x) === invoiceKey(i))
+      const now = n >= 0 ? lines[n] : null
+      // a box the earlier request left empty (old data, before 08-Dec-26) may be filled now
+      if (was && now) for (const [k, label] of Object.entries(LATER_LINE)) if (String(was[k] ?? '') !== '' && String(now[k] ?? '') !== String(was[k] ?? '')) bad.push(label)
+    }
+    if (bad.length) out.push({ formId: r.formId, invoiceNo: i.invoice_no, fields: [...new Set(bad)] })
+  }
+  return out
+}
+// what is still unpaid of an invoice: 100 - every earlier payment (rejected requests do not count)
+export function invoiceLeft(inv, paidBefore = []) {
+  const paid = paidBefore.filter((x) => sameInvoice(inv, x)).reduce((s, x) => s + x.pct, 0)
+  return { paid: Math.round(paid * 100) / 100, left: Math.max(0, Math.round((100 - paid) * 100) / 100) }
+}
+/* the form fields for a later payment of invoice `inv` of request `r`: its details + Part = what is left.
+   Lines: only the line that paid this invoice. Payment type / payee / description are copied too, but stay editable. */
+/* ---------- Copy a request into a new form (user 08-Dec-26): a similar request, or a rejected one sent again ----------
+   Copied: form type, branch, Expense for / type, Charged to, Supplier form fields, every line (sub expense + its own GL,
+   principal, brand, branch, supplier, payment type, payee, description, amount), currency, CC emails.
+   Not copied: the AI check, approvals, history, the later-payment link.
+   Files + Full / Part %: only from a REJECTED or CANCELLED request - its invoices were never paid. From a request in
+   approval or paid they would be duplicate invoices, so the requester attaches the new invoices. */
+export const copyKeepsFiles = (r) => r?.status === 'REJECTED' || r?.status === 'CANCELLED'
+export function copyRequestForm(r) {
+  const keep = copyKeepsFiles(r)
+  const pay = (x) => (keep && x.payMode === 'part' && pctOk(x.payPct) ? { payMode: 'part', payPct: String(x.payPct) } : { payMode: 'full', payPct: '' })
+  const head = { kind: r.kind, branch: r.branch, expenseFor: r.expenseFor || '', expenseType: r.expenseType || '',
+    budgetSource: r.budgetSource || '', currency: r.currency || 'MMK', ccEmails: r.ccEmails || '', copiedFrom: r.formId }
+  if (usesLines(r.kind)) {
+    const lines = linesOf(r).map((l) => {
+      const gl = glOf(r.expenseFor, r.expenseType, l.subExpense)            // the sub expense's own GL (a Finance change is not copied)
+      return { ...emptyLine(), ...Object.fromEntries(LINE_COPY.map((k) => [k, l[k] ?? ''])),
+        glCode: gl?.glCode || l.glDefault || l.glCode || '', glName: gl?.glName || l.glName || '', glEdited: false,
+        amount: l.amount == null ? '' : String(l.amount), ...pay(l) }
+    })
+    return { ...head, lines, ...linesSummary(lines) }
+  }
+  const g = r.kind === 'SUPPLIER' ? supplierGlOf(r.paymentFor, r.supplier) : null
+  return { ...head, paymentFor: r.paymentFor || '', supplier: r.supplier || '', glCode: g?.glCode || '', glName: g?.glName || '',
+    amount: r.amount == null ? '' : String(r.amount), ...pay(r), paymentType: r.paymentType || '', payeeName: r.payeeName || '',
+    bank: r.bank || '', bankAccount: r.bankAccount || '', payService: r.payService || '', payPhone: r.payPhone || '',
+    description: r.description || '', supplierName: r.supplierName || '' }
+}
+
+export function laterPaymentForm(r, inv, paidBefore = []) {
+  const { left } = invoiceLeft(inv, paidBefore)
+  const total = payOf(r.aiCheck, inv).total
+  const amount = total != null ? String(Math.round(total * left) / 100) : ''
+  const pay = left > 0 && left < 100 ? { payMode: 'part', payPct: String(left) } : { payMode: 'full', payPct: '' }
+  const head = { kind: r.kind, expenseFor: r.expenseFor || '', expenseType: r.expenseType || '', billTo: r.billTo || '',
+    budgetSource: r.budgetSource || '', paymentFor: r.paymentFor || '', supplier: r.supplier || '',
+    glCode: r.kind === 'SUPPLIER' ? r.glCode || '' : '', glName: r.kind === 'SUPPLIER' ? r.glName || '' : '', currency: r.currency || 'MMK',
+    laterOf: { formId: r.formId, invoiceNo: inv.invoice_no, seller: inv.seller || '' } }
+  if (usesLines(r.kind)) {
+    const was = savedLineOf(r, inv) || linesOf(r)[0] || {}
+    const line = { ...emptyLine(), ...Object.fromEntries(LINE_COPY.map((k) => [k, was[k] ?? ''])), glEdited: !!was.glEdited, amount, ...pay }
+    return { ...head, lines: [line], ...linesSummary([line]) }
+  }
+  return { ...head, amount, ...pay, paymentType: r.paymentType || '', payeeName: r.payeeName || '', bank: r.bank || '',
+    bankAccount: r.bankAccount || '', payService: r.payService || '', payPhone: r.payPhone || '', description: r.description || '' }
+}

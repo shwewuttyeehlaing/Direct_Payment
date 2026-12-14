@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { FileSearch, Search } from 'lucide-react'
 import { useDemo } from '../App'
 import { Empty, Progress, Segmented, StatusPill } from '../components/ui'
+import ExportButton from '../components/ExportButton'
 import { KINDS, branchName, daysSince, fmtDate, money } from '../data'
 
 export default function MyRequests({ all }) {
@@ -21,11 +22,13 @@ export default function MyRequests({ all }) {
       <div className="toolbar">
         <Segmented value={tab} onChange={setTab} options={[
           { value: 'ALL', label: `All ${count('ALL')}` }, { value: 'IN_APPROVAL', label: `In approval ${count('IN_APPROVAL')}` },
-          { value: 'PAID', label: `Paid ${count('PAID')}` }, { value: 'REJECTED', label: `Rejected ${count('REJECTED')}` }]} />
+          { value: 'PAID', label: `Paid ${count('PAID')}` }, { value: 'REJECTED', label: `Rejected ${count('REJECTED')}` },
+          { value: 'CANCELLED', label: `Cancelled ${count('CANCELLED')}` }]} />
         <Segmented value={kind} onChange={setKind} options={[{ value: 'ANY', label: 'Any type' },
           ...Object.entries(KINDS).map(([k, m]) => ({ value: k, label: m.label }))]} />
         <div className="grow" />
         <div className="input-icon"><Search size={16} /><input className="input" placeholder="Search number, supplier, principal…" value={q} onChange={(e) => setQ(e.target.value)} /></div>
+        <ExportButton start={{ status: tab === 'ALL' ? '' : tab, kind: kind === 'ANY' ? '' : kind }} />
       </div>
       {!list.length ? (
         <Empty icon={FileSearch} title="No requests" />

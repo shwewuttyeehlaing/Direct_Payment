@@ -71,12 +71,12 @@ export function Empty({ icon: Icon = Info, title, children }) {
   )
 }
 
-export function Field({ label, required, hint, children, className = '' }) {
+export function Field({ label, required, hint, error, children, className = '' }) {
   return (
     <label className={`field ${className}`}>
       <span className="field-label">{label}{required && <b className="req">*</b>}</span>
       {children}
-      {hint && <span className="field-hint">{hint}</span>}
+      {error ? <span className="field-error">{error}</span> : hint && <span className="field-hint">{hint}</span>}
     </label>
   )
 }
@@ -162,8 +162,10 @@ export function ChainTimeline({ steps, preview }) {
           <div className="tl-body">
             <div className="tl-who">{s.approverName}</div>
             <div className="tl-role">{s.role}</div>
+            {s.forWhat && <div className="tl-when">For {s.forWhat}</div>}
             {s.temp && <div className="tl-when">Away → temporary approver: {s.temp}</div>}
             {!preview && s.actedAt && <div className="tl-when">{s.status === 'APPROVED' ? 'Approved' : 'Rejected'} · {fmtDateTime(s.actedAt)}</div>}
+            {!preview && s.status === 'CANCELLED' && <div className="tl-when">Cancelled</div>}
             {!preview && s.comment && <div className="tl-comment">“{s.comment}”</div>}
             {!preview && s.status === 'PENDING' && <div className="tl-when">Waiting since {fmtDateTime(s.assignedAt)}</div>}
           </div>

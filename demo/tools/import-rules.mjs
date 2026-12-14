@@ -1,20 +1,21 @@
-/* Turns the exported SharePoint lists (CSV, in C:\MyFolder\DirectPayment\) into src/rules.json for the demo.
+/* Turns the exported SharePoint lists (CSV, in C:\MyFolder\DirectPayment\master doc\) into src/rules.json for the demo.
    Run again whenever the CSV files change:   node tools/import-rules.mjs
 
-   Inputs (exported 25-Nov-26):
+   Inputs (exported 25-Nov-26; SPEXP-HO-Approvers.csv again on 07-Dec-26: Admin Expense 38 -> 36, PDG Acc check 114 -> 111):
      AmountMapping.csv           tiers T1-T6 per currency
      Approvers for dp.csv        approver ID -> name (+ temporary approver)
      SPEXP-HO-Approvers.csv      Supporting HO: expense type (+BU) + tier -> Dpt / Mgt / Acc check / Fin
      SPEXP-BR-Approvers.csv      Supporting BR: expense type (+BU) + tier -> Dpt / Mgt / Fin
      SPEXP-BR-AccApprovers.csv   Supporting BR: branch + expense type -> branch account person
      EXP-MKT-Approvers.csv       Marketing: BU + expense type + principal + brand + tier -> Dpt / Mgt / Acc / AR / Fin
+     BICApproversList.csv        branch -> Branch in charge + mini-branch approvers (09-Dec-26)
    Emails are NOT copied into the demo, only names. */
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
-const SRC = path.resolve(here, '..', '..')             // C:\MyFolder\DirectPayment
+const SRC = path.resolve(here, '..', '..', 'master doc')   // C:\MyFolder\DirectPayment\master doc (07-Dec-26)
 const OUT = path.resolve(here, '..', 'src', 'rules.json')
 
 // small CSV reader: quoted fields, commas inside quotes, empty fields
@@ -81,6 +82,20 @@ for (const r of readCsv('SPEXP-BR-AccApprovers.csv')) {
   branchAccount[r.Branch].byType[r.Expense] = r.Name
 }
 
+// ---- BICApproversList (09-Dec-26): branch code -> Branch in charge (UserID) + mini-branch approvers (UserID2 / UserID3)
+//      Only branches with an HO account person are on the DP forms (same filter as the Power App).
+//      HO account = HOAccEmail matched to an approver ID (emails are not copied). Branch account (BRACCEmail) and
+//      branch cashier (BRCashierEmail) are branch mailboxes with no person, so the demo shows "<branch> branch account".
+const idByEmail = {}
+for (const r of readCsv('Approvers for dp.csv')) if (r.ApproverEmail) idByEmail[r.ApproverEmail.toLowerCase()] = r.ID
+const bic = {}
+for (const r of readCsv('BICApproversList.csv')) {
+  if (!r.BranchCode || !r.HOAccEmail) continue
+  const id = (s) => (/^\d+$/.test(s || '') ? s : '')
+  bic[r.BranchCode] = { branchName: r.BranchName, mini: r.IsMini === 'Y', bic: id(r.UserID), t2: id(r.UserID2), t3: id(r.UserID3),
+    hoAcc: idByEmail[r.HOAccEmail.toLowerCase()] || '', hasBrAcc: !!r.BRACCEmail, hasCashier: !!r.BRCashierEmail }
+}
+
 // ---- Marketing (EXP-MKT): key "BU|expense type|principal|brand" -> { T1: {dpt, mgt, acc, ar, fin}, ... }
 //      The company has 2 BUs: PG (Pahtama Group) and PDG (Premium Distribution) = the form's Expense For.
 //      The CSV also has sub-group BUs; user decided 25-Nov-26 to add them: PG_ (Abbott teams) -> PG,
@@ -119,7 +134,7 @@ for (const bu of Object.keys(principals)) {
   principals[bu] = Object.fromEntries(Object.entries(principals[bu]).sort(([a], [b]) => a.localeCompare(b)).map(([p, b]) => [p, b.sort()]))
 }
 
-fs.writeFileSync(OUT, JSON.stringify({ source: 'SharePoint export 25-Nov-26', tiers, approvers, supportingHO, supportingBR, branchAccount,
+fs.writeFileSync(OUT, JSON.stringify({ source: 'SharePoint export 25-Nov-26', tiers, approvers, supportingHO, supportingBR, branchAccount, bic,
   marketing, marketingSourceBU, marketingConflicts, principals, fixedPrincipal, marketingSkipped: skipped }, null, 1))
-console.log(`rules.json: ${Object.keys(approvers).length} approvers, ${Object.keys(supportingHO).length} HO rules, ${Object.keys(supportingBR).length} BR rules, ${Object.keys(branchAccount).length} branches with account person`)
+console.log(`rules.json: ${Object.keys(approvers).length} approvers, ${Object.keys(supportingHO).length} HO rules, ${Object.keys(supportingBR).length} BR rules, ${Object.keys(branchAccount).length} branches with account person, ${Object.keys(bic).length} branches with BIC`)
 console.log(`marketing: ${Object.keys(marketing).length} rule sets; principals PG ${Object.keys(principals.PG).length}, PDG ${Object.keys(principals.PDG).length}; from sub-group BUs ${Object.keys(marketingSourceBU).length}; conflicts ${JSON.stringify(marketingConflicts)}; skipped rows ${JSON.stringify(skipped)}`)

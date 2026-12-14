@@ -1,0 +1,22 @@
+[
+  { "permission": "edit_gl", "role": "REQUESTER", "is_allowed": false },
+  { "permission": "edit_gl", "role": "Department approver", "is_allowed": false },
+  { "permission": "edit_gl", "role": "Management", "is_allowed": false },
+  { "permission": "edit_gl", "role": "Account check", "is_allowed": false },
+  { "permission": "edit_gl", "role": "Branch in charge", "is_allowed": false },
+  { "permission": "edit_gl", "role": "Branch account", "is_allowed": false },
+  { "permission": "edit_gl", "role": "HO account", "is_allowed": false },
+  { "permission": "edit_gl", "role": "AR principal check", "is_allowed": false },
+  { "permission": "edit_gl", "role": "Finance", "is_allowed": true },
+  { "permission": "edit_gl", "role": "Cashier", "is_allowed": false },
+  { "permission": "export_all", "role": "REQUESTER", "is_allowed": false },
+  { "permission": "export_all", "role": "Department approver", "is_allowed": false },
+  { "permission": "export_all", "role": "Management", "is_allowed": false },
+  { "permission": "export_all", "role": "Account check", "is_allowed": true },
+  { "permission": "export_all", "role": "Branch in charge", "is_allowed": false },
+  { "permission": "export_all", "role": "Branch account", "is_allowed": false },
+  { "permission": "export_all", "role": "HO account", "is_allowed": false },
+  { "permission": "export_all", "role": "AR principal check", "is_allowed": false },
+  { "permission": "export_all", "role": "Finance", "is_allowed": true },
+  { "permission": "export_all", "role": "Cashier", "is_allowed": true }
+]

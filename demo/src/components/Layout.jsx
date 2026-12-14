@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { CreditCard, FilePlus2, ListChecks, Inbox, Files, LayoutGrid, LogOut, Menu, Lightbulb, RotateCcw, Route, PanelLeft } from 'lucide-react'
 import { useDemo } from '../App'
+import { actsOn } from '../data'
 
 const TITLES = {
   '/new': ['Raise', 'New direct payment'],
@@ -20,7 +21,7 @@ export default function Layout() {
   const [slim, setSlim] = useState(() => { try { return localStorage.getItem('dp-demo-rail-slim') === '1' } catch { return false } })
   const toggleSlim = () => setSlim((v) => { try { localStorage.setItem('dp-demo-rail-slim', v ? '0' : '1') } catch { /* ignore */ } return !v })
   const L = (text) => <span className="nav-label">{text}</span>
-  const pending = requests.filter((r) => r.status === 'IN_APPROVAL').length
+  const pending = requests.filter((r) => r.status === 'IN_APPROVAL' && actsOn(user, r.steps.find((s) => s.status === 'PENDING'))).length
 
   const [crumb, title] = TITLES[loc.pathname] || (loc.pathname.startsWith('/requests/') ? ['Request', decodeURIComponent(loc.pathname.split('/')[2])] : ['', ''])
   const initials = user.name.split(' ').map((p) => p[0]).slice(0, 2).join('').toUpperCase()

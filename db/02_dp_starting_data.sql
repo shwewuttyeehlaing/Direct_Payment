@@ -1,7 +1,7 @@
 /* =====================================================================================
    Direct Payment Request - starting data (schema "dp")
    Version History
-     26-Nov-26  made by make_db_sql.mjs from the SharePoint CSV exports (do not edit by hand - run the script again)
+     14-Dec-26  made by make_db_sql.mjs from the SharePoint CSV exports (do not edit by hand - run the script again)
 
    HOW TO RUN: after 01_dp_schema.sql, in database processapproval. One transaction.
    Running it again replaces the lists, tiers, approvers and rules (requests are not touched).
@@ -14,7 +14,7 @@
 
 BEGIN;
 
-TRUNCATE dp.rule_supporting, dp.rule_branch_account, dp.rule_marketing, dp.amount_tiers, dp.lists, dp.expense_types, dp.sub_expense_types;
+TRUNCATE dp.rule_supporting, dp.branches, dp.rule_marketing, dp.rule_charged_to, dp.rule_supplier, dp.suppliers, dp.amount_tiers, dp.lists, dp.expense_types, dp.sub_expense_types;
 DELETE FROM dp.approvers;   -- after the rule tables (they point at approvers)
 
 -- dropdowns (from the live forms, read 19-Nov-26; Refresh Delight removed)
@@ -26,13 +26,23 @@ INSERT INTO dp.lists (list_name, value, label, sort_order) VALUES
   ('payment_type', 'Bank Transfer (with receipt)', 'Bank Transfer (with receipt)', 3),
   ('payment_type', 'Bank Transfer (without receipt)', 'Bank Transfer (without receipt)', 4),
   ('payment_type', 'Cheque', 'Cheque', 5),
+  ('payment_type', 'Pay', 'Pay', 6),
   ('currency', 'MMK', 'Myanmar Kyats', 1),
   ('currency', 'USD', 'USD', 2),
   ('currency', 'THB', 'THB', 3),
   ('budget_source', 'Principal Claims', 'Principal Claims', 1),
   ('budget_source', 'PG Budget', 'PG Budget', 2),
   ('budget_source', 'PDG Budget', 'PDG Budget', 3),
-  ('budget_source', 'PDG Principal Claims', 'PDG Principal Claims', 4);
+  ('budget_source', 'PDG Principal Claims', 'PDG Principal Claims', 4),
+  ('pay_service', 'KBZPay', 'KBZPay', 1),
+  ('pay_service', 'WavePay', 'WavePay', 2),
+  ('pay_service', 'CB Pay', 'CB Pay', 3),
+  ('pay_service', 'AYA Pay', 'AYA Pay', 4),
+  ('pay_service', 'UAB Pay', 'UAB Pay', 5),
+  ('pay_service', 'OnePay', 'OnePay', 6),
+  ('pay_service', 'MPitesan', 'MPitesan', 7),
+  ('pay_service', 'OK Dollar', 'OK Dollar', 8),
+  ('pay_service', 'Other', 'Other', 9);
 
 INSERT INTO dp.expense_types (kind, office, bu, expense_type, sort_order) VALUES
   ('SUPPORTING', 'HO', 'PDG', 'Admin Expense', 1),
@@ -226,7 +236,7 @@ INSERT INTO dp.approvers (approver_id, approver_name, approver_email, temp_appro
   (35, 'Pan Ei Phyu', 'tgi-bic@pahtama.com', NULL, NULL),
   (36, 'Lin Lin Soe', 'llsoe@pahtama.com', NULL, NULL),
   (37, 'Myo Myo Kyaw', 'myomyokyaw@pahtama.com', NULL, NULL),
-  (38, 'Aye Thitsar', NULL,                     'Lin Lin Soe', 'llsoe@pahtama.com'),
+  (38, 'May Zun Oo', 'mayzunoo@pahtama.com', 'Lin Lin Soe', 'llsoe@pahtama.com'),
   (39, 'Aye Aye Htun', 'aat@pahtama.com', NULL, NULL),
   (41, 'Ei Ei Thwe', 'eethwe@pahtama.com', NULL, NULL),
   (43, 'Sundaram pk', 'sundaram.pk@pahtama.com', NULL, NULL),
@@ -326,18 +336,18 @@ INSERT INTO dp.approvers (approver_id, approver_name, approver_email, temp_appro
 
 -- Supporting rules (SPEXP-HO-Approvers.csv, SPEXP-BR-Approvers.csv)
 INSERT INTO dp.rule_supporting (office, bu, expense_type, department, tier, dpt_approver_id, mgt_approver_id, acc_check_id, fin_approver_id) VALUES
-  ('HO', 'PG', 'Admin Expense', '', 'T1', 38, NULL, 120, 99),
-  ('HO', 'PG', 'Admin Expense', '', 'T2', 38, NULL, 120, 99),
+  ('HO', 'PG', 'Admin Expense', '', 'T1', 36, NULL, 120, 99),
+  ('HO', 'PG', 'Admin Expense', '', 'T2', 36, NULL, 120, 99),
   ('HO', 'PG', 'Admin Expense', '', 'T3', 87, NULL, 120, 39),
   ('HO', 'PG', 'Admin Expense', '', 'T4', 87, 2, 120, 41),
   ('HO', 'PG', 'Admin Expense', '', 'T5', 87, 2, 120, 3),
   ('HO', 'PG', 'Admin Expense', '', 'T6', 87, 2, 120, 3),
-  ('HO', 'PDG', 'Admin Expense', '', 'T1', 38, NULL, 114, 99),
-  ('HO', 'PDG', 'Admin Expense', '', 'T2', 38, NULL, 114, 99),
-  ('HO', 'PDG', 'Admin Expense', '', 'T3', 87, NULL, 114, 39),
-  ('HO', 'PDG', 'Admin Expense', '', 'T4', 87, 2, 114, 41),
-  ('HO', 'PDG', 'Admin Expense', '', 'T5', 87, 2, 114, 3),
-  ('HO', 'PDG', 'Admin Expense', '', 'T6', 87, 2, 114, 3),
+  ('HO', 'PDG', 'Admin Expense', '', 'T1', 36, NULL, 111, 99),
+  ('HO', 'PDG', 'Admin Expense', '', 'T2', 36, NULL, 111, 99),
+  ('HO', 'PDG', 'Admin Expense', '', 'T3', 87, NULL, 111, 39),
+  ('HO', 'PDG', 'Admin Expense', '', 'T4', 87, 2, 111, 41),
+  ('HO', 'PDG', 'Admin Expense', '', 'T5', 87, 2, 111, 3),
+  ('HO', 'PDG', 'Admin Expense', '', 'T6', 87, 2, 111, 3),
   ('HO', 'PG', 'Export Payment', 'Warehouse', 'T1', 11, 12, NULL, 3),
   ('HO', 'PG', 'Export Payment', 'Warehouse', 'T2', 11, 12, NULL, 3),
   ('HO', 'PG', 'Export Payment', 'Warehouse', 'T3', 11, 12, NULL, 3),
@@ -404,12 +414,12 @@ INSERT INTO dp.rule_supporting (office, bu, expense_type, department, tier, dpt_
   ('HO', 'PG', 'Order Management (OM) Expense', '', 'T4', 13, 2, 120, 41),
   ('HO', 'PG', 'Order Management (OM) Expense', '', 'T5', 13, 2, 120, 3),
   ('HO', 'PG', 'Order Management (OM) Expense', '', 'T6', 13, 2, 120, 3),
-  ('HO', 'PDG', 'Order Management (OM) Expense', '', 'T1', 13, NULL, 114, 99),
-  ('HO', 'PDG', 'Order Management (OM) Expense', '', 'T2', 13, NULL, 114, 99),
-  ('HO', 'PDG', 'Order Management (OM) Expense', '', 'T3', 13, NULL, 114, 39),
-  ('HO', 'PDG', 'Order Management (OM) Expense', '', 'T4', 13, 2, 114, 41),
-  ('HO', 'PDG', 'Order Management (OM) Expense', '', 'T5', 13, 2, 114, 3),
-  ('HO', 'PDG', 'Order Management (OM) Expense', '', 'T6', 13, 2, 114, 3),
+  ('HO', 'PDG', 'Order Management (OM) Expense', '', 'T1', 13, NULL, 111, 99),
+  ('HO', 'PDG', 'Order Management (OM) Expense', '', 'T2', 13, NULL, 111, 99),
+  ('HO', 'PDG', 'Order Management (OM) Expense', '', 'T3', 13, NULL, 111, 39),
+  ('HO', 'PDG', 'Order Management (OM) Expense', '', 'T4', 13, 2, 111, 41),
+  ('HO', 'PDG', 'Order Management (OM) Expense', '', 'T5', 13, 2, 111, 3),
+  ('HO', 'PDG', 'Order Management (OM) Expense', '', 'T6', 13, 2, 111, 3),
   ('HO', 'PG', 'RA Expense', '', 'T1', 101, NULL, 122, 99),
   ('HO', 'PG', 'RA Expense', '', 'T2', 101, NULL, 122, 99),
   ('HO', 'PG', 'RA Expense', '', 'T3', 101, 2, 122, 39),
@@ -422,12 +432,12 @@ INSERT INTO dp.rule_supporting (office, bu, expense_type, department, tier, dpt_
   ('HO', 'PG', 'WH & Logistic Expense', '', 'T4', 44, 2, 109, 41),
   ('HO', 'PG', 'WH & Logistic Expense', '', 'T5', 44, 2, 109, 3),
   ('HO', 'PG', 'WH & Logistic Expense', '', 'T6', 44, 2, 109, 3),
-  ('HO', 'PDG', 'WH & Logistic Expense', '', 'T1', 44, NULL, 114, 99),
-  ('HO', 'PDG', 'WH & Logistic Expense', '', 'T2', 44, NULL, 114, 99),
-  ('HO', 'PDG', 'WH & Logistic Expense', '', 'T3', 44, NULL, 114, 39),
-  ('HO', 'PDG', 'WH & Logistic Expense', '', 'T4', 44, 2, 114, 41),
-  ('HO', 'PDG', 'WH & Logistic Expense', '', 'T5', 44, 2, 114, 3),
-  ('HO', 'PDG', 'WH & Logistic Expense', '', 'T6', 44, 2, 114, 3),
+  ('HO', 'PDG', 'WH & Logistic Expense', '', 'T1', 44, NULL, 111, 99),
+  ('HO', 'PDG', 'WH & Logistic Expense', '', 'T2', 44, NULL, 111, 99),
+  ('HO', 'PDG', 'WH & Logistic Expense', '', 'T3', 44, NULL, 111, 39),
+  ('HO', 'PDG', 'WH & Logistic Expense', '', 'T4', 44, 2, 111, 41),
+  ('HO', 'PDG', 'WH & Logistic Expense', '', 'T5', 44, 2, 111, 3),
+  ('HO', 'PDG', 'WH & Logistic Expense', '', 'T6', 44, 2, 111, 3),
   ('HO', 'PDG', 'Admin Expense(Branches Operation)', '', 'T1', 78, NULL, NULL, 99),
   ('HO', 'PDG', 'Admin Expense(Branches Operation)', '', 'T2', 78, NULL, NULL, 99),
   ('HO', 'PDG', 'Admin Expense(Branches Operation)', '', 'T3', 87, NULL, NULL, 39),
@@ -495,44 +505,134 @@ INSERT INTO dp.rule_supporting (office, bu, expense_type, department, tier, dpt_
   ('BR', 'PDG', 'IT Expense (Hardware)', '', 'T5', 10, 2, NULL, 3),
   ('BR', 'PDG', 'IT Expense (Hardware)', '', 'T6', 10, 2, NULL, 3);
 
--- Branch account person (SPEXP-BR-AccApprovers.csv)
-INSERT INTO dp.rule_branch_account (branch_code, branch_name, bu, expense_type, account_name, account_email) VALUES
-  ('TGU', 'Taungoo', 'PG', 'Admin Expense', 'Ni Ni Win', 'accountpayable@pahtama.com'),
-  ('TGU', 'Taungoo', 'PG', 'IT Expense (Hardware)', 'Ni Ni Win', 'accountpayable@pahtama.com'),
-  ('TGU', 'Taungoo', 'PG', 'IT Expense (ERP)', 'Ni Ni Win', 'accountpayable@pahtama.com'),
-  ('TGU', 'Taungoo', 'PG', 'WH & Logistic Expense', 'Ni Ni Win', 'accountpayable@pahtama.com'),
-  ('TGU', 'Taungoo', 'PG', 'HR Expense', 'Ni Ni Win', 'accountpayable@pahtama.com'),
-  ('TGU', 'Taungoo', 'PG', 'Order Management (OM) Expense', 'Ni Ni Win', 'accountpayable@pahtama.com'),
-  ('TGI', 'Taunggyi', 'PG', 'Admin Expense', 'Ni Ni Win', 'accountpayable@pahtama.com'),
-  ('TGI', 'Taunggyi', 'PG', 'IT Expense (Hardware)', 'Ni Ni Win', 'accountpayable@pahtama.com'),
-  ('TGI', 'Taunggyi', 'PG', 'IT Expense (ERP)', 'Ni Ni Win', 'accountpayable@pahtama.com'),
-  ('TGI', 'Taunggyi', 'PG', 'WH & Logistic Expense', 'Ni Ni Win', 'accountpayable@pahtama.com'),
-  ('TGI', 'Taunggyi', 'PG', 'HR Expense', 'Ni Ni Win', 'accountpayable@pahtama.com'),
-  ('TGI', 'Taunggyi', 'PG', 'Order Management (OM) Expense', 'Ni Ni Win', 'accountpayable@pahtama.com'),
-  ('BGO', 'Bago', 'PG', 'Admin Expense', 'Hnin Wai Wai Phyo', 'acc-payable02@pahtama.com'),
-  ('BGO', 'Bago', 'PG', 'IT Expense (Hardware)', 'Hnin Wai Wai Phyo', 'acc-payable02@pahtama.com'),
-  ('BGO', 'Bago', 'PG', 'IT Expense (ERP)', 'Hnin Wai Wai Phyo', 'acc-payable02@pahtama.com'),
-  ('BGO', 'Bago', 'PG', 'WH & Logistic Expense', 'Hnin Wai Wai Phyo', 'acc-payable02@pahtama.com'),
-  ('BGO', 'Bago', 'PG', 'HR Expense', 'Hnin Wai Wai Phyo', 'acc-payable02@pahtama.com'),
-  ('BGO', 'Bago', 'PG', 'Order Management (OM) Expense', 'Hnin Wai Wai Phyo', 'acc-payable02@pahtama.com'),
-  ('NPT', 'Naypyitaw', 'PG', 'Admin Expense', 'Yunn Kyi Pyar', 'acc-ap01@pahtama.com'),
-  ('NPT', 'Naypyitaw', 'PG', 'IT Expense (Hardware)', 'Yunn Kyi Pyar', 'acc-ap01@pahtama.com'),
-  ('NPT', 'Naypyitaw', 'PG', 'IT Expense (ERP)', 'Yunn Kyi Pyar', 'acc-ap01@pahtama.com'),
-  ('NPT', 'Naypyitaw', 'PG', 'WH & Logistic Expense', 'Yunn Kyi Pyar', 'acc-ap01@pahtama.com'),
-  ('NPT', 'Naypyitaw', 'PG', 'HR Expense', 'Yunn Kyi Pyar', 'acc-ap01@pahtama.com'),
-  ('NPT', 'Naypyitaw', 'PG', 'Order Management (OM) Expense', 'Yunn Kyi Pyar', 'acc-ap01@pahtama.com'),
-  ('PTN', 'Pathein', 'PG', 'Admin Expense', 'Htet Htet Lwin', 'htethtetlwin@pahtama.com'),
-  ('PTN', 'Pathein', 'PG', 'IT Expense (Hardware)', 'Htet Htet Lwin', 'htethtetlwin@pahtama.com'),
-  ('PTN', 'Pathein', 'PG', 'IT Expense (ERP)', 'Htet Htet Lwin', 'htethtetlwin@pahtama.com'),
-  ('PTN', 'Pathein', 'PG', 'WH & Logistic Expense', 'Htet Htet Lwin', 'htethtetlwin@pahtama.com'),
-  ('PTN', 'Pathein', 'PG', 'HR Expense', 'Htet Htet Lwin', 'htethtetlwin@pahtama.com'),
-  ('PTN', 'Pathein', 'PG', 'Order Management (OM) Expense', 'Htet Htet Lwin', 'htethtetlwin@pahtama.com'),
-  ('MGW', 'Magway', 'PG', 'Admin Expense', 'Htet Htet Lwin', 'htethtetlwin@pahtama.com'),
-  ('MGW', 'Magway', 'PG', 'IT Expense (Hardware)', 'Htet Htet Lwin', 'htethtetlwin@pahtama.com'),
-  ('MGW', 'Magway', 'PG', 'IT Expense (ERP)', 'Htet Htet Lwin', 'htethtetlwin@pahtama.com'),
-  ('MGW', 'Magway', 'PG', 'WH & Logistic Expense', 'Htet Htet Lwin', 'htethtetlwin@pahtama.com'),
-  ('MGW', 'Magway', 'PG', 'HR Expense', 'Htet Htet Lwin', 'htethtetlwin@pahtama.com'),
-  ('MGW', 'Magway', 'PG', 'Order Management (OM) Expense', 'Htet Htet Lwin', 'htethtetlwin@pahtama.com');
+-- Branches (BICApproversList.csv) + HO cashier
+INSERT INTO dp.branches (branch_code, branch_name, is_mini, bic_approver_id, mini_t2_approver_id, mini_t3_approver_id, branch_account_name, branch_account_email, ho_account_id, cashier_name, cashier_email, cashier_email2) VALUES
+  ('HO', 'Yangon (Head Office)', FALSE, NULL, NULL, NULL, NULL, NULL, NULL, 'Cashier (nilar.pg / cashier@)', 'nilar.pg@pahtama.com', 'cashier@pahtama.com'),
+  ('BGO', 'Bago', FALSE, 16, NULL, NULL, 'Bago branch account', 'bago@pahtama.com', 120, 'Bago cashier', 'bgo-finance@pahtama.com', NULL),
+  ('MGW', 'Magway', FALSE, 19, NULL, NULL, 'Magway branch account', 'magway@pahtama.com', 86, 'Magway cashier', 'mgw-finance@pahtama.com', NULL),
+  ('MDY', 'Mandalay', FALSE, 24, NULL, NULL, 'Mandalay branch account', 'mdy-account@pahtama.com', 123, 'Mandalay cashier', 'ayarlwin@pahtama.com', NULL),
+  ('MLM', 'Mawlamyine', FALSE, 21, NULL, NULL, 'Mawlamyine branch account', 'mawlamyine@pahtama.com', 123, 'Mawlamyine cashier', 'mlm-finance@pahtama.com', NULL),
+  ('NPT', 'Naypyitaw', FALSE, 26, NULL, NULL, 'Naypyitaw branch account', 'naypyitaw@pahtama.com', 109, 'Naypyitaw cashier', 'npt-finance@pahtama.com', NULL),
+  ('PTN', 'Pathein', FALSE, 29, NULL, NULL, 'Pathein branch account', 'pathein@pahtama.com', 86, 'Pathein cashier', 'ptn-finance@pahtama.com', NULL),
+  ('TGU', 'Taungoo', FALSE, 34, NULL, NULL, 'Taungoo branch account', 'taungoo@pahtama.com', 107, 'Taungoo cashier', 'tgo-finance@pahtama.com', NULL),
+  ('TGI', 'Taunggyi', FALSE, 35, NULL, NULL, 'Taunggyi branch account', 'taunggyi@pahtama.com', 107, 'Taunggyi cashier', 'tgi-finance@pahtama.com', NULL),
+  ('MDYPDG', 'MDY-PDG', FALSE, 24, NULL, NULL, 'MDY-PDG branch account', 'acc-ap02@pahtama.com', 121, 'MDY-PDG cashier', 'mdy-finofficer01@premiumgroup.com.mm', NULL),
+  ('HTD', 'Hinthada', TRUE, 131, 61, 69, 'Hinthada branch account', 'hinthada@pahtama.com', 86, 'Hinthada cashier', 'htd-finance@pahtama.com', NULL),
+  ('PYP', 'Pyapon', TRUE, 131, 61, 69, 'Pyapon branch account', 'pyapon@pahtama.com', 109, 'Pyapon cashier', 'pyp-finance@pahtama.com', NULL),
+  ('MYA', 'Myaungmya', TRUE, 115, 61, 69, 'Myaungmya branch account', 'myaungmya@pahtama.com', 107, 'Myaungmya cashier', 'mya-finance@pahtama.com', NULL);
+
+-- Marketing "Charged to" -> Account check / AR principal check (Power App, read 09-Dec-26)
+INSERT INTO dp.rule_charged_to (budget_source, acc_check_id, ar_from_rule, ar_check_id) VALUES
+  ('Principal Claims', 123, TRUE, NULL),
+  ('PG Budget', 123, FALSE, NULL),
+  ('PDG Principal Claims', 114, FALSE, 119),
+  ('PDG Budget', 114, FALSE, NULL);
+
+-- Suppliers: Local / Import (DirectPaymentRequest(SupplierPayment)_List.csv, Foreign = IMPORT)
+INSERT INTO dp.suppliers (supplier_name, supplier_type) VALUES
+  ('ABC International Ltd', 'LOCAL'),
+  ('ACE MYANMAR DISTRIBUTION GROUP CO.,', 'LOCAL'),
+  ('All Time Top Co.,Ltd', 'LOCAL'),
+  ('Arctic Sun Co., Ltd', 'LOCAL'),
+  ('ASIA GOLDEN SEA CO.LTD', 'LOCAL'),
+  ('Asiatic Mart Holding PTE LTD', 'IMPORT'),
+  ('Aung Naing Thitsar Co., Ltd', 'LOCAL'),
+  ('Aurora Confectionery', 'LOCAL'),
+  ('AYARWADDY (DRINKING WATER)', 'LOCAL'),
+  ('AYARWADDY PURIFIED WATER', 'LOCAL'),
+  ('Bell International Logistic Co., Ltd', 'IMPORT'),
+  ('Bright Star 9 Co.,Ltd', 'LOCAL'),
+  ('CARLSBERG MYANMAR CO.LTD', 'LOCAL'),
+  ('Central One Co.,Ltd', 'LOCAL'),
+  ('CENTURY BEVERAGE CO.,LTD', 'LOCAL'),
+  ('CHUPITOS FOOD LTD.', 'LOCAL'),
+  ('City Food Concepts', 'LOCAL'),
+  ('CITY MART (F&P)', 'LOCAL'),
+  ('City Mart Holding Company Ltd', 'LOCAL'),
+  ('CM Foods Co.,Ltd', 'LOCAL'),
+  ('CMP Fruits Garden', 'LOCAL'),
+  ('Constellation Trading Co.,ltd', 'LOCAL'),
+  ('Continuous Supply Chains Shipping Co., Ltd', 'LOCAL'),
+  ('CT FRESH PROCESSING CO.,LTD.', 'LOCAL'),
+  ('DANA SUGAR', 'LOCAL'),
+  ('Danuphyu Daw Saw Yee Co., Ltd', 'LOCAL'),
+  ('DAW MYA THEIN & SONS PLASTIC', 'LOCAL'),
+  ('DELIXIX FOOD PRODUCTS', 'LOCAL'),
+  ('DIAMOND AND SWEETY FAMILY GROUP Co., Ltd', 'LOCAL'),
+  ('Dole Asia Holdings Pte.Ltd', 'IMPORT'),
+  ('EMERALD BREWERY LIMITED', 'LOCAL'),
+  ('Glamdust Limited(Excel Care)', 'LOCAL'),
+  ('GLOBAL TASTE CO.,LTD', 'LOCAL'),
+  ('GOLDEN CHICKEN BALL', 'LOCAL'),
+  ('GOLDEN FUTURE MYANMAR POWER CO.,LTD', 'LOCAL'),
+  ('GRAPE VINE F&P DISTRIBUTION CO.,LTD', 'LOCAL'),
+  ('Great Ever Top One Co., Ltd( Coffee Cherry )', 'LOCAL'),
+  ('H.Moe', 'LOCAL'),
+  ('HEAVEN PRAISE MANUFACTURING CO.LTD', 'LOCAL'),
+  ('Hmwe Hmwe (cooking oil)', 'LOCAL'),
+  ('Honesty Holding Co.ltd', 'LOCAL'),
+  ('Htoo Kaung Myat Co,Ltd.( Pie Cheese Snack)', 'LOCAL'),
+  ('KAN SEIN FOOD', 'LOCAL'),
+  ('Kyaw Logistics Myawaddy Co., Ltd', 'LOCAL'),
+  ('KYELMINN FOOD MANUFACTURING', 'LOCAL'),
+  ('Kyu Kyu Hmwe Co.,Ltd', 'LOCAL'),
+  ('KYWE ZEYA STYROFOAM FACTORY', 'LOCAL'),
+  ('LITTLE GARDEN', 'LOCAL'),
+  ('LOI HEIN CO.,LTD (ALPINE)', 'LOCAL'),
+  ('M.S. Terminal Co., Ltd', 'IMPORT'),
+  ('Maymyo Fresh', 'LOCAL'),
+  ('Mega Lifesciences Ltd', 'LOCAL'),
+  ('Myanmar Hotel Supply Company Limited', 'LOCAL'),
+  ('Myanmar Posts and Telecommunications', 'LOCAL'),
+  ('MYANMAR VINEYARD ESTATE CO., LTD', 'LOCAL'),
+  ('MYEIN COMPANY LIMITED', 'LOCAL'),
+  ('MZAK MYANMAR CO.,LTD', 'LOCAL'),
+  ('NAING ZARNI COMPANY LIMITED', 'LOCAL'),
+  ('New A1 Family Co.,Ltd(Ah Phwar Lay)', 'LOCAL'),
+  ('Nova Food Company Limited', 'LOCAL'),
+  ('NUT-THING', 'LOCAL'),
+  ('NUTRIPURE COMPANY LIMITED (Ayeyarwaddy Peanut Oil)', 'LOCAL'),
+  ('Omi Snacking', 'LOCAL'),
+  ('ORIENTAL FOOD HOUSE CO., LTD', 'LOCAL'),
+  ('Pahtama Group', 'LOCAL'),
+  ('PANN THAZIN CARTON BOX FACTORY', 'LOCAL'),
+  ('Pepsi-Cola (Thai) Trading Co., Ltd', 'IMPORT'),
+  ('PharmaCare Laboratories Pty Ltd', 'IMPORT'),
+  ('Premium Distribution Co., Ltd', 'LOCAL'),
+  ('PRIME CUT', 'LOCAL'),
+  ('Pringles International Operations Sarl Singapore Branch', 'IMPORT'),
+  ('Procter & Gamble International Operations SA Singapore', 'IMPORT'),
+  ('PROLIFE GROUP', 'LOCAL'),
+  ('Pyar Dee Food', 'LOCAL'),
+  ('QUALITY FOOD HOUSE MANUFACTURING', 'LOCAL'),
+  ('REFRESH DELIGHT DISTRIBUTION CO.,LTD', 'LOCAL'),
+  ('Rohto-Mentholatum(Myanmar)Co.,Ltd', 'LOCAL'),
+  ('Royal Fantastic Blessing Trading Co., Ltd (Zann)', 'LOCAL'),
+  ('SEIN SHWE MYANMAR COMPANY LIMITED', 'LOCAL'),
+  ('Shwe Hinthar Yeik Mon Co.,Ltd', 'LOCAL'),
+  ('SHWE QQ', 'LOCAL'),
+  ('SHWE YAMONE', 'LOCAL'),
+  ('SKY FOOD Co.,Ltd', 'LOCAL'),
+  ('Sky Fruit Food Industry Co,ltd', 'LOCAL'),
+  ('Su Shwe Yi Co., Ltd', 'LOCAL'),
+  ('SWEET JAM', 'LOCAL'),
+  ('T.C.PHARMACEUTICAL INDUSTRIES CO.,LTD', 'IMPORT'),
+  ('TAR YAR LIN', 'LOCAL'),
+  ('Thai Vegetable Oil Public Company Limited', 'IMPORT'),
+  ('THE SECRET SPICE COMPANY LIMITED', 'LOCAL'),
+  ('The Taste Origins Limited (Shaloot)', 'LOCAL'),
+  ('Thuriya Win Distribution Company Limited ( Nagar Pyan Tea Enterprise )', 'LOCAL'),
+  ('TRINE Co.,Ltd', 'LOCAL'),
+  ('UNITED MYANMAR BILLION GROUP COMPANY LTD', 'LOCAL'),
+  ('VITASPRING BEVERGES LIMITED ( Samparoo)', 'LOCAL'),
+  ('Wai Phyoe Food Production and Distribution', 'LOCAL'),
+  ('WIN AUNG(FRESH EGG)', 'LOCAL'),
+  ('Win Food Co., Ltd', 'LOCAL'),
+  ('YA THAR KAUNG', 'LOCAL'),
+  ('Yathar Taw Win CO.,LTD', 'LOCAL'),
+  ('YEDANAR PTE LTD', 'IMPORT'),
+  ('Yusen Logistics (Myanmar) Co., Ltd', 'LOCAL'),
+  ('Zera plastic', 'LOCAL');
 
 -- Marketing rules / DOA (EXP-MKT-Approvers.csv)
 INSERT INTO dp.rule_marketing (bu, expense_type, principal, brand, tier, dpt_approver_id, mgt_approver_id, acc_check_id, ar_check_id, fin_approver_id, source_group) VALUES
@@ -1401,11 +1501,22 @@ INSERT INTO dp.rule_marketing (bu, expense_type, principal, brand, tier, dpt_app
   ('PDG', 'Marketing', 'Sky Food', 'CU CU', 'T5', 81, 2, 107, 117, 3, 'PDG-PSL'),
   ('PDG', 'Marketing', 'Sky Food', 'CU CU', 'T6', 81, 2, 107, 117, 3, 'PDG-PSL');
 
+-- Supplier route: FIXED, from the user 07-Dec-26 (not a SharePoint list). Step 2 depends on Local / Import (dp.suppliers).
+INSERT INTO dp.rule_supplier (step_no, supplier_type, role, approver_id, approver_name, approver_email, temp_approver_name, temp_approver_email) VALUES
+  (1, 'ALL', 'Department approver', 13, NULL, NULL, NULL, NULL),
+  (2, 'LOCAL', 'Account check', 123, NULL, NULL, NULL, NULL),
+  (2, 'IMPORT', 'Account check', 114, NULL, NULL, NULL, NULL),
+  (3, 'ALL', 'Finance', 3, NULL, NULL, NULL, NULL),
+  (4, 'ALL', 'Cashier', NULL, 'Cashier (nilar.pg / cashier@)', 'nilar.pg@pahtama.com', NULL, 'cashier@pahtama.com');
+
 -- How many rows (compare with the numbers at the end of 03_dp_check_routes.sql)
 SELECT 'approvers' AS table_name, count(*) FROM dp.approvers UNION ALL
+SELECT 'rule_supplier', count(*) FROM dp.rule_supplier UNION ALL
 SELECT 'rule_supporting', count(*) FROM dp.rule_supporting UNION ALL
-SELECT 'rule_branch_account', count(*) FROM dp.rule_branch_account UNION ALL
+SELECT 'branches', count(*) FROM dp.branches UNION ALL
 SELECT 'rule_marketing', count(*) FROM dp.rule_marketing UNION ALL
+SELECT 'rule_charged_to', count(*) FROM dp.rule_charged_to UNION ALL
+SELECT 'suppliers', count(*) FROM dp.suppliers UNION ALL
 SELECT 'expense_types', count(*) FROM dp.expense_types UNION ALL
 SELECT 'sub_expense_types', count(*) FROM dp.sub_expense_types UNION ALL
 SELECT 'lists', count(*) FROM dp.lists;

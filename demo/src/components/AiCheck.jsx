@@ -6,7 +6,7 @@
      3. AI notes  - folded, open on click */
 import { useState } from 'react'
 import { AlertTriangle, Ban, Check, CheckCircle2, CircleHelp, Info, PenLine, Pencil, RotateCcw, Sparkles, XCircle } from 'lucide-react'
-import { billToMatches, isPaidInvoice, descHasInvoiceNo, descInvoiceNosWithoutFile, fmtDate, fmtDateTime, invoiceDateCheck, namesMatch } from '../data'
+import { billToMatches, isPaidInvoice, isLaterPayment, duplicateInvoices, invoiceKey, payOf, sameInvoice, compare, fmtDate, fmtDateTime, invoiceDateCheck, namesMatch } from '../data'
 
 const fmt = (n) => Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 })
 
@@ -21,18 +21,8 @@ export function HumanCheckPill() {
   return <span className="pill warn"><PenLine size={12} />Needs human validation</span>
 }
 
-/* Invoice total vs Amount. The total can be corrected by hand (Edit, 27-Nov-26): result.sumEdited.
-   `amount` = the Amount to compare with now (requester form: the live Amount box). */
-export function compare(result, amount = result?.amount) {
-  if (!result) return null
-  const edited = result.sumEdited != null
-  const sum = edited ? Number(result.sumEdited) : Number(result.sum || 0)
-  const amt = Number(amount || 0)
-  // a person typed the total, or the AI total was clean -> compare the numbers; otherwise keep the AI's "unclear" / "no invoice"
-  const status = edited || result.status === 'match' || result.status === 'different'
-    ? (Math.abs(sum - amt) < 0.5 ? 'match' : 'different') : result.status
-  return { sum, amount: amt, difference: sum - amt, status, edited }
-}
+// invoice total vs Amount: in data.js (the Submit checklist uses it too, 03-Dec-26)
+export { compare }
 
 // small tag for the inbox and drafts
 export function AmountTag({ check, amount }) {
@@ -48,28 +38,45 @@ export function AmountTag({ check, amount }) {
    info  = WARNING, yellow (handwritten, no date, duplicate, not read ...) */
 export function aiRows(result, expect = {}) {
   if (!result) return []
-  const dates = invoiceDateCheck(result)
+  const dates = invoiceDateCheck(result, undefined, expect.paidBefore || [])
+  const dupHere = duplicateInvoices(result)   // the same invoice twice in this request = Must fix (08-Dec-26)
   const from = fmtDate(dates.from.toISOString())
   const cur = result.currency || 'MMK'
   const rows = (result.invoices || []).map((i) => {
     const r = {
       title: i.seller || 'Unknown supplier',
-      sub: [i.invoice_no && `No. ${i.invoice_no}`, i.invoice_date, i.bill_to && `Bill to ${i.bill_to}`, `${i.file_name}${i.page ? ` · p.${i.page}` : ''}`].filter(Boolean).join(' · '),
+      sub: [i.invoice_no && `No. ${i.invoice_no}`, i.what_for, i.invoice_date, i.bill_to && `Bill to ${i.bill_to}`, `${i.file_name}${i.page ? ` · p.${i.page}` : ''}`].filter(Boolean).join(' · '),
       total: i.total_found ? (i.total_as_written || fmt(i.total)) : '?',
       fix: [], check: [], info: [],
+      ...(!i.duplicate_of && { key: invoiceKey(i), pay: payOf(result, i), payRaw: result.pay?.[invoiceKey(i)] || {} }),
     }
-    if (isPaidInvoice(i)) r.fix.push(`Marked “${i.paid_mark_text || 'Paid'}”. Remove this file.`)
+    // the same invoice in other requests (part payments 20% + 30% + 50% ..., 02-Dec-26); over 100% = warning
+    if (!i.duplicate_of && expect.paidBefore?.length) {
+      const other = expect.paidBefore.filter((x) => sameInvoice(i, x))
+      if (other.length) {
+        const word = { IN_APPROVAL: 'in approval', PAID: 'paid' }
+        r.info.push(`Also in ${other.map((x) => `${x.formId} (${x.pct}%, ${word[x.status] || x.status.toLowerCase()})`).join(', ')}`)
+        const before = other.reduce((s, x) => s + x.pct, 0)
+        // not more than what is left (user 07-Dec-26: paid 60% before -> 40% or less now) = Must fix
+        const left = Math.max(0, Math.round((100 - before) * 100) / 100)
+        if (left <= 0.5) r.fix.push(`Already paid in full in ${other.map((x) => x.formId).join(', ')}. A duplicate invoice is not allowed. Remove this file.`)
+        else if (before + r.pay.pct > 100.5) r.fix.push(`Only ${left}% of this invoice is left (${before}% in other requests). Pay ${left}% or less.`)
+        // for the Pay box (07-Dec-26): payment number, what was paid before and what is left
+        r.before = { count: other.length, pct: Math.round(before * 100) / 100, amount: other.reduce((s, x) => s + (x.paying || 0), 0) }
+      }
+    }
+    // a later payment of the same invoice (07-Dec-26): its "Paid" stamp is from the earlier payment -> note, not Must fix
+    if (isPaidInvoice(i)) {
+      if (isLaterPayment(i, expect.paidBefore || [])) r.info.push(`Marked “${i.paid_mark_text || 'Paid'}” (from the earlier payment)`)
+      else r.fix.push(`Marked “${i.paid_mark_text || 'Paid'}”. Remove this file.`)
+    }
     // Bill to must be the company chosen on the form (wrong company = Must fix); the rest are warnings (user, 01-Dec-26)
     if (!i.duplicate_of) {
       if (!i.bill_to) r.check.push('No Bill to on the invoice')
       else if (!billToMatches(i.bill_to, expect.billTo)) {
         r.fix.push(`Bill to is “${i.bill_to}”, the form says “${expect.billTo || 'Pahtama Group Distribution or Premium Distribution'}”. Ask for a new invoice.`)
       }
-      // the invoice number must be written in the Description (01-Dec-26); results from before have no invoice_no
-      if (expect.description != null && i.invoice_no !== undefined) {
-        if (!i.invoice_no) r.info.push('No invoice number on the invoice')
-        else if (!descHasInvoiceNo(expect.description, i.invoice_no)) r.check.push(`Invoice no. ${i.invoice_no} is not in the Description`)
-      }
+      // (02-Dec-26) the Description is no longer compared with the invoice numbers
       // several suppliers allowed per request (01-Dec-26): "Shop A; Shop B"
       const suppliers = String(expect.supplier || '').split(/\s*;\s*/).filter(Boolean)
       if (suppliers.length) {
@@ -78,8 +85,10 @@ export function aiRows(result, expect = {}) {
       }
     }
     if (dates.old.includes(i)) r.fix.push(`Older than one month (must be on or after ${from}). Remove this file.`)
+    if (dates.oldLater.includes(i)) r.info.push('Older than one month (allowed: a later payment of this invoice)')
     if (i.unreadable_parts?.length) r.check.push(`Can't read: ${i.unreadable_parts.join(', ')}`)
-    if (i.duplicate_of) r.info.push(`Same receipt as ${i.duplicate_of}. Counted once.`)
+    if (i.duplicate_of) r.fix.push(`Same receipt as ${i.duplicate_of}. Remove one of them.`)
+    else if (dupHere.includes(i)) r.fix.push(`Invoice ${i.invoice_no} is attached twice. Remove one of them.`)
     else {
       if ((!i.total_found || !i.readable) && !i.unreadable_parts?.length) r.info.push('Total could not be read. Not counted.')
       if (i.handwritten) r.info.push('Handwritten')
@@ -97,21 +106,51 @@ export function aiRows(result, expect = {}) {
     const x = typeof s === 'string' ? { name: s, why: 'the AI reads PDF and image files only' } : s
     rows.push({ title: x.name, sub: '', total: '', fix: [], check: [], info: [`Not read (${x.why})`] })
   }
-  // invoice numbers written in the Description with no uploaded invoice
-  if (expect.description) {
-    const nos = (result.invoices || []).filter((i) => !i.duplicate_of && i.invoice_no).map((i) => i.invoice_no)
-    for (const n of descInvoiceNosWithoutFile(expect.description, nos)) {
-      rows.push({ title: `Invoice no. ${n}`, sub: 'Written in the Description', total: '', fix: [], check: ['No uploaded invoice has this number'], info: [] })
-    }
-  }
   if (!result.invoices?.length) rows.unshift({ title: 'No invoice found', sub: '', total: '', fix: [], check: [], info: ['No invoice or receipt in the files'] })
   const rank = (r) => (r.fix.length ? 0 : r.check.length ? 1 : r.info.length ? 2 : 3)
   return rows.map((r, k) => ({ ...r, k })).sort((a, b) => rank(a) - rank(b) || a.k - b.k)   // problems first, OK last
 }
 
+/* Sub-expense lines vs invoices (Supporting, user 02-Dec-26: for now ONE invoice per line).
+   expect.lines = [{ subExpense, amount, currency }]. Warnings only:
+   - the number of invoices is not the number of lines
+   - a line has no invoice with the same amount (each invoice is paired with one line only) */
+export function lineRows(result, expect = {}) {
+  const lines = expect.lines || []
+  if (!result || !lines.length || !result.invoices?.length) return []
+  const invs = result.invoices.filter((i) => !i.duplicate_of)
+  // compared with what is paid NOW for each invoice (a Part payment = invoice total x %)
+  const free = invs.map((i) => ({ i, p: payOf(result, i) }))
+  const take = (ok) => { const k = free.findIndex(ok); return k >= 0 ? free.splice(k, 1)[0] : null }
+  // 1) the line the AI matched by what was bought (08-Dec-26), 2) the same amount
+  const hits = lines.map((l) => take((x) => x.i.line_id && x.i.line_id === l.id))
+  lines.forEach((l, n) => { if (!hits[n]) hits[n] = take((x) => x.p.paying != null && Math.abs(x.p.paying - Number(l.amount)) < 0.5) })
+  const rows = lines.map((l, n) => {
+    const hit = hits[n]
+    const inv = hit?.i
+    const off = inv && hit.p.paying != null && Math.abs(hit.p.paying - Number(l.amount)) >= 0.5
+    return {
+      title: `Line ${n + 1} · ${l.subExpense || 'Sub expense'}`,
+      sub: inv ? `Invoice: ${[inv.seller, inv.invoice_no && `No. ${inv.invoice_no}`, hit.p.part && `${hit.p.pct}%`].filter(Boolean).join(' · ')}` : '',
+      total: fmt(l.amount),
+      fix: [], info: [],
+      check: !inv ? [`No invoice of ${fmt(l.amount)} ${l.currency || ''}`.trim()] : off ? [`The invoice pays ${fmt(hit.p.paying)}, this line is ${fmt(l.amount)}`] : [],
+    }
+  })
+  if (invs.length !== lines.length) {
+    rows.unshift({ title: `${lines.length} line${lines.length > 1 ? 's' : ''}, ${invs.length} invoice${invs.length > 1 ? 's' : ''}`, sub: '', total: '', fix: [], info: [],
+      check: ['One invoice for each sub-expense line'] })
+  }
+  return rows.map((r, k) => ({ ...r, k }))
+}
+
 // counts for the status line under Attachments
 export function aiIssues(result, expect) {
-  const rows = aiRows(result, expect)
+  const rows = [...lineRows(result, expect), ...aiRows(result, expect)]
+  // invoices total different from the Amount = Must fix (03-Dec-26)
+  if (result && expect?.amount != null && compare(result, expect.amount)?.status === 'different') {
+    rows.unshift({ fix: ['Invoices total is different from the Amount'], check: [], info: [] })
+  }
   return { fix: rows.flatMap((r) => r.fix), check: rows.flatMap((r) => r.check), info: rows.flatMap((r) => r.info) }
 }
 // two levels (01-Dec-26): Must fix blocks Submit; everything else is a warning
@@ -129,14 +168,79 @@ function unclearWhy(result) {
   return ''
 }
 
-function InvoiceRow({ r }) {
+/* Pay: Full (default) or Part % of this invoice (02-Dec-26). Requester: buttons; approver: read only.
+   When the AI could not read the total, the requester types it here. */
+/* Payment history of this invoice (07-Dec-26): "Payment 2 · Paid before 50% (22,500) · Left after this 0% (0)".
+   Shown when the invoice was paid in other requests, or when this request pays only a part. */
+function PayHistory({ r }) {
+  const p = r.pay, b = r.before || { count: 0, pct: 0, amount: 0 }
+  if (!b.count && !p.part) return null
+  const leftPct = Math.max(0, Math.round((100 - b.pct - p.pct) * 100) / 100)
+  const leftAmt = p.total == null ? null : Math.max(0, Math.round(p.total * leftPct) / 100)
+  const nth = b.count + 1
+  return (
+    <div className="pay-history">
+      <span className="pill neutral">{nth === 1 ? '1st payment' : `Payment ${nth}`}</span>
+      {b.count > 0 && <span>Paid before <b>{b.pct}%</b>{p.total != null && <> ({fmt(b.amount)})</>}</span>}
+      <span>Left after this <b>{leftPct}%</b>{leftAmt != null && <> ({fmt(leftAmt)})</>}</span>
+    </div>
+  )
+}
+
+function PayBox({ r, onSetPay }) {
+  const p = r.pay
+  if (!p) return null
+  if (!onSetPay) {
+    if (!p.part && !p.typedTotal && !r.before) return null
+    return (
+      <>
+        <div className="ai-pay ro">
+          <span className="pill neutral">{p.part ? `Part ${p.pct}%` : 'Full'}</span>
+          <span className="muted">{p.typedTotal ? `Total typed by hand ${fmt(p.total)} · ` : ''}Paying now</span>
+          <b className="mono">{p.paying == null ? '?' : fmt(p.paying)}</b>
+        </div>
+        <PayHistory r={r} />
+      </>
+    )
+  }
+  const set = (patch) => onSetPay(r.key, patch)
+  const restPct = r.before ? Math.round((100 - r.before.pct) * 100) / 100 : null   // what is still unpaid
+  return (
+    <>
+      <div className="ai-pay">
+        <span className="muted">Pay</span>
+        <div className="pay-seg" role="group" aria-label="Pay">
+          <button type="button" className={!p.part ? 'on' : ''} onClick={() => set({ mode: 'full' })}>Full</button>
+          <button type="button" className={p.part ? 'on' : ''} onClick={() => set({ mode: 'part' })}>Part</button>
+        </div>
+        {p.part && (
+          <label className="pay-pct"><input className="input mono" inputMode="decimal" value={r.payRaw.pct ?? ''} placeholder="0" aria-label="Percent"
+            onChange={(e) => set({ pct: e.target.value.replace(/[^0-9.]/g, '') })} />%</label>
+        )}
+        {/* paid before in other requests: one click pays exactly what is left */}
+        {restPct != null && restPct > 0 && restPct < 100 && !(p.part && Math.abs(p.pct - restPct) < 0.01) && (
+          <button type="button" className="btn soft sm" onClick={() => set({ mode: 'part', pct: String(restPct) })}>Pay the rest ({restPct}%)</button>
+        )}
+        <span className="grow" />
+        <span className="muted">Paying now</span><b className="mono">{p.paying == null ? '?' : fmt(p.paying)}</b>
+      </div>
+      <PayHistory r={r} />
+    </>
+  )
+}
+
+function InvoiceRow({ r, onSetPay }) {
   const ok = !r.fix.length && !r.check.length && !r.info.length
   if (ok) {
+    const box = <PayBox r={r} onSetPay={onSetPay} />
     return (
-      <div className="ai-inv ok" title={r.sub}>
-        <CheckCircle2 size={16} />
-        <span className="ai-inv-name"><b>{r.title}</b> <span className="muted">{r.sub}</span></span>
-        <span className="mono ai-inv-total">{r.total}</span>
+      <div className={`ai-inv ok ${r.pay && (onSetPay || r.pay.part || r.pay.typedTotal) ? 'with-pay' : ''}`} title={r.sub}>
+        <div className="ai-inv-line">
+          <CheckCircle2 size={16} />
+          <span className="ai-inv-name"><b>{r.title}</b> <span className="muted">{r.sub}</span></span>
+          <span className="mono ai-inv-total">{r.total}</span>
+        </div>
+        {box}
       </div>
     )
   }
@@ -152,19 +256,23 @@ function InvoiceRow({ r }) {
         {r.check.map((t, k) => <li key={`c${k}`} className="warn"><PenLine size={14} /><span><b>Check by hand:</b> {t}</span></li>)}
         {r.info.map((t, k) => <li key={`i${k}`} className="warn"><Info size={14} /><span>{t}</span></li>)}
       </ul>
+      <PayBox r={r} onSetPay={onSetPay} />
     </div>
   )
 }
 
 /* onEditSum(value | null): when given, the invoices total has an Edit button (null = back to the AI total) */
-/* expect = { billTo, supplier, description }: entries on the form, compared with each invoice */
-export default function AiCheckResult({ result, amount, onEditSum, expect }) {
+/* expect = { billTo, supplier, description, lines }: entries on the form, compared with each invoice */
+/* onSetPay(key, patch): when given, each invoice has Pay = Full / Part % (requester); otherwise read only */
+/* onUseAmount(value): when given, "Different" has a button that sets the form amount to the invoices total / paying now */
+export default function AiCheckResult({ result, amount, onEditSum, onSetPay, onUseAmount, expect }) {
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState('')
   if (!result) return null
   const c = compare(result, amount)
   const s = STATUS[c.status] || STATUS.unclear
   const rows = aiRows(result, expect)
+  const lRows = lineRows(result, expect)
   const counted = result.invoices.filter((i) => !i.duplicate_of && i.total_found && i.readable)
   const startEdit = () => { setDraft(String(c.sum)); setEditing(true) }
   const save = () => {
@@ -179,7 +287,7 @@ export default function AiCheckResult({ result, amount, onEditSum, expect }) {
       {/* 1. amount: both numbers on one line, Edit next to the label */}
       <div className="ai-amount">
         <div className="ai-amt">
-          <small className="muted ai-amt-label">Invoices total ({counted.length})
+          <small className="muted ai-amt-label">{c.payMode ? 'Paying now' : 'Invoices total'} ({c.payMode ? result.invoices.filter((i) => !i.duplicate_of).length : counted.length})
             {onEditSum && !editing && <button type="button" className="ai-amt-btn" onClick={startEdit} title="Edit" aria-label="Edit invoices total"><Pencil size={13} /></button>}
             {onEditSum && !editing && c.edited && <button type="button" className="ai-amt-btn" onClick={() => onEditSum(null)} title={`Back to the AI total ${fmt(result.sum)}`} aria-label="Back to the AI total"><RotateCcw size={13} /></button>}
           </small>
@@ -200,12 +308,27 @@ export default function AiCheckResult({ result, amount, onEditSum, expect }) {
         <div className={`ai-amt-result ${s.tone}`}>
           <s.icon size={18} />
           <span><b>{s.short}</b>{c.status === 'different' && <span className="mono"> {c.difference > 0 ? '+' : ''}{fmt(c.difference)}</span>}
-            {c.status === 'unclear' && unclearWhy(result) && <small className="ai-why">{unclearWhy(result)}</small>}</span>
+            {c.status === 'different' && <small className="ai-why">Must fix</small>}
+            {/* one click: make the form amount what is paid now (07-Dec-26, e.g. after choosing Part 50%) */}
+            {c.status === 'different' && onUseAmount && c.sum > 0 && (
+              <button type="button" className="btn soft sm use-amt" onClick={() => onUseAmount(c.sum)}>Use {fmt(c.sum)}</button>
+            )}
+            {c.status === 'unclear' && (c.handwritten || unclearWhy(result)) && <small className="ai-why">
+              {c.handwritten ? `Handwritten · off by ${fmt(Math.abs(c.difference))} · approver checks` : unclearWhy(result)}</small>}</span>
         </div>
       </div>
 
+      {/* 2a. sub-expense lines (Supporting): one invoice per line, same amount */}
+      {lRows.length > 0 && (
+        <>
+          <div className="ai-sub-title">Sub-expense lines</div>
+          <div className="ai-invs">{lRows.map((r) => <InvoiceRow key={`l${r.k}`} r={r} />)}</div>
+          <div className="ai-sub-title">Invoices</div>
+        </>
+      )}
+
       {/* 2. each invoice: green line when OK, its problems under it when not */}
-      <div className="ai-invs">{rows.map((r) => <InvoiceRow key={r.k} r={r} />)}</div>
+      <div className="ai-invs">{rows.map((r) => <InvoiceRow key={r.k} r={r} onSetPay={onSetPay} />)}</div>
 
       {/* 3. the AI's own notes, folded */}
       {result.notes.length > 0 && (

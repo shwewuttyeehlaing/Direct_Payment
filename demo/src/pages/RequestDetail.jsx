@@ -1,12 +1,38 @@
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { ArrowLeft, Check, X, Paperclip, Printer, MessageSquare, Sparkles, ExternalLink } from 'lucide-react'
+import { ArrowLeft, Ban, Check, Copy, X, Paperclip, Printer, MessageSquare, Sparkles, ExternalLink, Pencil } from 'lucide-react'
 import { useDemo } from '../App'
 import { ChainTimeline, Modal, Spinner, StatusPill, useToast } from '../components/ui'
 import AiCheckResult, { HumanCheckPill } from '../components/AiCheck'
 import AiProgress from '../components/AiProgress'
 import useStickySide from '../components/useStickySide'
-import { KINDS, branchName, currencyName, daysSince, fmtDateTime, money } from '../data'
+import { KINDS, branchName, currencyName, daysSince, fmtDateTime, money, invoicePaymentsIn, canStep, glNameOf, invoiceLeft, payOf, usesLines, linesForAi, actsOn, stepRole } from '../data'
+
+/* GL account for the step allowed to change it (08-Dec-26): shows the requester's GL; only "Edit" opens the box */
+function GlCell({ line, onSave }) {
+  const [edit, setEdit] = useState(false)
+  const [v, setV] = useState(line.glCode || '')
+  const changed = v.trim() !== '' && v.trim() !== (line.glCode || '')
+  const save = () => { onSave(v); setEdit(false) }
+  const close = () => { setV(line.glCode || ''); setEdit(false) }
+  if (!edit) {
+    return (
+      <span className="gl-cell">
+        <span className="mono">{line.glCode || '—'}</span>
+        <button type="button" className="btn ghost sm" onClick={() => setEdit(true)}><Pencil size={13} />Edit</button>
+      </span>
+    )
+  }
+  return (
+    <span className="gl-cell">
+      <input className="input mono" value={v} inputMode="numeric" aria-label="GL account" autoFocus
+        onChange={(e) => setV(e.target.value.replace(/[^0-9A-Za-z-]/g, ''))}
+        onKeyDown={(e) => { if (e.key === 'Enter' && changed) save(); if (e.key === 'Escape') close() }} />
+      <button type="button" className="btn soft sm" disabled={!changed} onClick={save}><Check size={14} />Save</button>
+      <button type="button" className="btn ghost sm" onClick={close}><X size={14} />Cancel</button>
+    </span>
+  )
+}
 
 function KV({ k, v, mono }) {
   return <div className="kv"><span>{k}</span><b className={mono ? 'mono' : ''}>{v || '—'}</b></div>
@@ -14,7 +40,9 @@ function KV({ k, v, mono }) {
 
 export default function RequestDetail() {
   const { formId } = useParams()
-  const { user, requests, decide, patchRequest } = useDemo()
+  const { user, requests, decide, patchRequest, canCancel, cancelRequest } = useDemo()
+  const [cancelOpen, setCancelOpen] = useState(false)
+  const [cancelWhy, setCancelWhy] = useState('')
   const toast = useToast()
   const nav = useNavigate()
   const sideRef = useStickySide()
@@ -28,10 +56,10 @@ export default function RequestDetail() {
     setAi({ busy: true, error: null, startedAt: Date.now() })
     try {
       const res = await fetch('/api/check-invoice', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ formId: r.formId, form: { amount: r.amount, currency: r.currency } }) })
+        body: JSON.stringify({ formId: r.formId, form: { amount: r.amount, currency: r.currency, ...(usesLines(r.kind) && { lines: linesForAi(r) }) } }) })
       const body = await res.json().catch(() => ({ error: `AI check failed (${res.status})` }))
       if (!res.ok) throw new Error(body.error || `AI check failed (${res.status})`)
-      patchRequest(r.formId, { aiCheck: { ...body, checkedBy: user.name } })
+      patchRequest(r.formId, { aiCheck: { ...body, checkedBy: user.name, ...(r.aiCheck?.pay && { pay: r.aiCheck.pay }) } })   // keep the requester's Full / Part %
       setAi({ busy: false, error: null })
     } catch (e) {
       setAi({ busy: false, error: e.message })
@@ -45,9 +73,44 @@ export default function RequestDetail() {
   if (!r) return <div className="page"><div className="alert bad">Request {formId} not found.</div></div>
 
   const k = KINDS[r.kind]
+  /* "Pay the rest" (07-Dec-26): an invoice of this request not paid in full yet (all requests counted, rejected not)
+     -> a new request with the same details and the same invoice file */
+  const allPaid = invoicePaymentsIn(requests)
+  const unpaid = r.status === 'REJECTED' || r.status === 'CANCELLED' || user.isApprover ? [] : (r.aiCheck?.invoices || [])
+    .filter((i) => !i.duplicate_of && i.invoice_no)
+    .map((i) => ({ i, ...invoiceLeft(i, allPaid), total: payOf(r.aiCheck, i).total }))
+    .filter((x) => x.paid > 0 && x.left > 0.004)
   const pending = r.steps.find((s) => s.status === 'PENDING')
-  const canDecide = user.isApprover && r.status === 'IN_APPROVAL' && pending
-  const isCashier = pending?.role === 'Cashier'
+  const canDecide = r.status === 'IN_APPROVAL' && actsOn(user, pending) && pending
+  const isCashier = stepRole(pending?.role) === 'Cashier'
+  const lines = r.lines?.length ? r.lines : null   // sub-expense lines (Supporting + Marketing, 02-Dec-26)
+  const isMktR = !!lines                           // every line has Principal + Brand + Branch (Supporting too, 02-Dec-26)
+  // GL account: only the steps allowed in STEP_PERMISSIONS may change it (05-Dec-26: Finance only)
+  const canEditGl = !!(lines && canDecide && canStep(pending.role, 'edit_gl'))
+  const canEditGlSup = !!(r.kind === 'SUPPLIER' && canDecide && canStep(pending.role, 'edit_gl'))
+  const saveSupplierGl = (code) => {
+    const glCode = code.trim()
+    if (!glCode || glCode === r.glCode) return
+    const original = r.glDefault || r.glCode
+    const at = new Date().toISOString(), by = `${pending.approverName} (${pending.role})`
+    patchRequest(r.formId, {
+      glCode, glName: glNameOf(glCode), glDefault: original, glEdited: glCode !== original, glEditedBy: by, glEditedAt: at,
+      history: [...r.history, { action: 'GL changed', by, at, comment: `${r.supplier}: ${r.glCode || '—'} → ${glCode}` }],
+    })
+    toast(`GL changed to ${glCode}`)
+  }
+  const saveGl = (i, code) => {
+    const l = lines[i]
+    const glCode = code.trim()
+    if (!glCode || glCode === l.glCode) return
+    const original = l.glDefault || l.glCode
+    const at = new Date().toISOString(), by = `${pending.approverName} (${pending.role})`
+    patchRequest(r.formId, {
+      lines: lines.map((x, k) => (k === i ? { ...x, glCode, glName: glNameOf(glCode), glDefault: original, glEdited: glCode !== original, glEditedBy: by, glEditedAt: at } : x)),
+      history: [...r.history, { action: 'GL changed', by, at, comment: `Line ${i + 1} ${l.subExpense || ''}: ${l.glCode || '—'} → ${glCode}` }],
+    })
+    toast(`Line ${i + 1}: GL changed to ${glCode}`)
+  }
 
   const confirm = () => {
     decide(r.formId, decision === 'APPROVE', comment.trim())
@@ -62,16 +125,34 @@ export default function RequestDetail() {
           <div className="dh-tools">
             <button className="btn ghost sm" onClick={() => nav(-1)}><ArrowLeft size={15} />Back</button>
             <button className="btn ghost sm" onClick={() => window.print()}><Printer size={15} />Print</button>
+            {user.isRequester && r.requesterId === user.id && (
+              <button className="btn ghost sm" onClick={() => nav(`/new?copy=${encodeURIComponent(r.formId)}`)}><Copy size={15} />Copy to new request</button>)}
+            {canCancel(r) && <button className="btn danger-soft sm" onClick={() => setCancelOpen(true)}><Ban size={15} />Cancel request</button>}
           </div>
           <div className="dh-row">
             <div>
               <div className="dh-ids"><span className="mono">{r.formId}</span><StatusPill status={r.status} /><span className={`chan-badge tone-${k.tone}`}>{k.label}</span>{user.isApprover && r.aiCheck?.needsHumanValidation && <HumanCheckPill />}</div>
               <h2>{r.kind === 'SUPPLIER' ? r.supplier : r.kind === 'MARKETING' ? `${r.principal} · ${r.brand}` : [r.expenseType, r.subExpense].filter(Boolean).join(' · ') || 'Supporting'}</h2>
-              <div className="muted">{branchName(r.branch)} · {r.requesterName} · {r.department} · submitted {daysSince(r.submittedAt)} days ago</div>
+              <div className="muted">{branchName(r.branch)} · {r.requesterName} · {r.department} · submitted {daysSince(r.submittedAt)} days ago
+                {r.copiedFrom && <> · copied from <a href={`#/requests/${encodeURIComponent(r.copiedFrom)}`}>{r.copiedFrom}</a></>}</div>
             </div>
             <div className="dh-cost"><small>Amount</small><b className="mono">{money(r.amount, r.currency)}</b>
               <small>{r.amountText}</small></div>
           </div>
+          {r.status === 'CANCELLED' && (
+            <div className="alert small cancel-note">Cancelled by {r.cancelledBy} · {fmtDateTime(r.cancelledAt)} · “{r.cancelReason}”</div>
+          )}
+          {unpaid.length > 0 && (
+            <div className="rest-bar">
+              {unpaid.map((x) => (
+                <div key={`${x.i.file_name}#${x.i.page || 0}`} className="rest-row">
+                  <span>Invoice <b className="mono">{x.i.invoice_no}</b>{x.total != null && <> · {money(x.total, r.currency)}</>} · paid {x.paid}% · left <b>{x.left}%</b></span>
+                  <button className="btn primary sm" onClick={() => nav(`/new?later=${encodeURIComponent(r.formId)}&inv=${encodeURIComponent(`${x.i.file_name}#${x.i.page || 0}`)}`)}>
+                    Pay the rest ({x.left}%)</button>
+                </div>
+              ))}
+            </div>
+          )}
           {canDecide && (
             <div className="decide-bar">
               <span><b>Waiting for you</b> · {pending.role}</span>
@@ -88,24 +169,60 @@ export default function RequestDetail() {
           <h3 className="h3">Payment details</h3>
           <div className="kv-grid">
             {r.kind === 'SUPPLIER'
-              ? <><KV k="Payment for" v={r.paymentFor} /><KV k="Supplier" v={r.supplier} /></>
+              ? <><KV k="Payment for" v={r.paymentFor} /><KV k="Supplier" v={r.supplier} />
+                  {/* Supplier GL: from the supplier; only steps allowed in step_permissions may change it (05-Dec-26) */}
+                  <KV k="GL account" v={<>
+                    {canEditGlSup ? <GlCell line={r} onSave={saveSupplierGl} /> : <span className="mono">{r.glCode || '—'}</span>}
+                    {r.glEdited && <span className="pill warn" style={{ marginLeft: 6 }} title={r.glEditedBy ? `${r.glEditedBy} · was ${r.glDefault || '—'}` : undefined}>changed</span>}
+                  </>} /></>
               : <><KV k="Expense for" v={r.expenseFor} /><KV k="Expense type" v={r.expenseType} />
-                  {r.subExpense && <><KV k="Sub expense" v={r.subExpense} /><KV k="GL account" v={<><span className="mono">{r.glCode}</span>{r.glEdited && <span className="pill warn" style={{ marginLeft: 6 }}>changed by requester</span>}</>} /></>}</>}
-            <KV k="Bill to" v={r.billTo} />{r.kind !== 'SUPPLIER' && <KV k="Supplier name(s)" v={r.supplierName} />}
-            {r.kind !== 'SUPPLIER' && <KV k="Payment type" v={r.paymentType} />}
-            {(r.bank || r.payeeName || r.bankAccountNo) && <><KV k="Payee name" v={r.payeeName} />
+                  {!lines && r.subExpense && <><KV k="Sub expense" v={r.subExpense} /><KV k="GL account" v={<><span className="mono">{r.glCode}</span>{r.glEdited && <span className="pill warn" style={{ marginLeft: 6 }}>changed by requester</span>}</>} /></>}</>}
+            <KV k="Bill to" v={r.billTo} />{r.kind !== 'SUPPLIER' && !lines && <KV k="Supplier name(s)" v={r.supplierName} />}
+            {!lines && <KV k="Payment type" v={r.paymentType} />}
+            {!lines && r.payService && <><KV k="Pay service" v={r.payService} /><KV k="Pay phone no" v={r.payPhone} mono /><KV k="Payee name" v={r.payeeName} /></>}
+            {!lines && (r.bank || r.bankAccountNo) && <><KV k="Payee name" v={r.payeeName} />
               <KV k="Payee's bank" v={r.bank} /><KV k="Payee's bank account" v={r.bankAccount || r.bankAccountNo} mono={!r.bankAccount} /></>}
             <KV k="Currency" v={currencyName(r.currency)} /><KV k="Amount" v={money(r.amount, r.currency)} mono />
             <KV k="Form number" v={r.formId} mono />
           </div>
-          {r.description && <div className="note"><MessageSquare size={15} />{r.description}</div>}
+          {!lines && r.description && <div className="note"><MessageSquare size={15} />{r.description}</div>}
         </section>
+
+        {/* Sub-expense lines (Supporting, 02-Dec-26): approvers see each sub expense here, no need to open the Excel */}
+        {lines && (
+          <section className="card section">
+            <h3 className="h3">Sub expenses ({lines.length})</h3>
+            <div className="line-table-wrap">
+              <table className="line-table">
+                <thead><tr><th>#</th>{isMktR && <><th>Principal</th><th>Brand</th><th>Branch</th></>}<th>Sub expense</th><th>GL</th><th>Supplier</th><th>Payment</th><th className="num">Amount</th></tr></thead>
+                <tbody>
+                  {lines.map((l, i) => (
+                    <tr key={l.id || i}>
+                      <td className="muted">{i + 1}</td>
+                      {isMktR && <><td>{l.principal || (r.kind === 'MARKETING' && r.principal) || '—'}</td><td>{l.brand || '—'}</td><td>{l.branch ? branchName(l.branch) : '—'}</td></>}
+                      <td className="sub">{l.subExpense || '—'}<small>{l.description}</small><small className="words">{l.amountText}</small></td>
+                      <td className="mono">
+                        {canEditGl ? <GlCell line={l} onSave={(code) => saveGl(i, code)} /> : (l.glCode || '—')}
+                        {l.glEdited && <span className="pill warn" style={{ marginLeft: 6 }} title={l.glEditedBy ? `${l.glEditedBy} · was ${l.glDefault || '—'}` : undefined}>changed</span>}
+                      </td>
+                      <td>{l.supplier}</td>
+                      <td className="sub">{l.paymentType}{l.bank && <small>{l.payeeName} · {String(l.bankAccount || '').startsWith(l.bank) ? l.bankAccount : `${l.bank} · ${l.bankAccount}`}</small>}
+                        {l.payService && <small>{l.payService} · <span className="mono">{l.payPhone}</span> · {l.payeeName}</small>}</td>
+                      <td className="num mono">{money(l.amount, l.currency)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+                <tfoot><tr><td colSpan={isMktR ? 8 : 5}>Total</td><td className="num mono">{money(r.amount, r.currency)}</td></tr></tfoot>
+              </table>
+            </div>
+          </section>
+        )}
 
         {r.kind === 'MARKETING' && (
           <section className="card section">
             <h3 className="h3">Marketing</h3>
             <div className="kv-grid">
-              <KV k="Principal" v={r.principal} /><KV k="Brand" v={r.brand} /><KV k="Charged to" v={r.budgetSource} />
+              {!lines && <><KV k="Principal" v={r.principal} /><KV k="Brand" v={r.brand} /></>}<KV k="Charged to" v={r.budgetSource} />
             </div>
           </section>
         )}
@@ -114,18 +231,25 @@ export default function RequestDetail() {
           <h3 className="h3">Requester</h3>
           <div className="kv-grid">
             <KV k="Name" v={r.requesterName} /><KV k="Position" v={r.requesterPosition} /><KV k="Department" v={r.department} />
-            <KV k="Branch" v={branchName(r.branch)} /><KV k="Submitted" v={fmtDateTime(r.submittedAt)} /><KV k="CC" v={r.ccEmails} />
+            <KV k="Branch" v={branchName(r.branch)} /><KV k="Submitted" v={fmtDateTime(r.submittedAt)} /><KV k="CC" v={r.ccEmails ? <span className="cc-list">{String(r.ccEmails).split(/\s*[;,]\s*/).filter(Boolean).map((m) => <span key={m} className="chip static">{m}</span>)}</span> : null} />
           </div>
         </section>
 
         <section className="card section">
           <h3 className="h3">Attachments</h3>
-          {r.attachments?.length ? (
-            <div className="files">{r.attachments.map((a, i) => r.filesSaved
-              ? <a key={i} className="file link" href={`/api/files/${encodeURIComponent(r.formId)}/${encodeURIComponent(a.name)}`} target="_blank" rel="noreferrer">
-                  <Paperclip size={15} /><span className="grow">{a.name}</span><ExternalLink size={14} /></a>
-              : <div key={i} className="file"><Paperclip size={15} /><span className="grow">{a.name}</span></div>)}</div>
-          ) : <p className="muted small">No files</p>}
+          {/* two groups (07-Dec-26): Vouchers (read by the AI) and Other documents; older requests: all are vouchers */}
+          {r.attachments?.length ? [['voucher', 'Vouchers (invoices / receipts)'], ['other', 'Other documents']].map(([g, title]) => {
+            const list = r.attachments.filter((a) => (a.group === 'other' ? 'other' : 'voucher') === g)
+            return list.length > 0 && (
+              <div key={g} className="att-group">
+                <div className="att-title">{title} <span className="muted">({list.length})</span></div>
+                <div className="files">{list.map((a, i) => r.filesSaved
+                  ? <a key={i} className="file link" href={`/api/files/${encodeURIComponent(r.formId)}/${encodeURIComponent(a.name)}`} target="_blank" rel="noreferrer">
+                      <Paperclip size={15} /><span className="grow">{a.name}</span><ExternalLink size={14} /></a>
+                  : <div key={i} className="file"><Paperclip size={15} /><span className="grow">{a.name}</span></div>)}</div>
+              </div>
+            )
+          }) : <p className="muted small">No files</p>}
           {r.attachments?.length > 0 && !r.filesSaved && <p className="muted small">Sample files (not stored)</p>}
         </section>
 
@@ -139,10 +263,9 @@ export default function RequestDetail() {
                 {ai.busy ? <Spinner /> : <Sparkles size={16} />}{r.aiCheck ? 'Check again' : 'Check with AI'}
               </button>
             </div>
-            {ai.busy && <AiProgress startedAt={ai.startedAt} files={r.attachments?.length || 1} phase="read" />}
+            {ai.busy && <AiProgress startedAt={ai.startedAt} files={r.attachments?.filter((a) => a.group !== 'other').length || 1} phase="read" />}
             {ai.error && <div className="alert bad">{ai.error}</div>}
-            {r.aiCheck && <AiCheckResult result={r.aiCheck} amount={r.amount} expect={{ billTo: r.billTo, supplier: r.kind === 'SUPPLIER' ? r.supplier : r.supplierName, description: r.description || '' }}
-              onEditSum={canDecide ? (v) => patchRequest(r.formId, { aiCheck: { ...r.aiCheck, sumEdited: v, sumEditedBy: v == null ? undefined : user.name } }) : undefined} />}
+            {r.aiCheck && <AiCheckResult result={r.aiCheck} amount={r.amount} expect={{ billTo: r.billTo, supplier: r.kind === 'SUPPLIER' ? r.supplier : r.supplierName, description: r.description || '', lines: r.lines, paidBefore: invoicePaymentsIn(requests, r.formId) }} />}
             {!r.aiCheck && !ai.busy && !ai.error && <p className="muted small">{r.filesSaved ? 'Not checked yet' : 'No stored files to check'}</p>}
           </section>
         )}
@@ -171,6 +294,17 @@ export default function RequestDetail() {
         <label className="field"><span className="field-label">{decision === 'REJECT' ? 'Reason' : 'Remarks'}{decision === 'REJECT' && <b className="req">*</b>}</span>
           <textarea className="input" rows={3} autoFocus value={comment} onChange={(e) => setComment(e.target.value)}
             placeholder={decision === 'REJECT' ? 'Why is this rejected?' : 'Optional'} /></label>
+      </Modal>
+
+      {/* Cancel by the requester (07-Dec-26): reason required; kept with its history, not deleted */}
+      <Modal open={cancelOpen} onClose={() => setCancelOpen(false)} title={`Cancel ${r.formId}?`}
+        footer={<><button className="btn ghost" onClick={() => setCancelOpen(false)}>Keep it</button>
+          <button className="btn danger" disabled={!cancelWhy.trim()} onClick={() => {
+            cancelRequest(r.formId, cancelWhy); setCancelOpen(false); setCancelWhy(''); toast(`${r.formId} cancelled`)
+          }}><Ban size={16} />Cancel request</button></>}>
+        <label className="field"><span className="field-label">Reason<b className="req">*</b></span>
+          <textarea className="input" rows={3} autoFocus value={cancelWhy} onChange={(e) => setCancelWhy(e.target.value)}
+            placeholder="e.g. Wrong expense type, will submit again" /></label>
       </Modal>
     </div>
   )

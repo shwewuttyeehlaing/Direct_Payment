@@ -1,0 +1,414 @@
+[
+ {
+  "name": "ABC International Ltd",
+  "type": "LOCAL"
+ },
+ {
+  "name": "ACE MYANMAR DISTRIBUTION GROUP CO.,",
+  "type": "LOCAL"
+ },
+ {
+  "name": "All Time Top Co.,Ltd",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Arctic Sun Co., Ltd",
+  "type": "LOCAL"
+ },
+ {
+  "name": "ASIA GOLDEN SEA CO.LTD",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Asiatic Mart Holding PTE LTD",
+  "type": "IMPORT"
+ },
+ {
+  "name": "Aung Naing Thitsar Co., Ltd",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Aurora Confectionery",
+  "type": "LOCAL"
+ },
+ {
+  "name": "AYARWADDY (DRINKING WATER)",
+  "type": "LOCAL"
+ },
+ {
+  "name": "AYARWADDY PURIFIED WATER",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Bell International Logistic Co., Ltd",
+  "type": "IMPORT"
+ },
+ {
+  "name": "Bright Star 9 Co.,Ltd",
+  "type": "LOCAL"
+ },
+ {
+  "name": "CARLSBERG MYANMAR CO.LTD",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Central One Co.,Ltd",
+  "type": "LOCAL"
+ },
+ {
+  "name": "CENTURY BEVERAGE CO.,LTD",
+  "type": "LOCAL"
+ },
+ {
+  "name": "CHUPITOS FOOD LTD.",
+  "type": "LOCAL"
+ },
+ {
+  "name": "City Food Concepts",
+  "type": "LOCAL"
+ },
+ {
+  "name": "CITY MART (F&P)",
+  "type": "LOCAL"
+ },
+ {
+  "name": "City Mart Holding Company Ltd",
+  "type": "LOCAL"
+ },
+ {
+  "name": "CM Foods Co.,Ltd",
+  "type": "LOCAL"
+ },
+ {
+  "name": "CMP Fruits Garden",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Constellation Trading Co.,ltd",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Continuous Supply Chains Shipping Co., Ltd",
+  "type": "LOCAL"
+ },
+ {
+  "name": "CT FRESH PROCESSING CO.,LTD.",
+  "type": "LOCAL"
+ },
+ {
+  "name": "DANA SUGAR",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Danuphyu Daw Saw Yee Co., Ltd",
+  "type": "LOCAL"
+ },
+ {
+  "name": "DAW MYA THEIN & SONS PLASTIC",
+  "type": "LOCAL"
+ },
+ {
+  "name": "DELIXIX FOOD PRODUCTS",
+  "type": "LOCAL"
+ },
+ {
+  "name": "DIAMOND AND SWEETY FAMILY GROUP Co., Ltd",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Dole Asia Holdings Pte.Ltd",
+  "type": "IMPORT"
+ },
+ {
+  "name": "EMERALD BREWERY LIMITED",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Glamdust Limited(Excel Care)",
+  "type": "LOCAL"
+ },
+ {
+  "name": "GLOBAL TASTE CO.,LTD",
+  "type": "LOCAL"
+ },
+ {
+  "name": "GOLDEN CHICKEN BALL",
+  "type": "LOCAL"
+ },
+ {
+  "name": "GOLDEN FUTURE MYANMAR POWER CO.,LTD",
+  "type": "LOCAL"
+ },
+ {
+  "name": "GRAPE VINE F&P DISTRIBUTION CO.,LTD",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Great Ever Top One Co., Ltd( Coffee Cherry )",
+  "type": "LOCAL"
+ },
+ {
+  "name": "H.Moe",
+  "type": "LOCAL"
+ },
+ {
+  "name": "HEAVEN PRAISE MANUFACTURING CO.LTD",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Hmwe Hmwe (cooking oil)",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Honesty Holding Co.ltd",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Htoo Kaung Myat Co,Ltd.( Pie Cheese Snack)",
+  "type": "LOCAL"
+ },
+ {
+  "name": "KAN SEIN FOOD",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Kyaw Logistics Myawaddy Co., Ltd",
+  "type": "LOCAL"
+ },
+ {
+  "name": "KYELMINN FOOD MANUFACTURING",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Kyu Kyu Hmwe Co.,Ltd",
+  "type": "LOCAL"
+ },
+ {
+  "name": "KYWE ZEYA STYROFOAM FACTORY",
+  "type": "LOCAL"
+ },
+ {
+  "name": "LITTLE GARDEN",
+  "type": "LOCAL"
+ },
+ {
+  "name": "LOI HEIN CO.,LTD (ALPINE)",
+  "type": "LOCAL"
+ },
+ {
+  "name": "M.S. Terminal Co., Ltd",
+  "type": "IMPORT"
+ },
+ {
+  "name": "Maymyo Fresh",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Mega Lifesciences Ltd",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Myanmar Hotel Supply Company Limited",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Myanmar Posts and Telecommunications",
+  "type": "LOCAL"
+ },
+ {
+  "name": "MYANMAR VINEYARD ESTATE CO., LTD",
+  "type": "LOCAL"
+ },
+ {
+  "name": "MYEIN COMPANY LIMITED",
+  "type": "LOCAL"
+ },
+ {
+  "name": "MZAK MYANMAR CO.,LTD",
+  "type": "LOCAL"
+ },
+ {
+  "name": "NAING ZARNI COMPANY LIMITED",
+  "type": "LOCAL"
+ },
+ {
+  "name": "New A1 Family Co.,Ltd(Ah Phwar Lay)",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Nova Food Company Limited",
+  "type": "LOCAL"
+ },
+ {
+  "name": "NUT-THING",
+  "type": "LOCAL"
+ },
+ {
+  "name": "NUTRIPURE COMPANY LIMITED (Ayeyarwaddy Peanut Oil)",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Omi Snacking",
+  "type": "LOCAL"
+ },
+ {
+  "name": "ORIENTAL FOOD HOUSE CO., LTD",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Pahtama Group",
+  "type": "LOCAL"
+ },
+ {
+  "name": "PANN THAZIN CARTON BOX FACTORY",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Pepsi-Cola (Thai) Trading Co., Ltd",
+  "type": "IMPORT"
+ },
+ {
+  "name": "PharmaCare Laboratories Pty Ltd",
+  "type": "IMPORT"
+ },
+ {
+  "name": "Premium Distribution Co., Ltd",
+  "type": "LOCAL"
+ },
+ {
+  "name": "PRIME CUT",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Pringles International Operations Sarl Singapore Branch",
+  "type": "IMPORT"
+ },
+ {
+  "name": "Procter & Gamble International Operations SA Singapore",
+  "type": "IMPORT"
+ },
+ {
+  "name": "PROLIFE GROUP",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Pyar Dee Food",
+  "type": "LOCAL"
+ },
+ {
+  "name": "QUALITY FOOD HOUSE MANUFACTURING",
+  "type": "LOCAL"
+ },
+ {
+  "name": "REFRESH DELIGHT DISTRIBUTION CO.,LTD",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Rohto-Mentholatum(Myanmar)Co.,Ltd",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Royal Fantastic Blessing Trading Co., Ltd (Zann)",
+  "type": "LOCAL"
+ },
+ {
+  "name": "SEIN SHWE MYANMAR COMPANY LIMITED",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Shwe Hinthar Yeik Mon Co.,Ltd",
+  "type": "LOCAL"
+ },
+ {
+  "name": "SHWE QQ",
+  "type": "LOCAL"
+ },
+ {
+  "name": "SHWE YAMONE",
+  "type": "LOCAL"
+ },
+ {
+  "name": "SKY FOOD Co.,Ltd",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Sky Fruit Food Industry Co,ltd",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Su Shwe Yi Co., Ltd",
+  "type": "LOCAL"
+ },
+ {
+  "name": "SWEET JAM",
+  "type": "LOCAL"
+ },
+ {
+  "name": "T.C.PHARMACEUTICAL INDUSTRIES CO.,LTD",
+  "type": "IMPORT"
+ },
+ {
+  "name": "TAR YAR LIN",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Thai Vegetable Oil Public Company Limited",
+  "type": "IMPORT"
+ },
+ {
+  "name": "THE SECRET SPICE COMPANY LIMITED",
+  "type": "LOCAL"
+ },
+ {
+  "name": "The Taste Origins Limited (Shaloot)",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Thuriya Win Distribution Company Limited ( Nagar Pyan Tea Enterprise )",
+  "type": "LOCAL"
+ },
+ {
+  "name": "TRINE Co.,Ltd",
+  "type": "LOCAL"
+ },
+ {
+  "name": "UNITED MYANMAR BILLION GROUP COMPANY LTD",
+  "type": "LOCAL"
+ },
+ {
+  "name": "VITASPRING BEVERGES LIMITED ( Samparoo)",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Wai Phyoe Food Production and Distribution",
+  "type": "LOCAL"
+ },
+ {
+  "name": "WIN AUNG(FRESH EGG)",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Win Food Co., Ltd",
+  "type": "LOCAL"
+ },
+ {
+  "name": "YA THAR KAUNG",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Yathar Taw Win CO.,LTD",
+  "type": "LOCAL"
+ },
+ {
+  "name": "YEDANAR PTE LTD",
+  "type": "IMPORT"
+ },
+ {
+  "name": "Yusen Logistics (Myanmar) Co., Ltd",
+  "type": "LOCAL"
+ },
+ {
+  "name": "Zera plastic",
+  "type": "LOCAL"
+ }
+]

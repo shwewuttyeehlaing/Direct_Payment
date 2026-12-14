@@ -241,7 +241,42 @@
 .btn.xs { height: 24px; padding: 0 8px; font-size: 12px; gap: 4px; border-radius: 7px; }
 .ai-invs { display: flex; flex-direction: column; gap: 6px; }
 .ai-inv { border: 1px solid var(--line); border-radius: 10px; font-size: 13px; }
-.ai-inv.ok { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-color: color-mix(in srgb, var(--good) 35%, transparent); background: var(--good-soft); color: var(--good); }
+.ai-inv.ok { display: flex; flex-direction: column; gap: 6px; padding: 8px 12px; border-color: color-mix(in srgb, var(--good) 35%, transparent); background: var(--good-soft); color: var(--good); }
+.ai-inv-line { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ai-inv.ok .ai-pay { padding: 0; margin: 0; }
+/* Pay: Full / Part % on each invoice (02-Dec-26) */
+.ai-pay { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 0 12px 9px; font-size: 12.5px; color: var(--ink); }
+.ai-pay .grow { flex: 1; }
+.ai-pay b { font-size: 13px; }
+.pay-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.pay-seg button { border: 0; background: none; padding: 4px 10px; font: inherit; color: var(--muted); cursor: pointer; }
+.pay-seg button + button { border-left: 1px solid var(--line); }
+.pay-seg button.on { background: var(--ink); color: var(--surface); }
+.pay-pct { display: inline-flex; align-items: center; gap: 4px; }
+.pay-pct .input { width: 64px; padding: 4px 8px; height: auto; }
+/* Full / Part % next to the Amount (07-Dec-26) */
+.pay-part { display: flex; align-items: center; gap: 8px; }
+.pay-part .pay-seg button { padding: 8px 14px; font-size: 13.5px; }
+.pay-part .pay-pct .input { width: 72px; padding: 8px 10px; }
+/* later payment (07-Dec-26): banner under Vouchers + "Pay the rest" on the earlier request */
+.later-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 8px;
+  padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; }
+.rest-bar { display: grid; gap: 6px; margin-top: 12px; }
+.rest-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+  padding: 8px 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); font-size: 13px; }
+/* invoice amount · % amount · paid before · left (one row under the amount fields) */
+.pay-info { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: -4px; padding: 7px 12px;
+  border-radius: 8px; background: var(--surface-2, rgba(0,0,0,.03)); font-size: 12.5px; color: var(--muted); }
+.pay-info b { color: var(--ink); }
+.pay-info.over { background: color-mix(in srgb, var(--bad) 8%, transparent); }
+.pay-info.over .pay-left { color: var(--bad); font-weight: 600; }
+.pay-info .link-btn { margin: 0; font-size: inherit; }
+.pay-total { width: 130px; padding: 4px 8px; height: auto; }
+/* part payments: payment number, paid before, left (07-Dec-26) */
+.pay-history { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 0 12px 9px; font-size: 12.5px; color: var(--muted); }
+.ai-inv.ok .pay-history { padding: 0; }
+.pay-history b { color: var(--ink); }
+.ai-amt-result .use-amt { display: block; margin-top: 6px; }
 .ai-inv.ok .ai-inv-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
 .ai-inv.ok .ai-inv-name .muted { font-size: 12px; }
 .ai-inv.bad { border-left: 4px solid var(--bad); }
@@ -292,3 +327,74 @@
 .names-table .nt-x { width: 32px; text-align: center; padding: 4px; }
 .names-table .nt-x button { display: inline-grid; place-items: center; width: 24px; height: 24px; border: 0; border-radius: 6px; background: none; color: var(--muted); cursor: pointer; }
 .names-table .nt-x button:hover { color: var(--bad); background: var(--bad-soft); }
+
+/* Sub-expense lines (Supporting form, 02-Dec-26) */
+.lines { display: flex; flex-direction: column; gap: 12px; }
+.line-card { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px 14px; background: var(--surface-2); }
+.line-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; min-width: 0; }
+.line-head b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.line-head .grow { flex: 1; }
+.line-no { display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--line); font-size: 12px; font-weight: 600; }
+.add-line { align-self: flex-start; }
+.lines-total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
+.lines-total b { font-size: 16px; }
+.lines-total small { flex-basis: 100%; }
+.line-table-wrap { overflow-x: auto; }
+.line-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.line-table th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.line-table td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.line-table .num { text-align: right; white-space: nowrap; }
+.line-table .sub small { display: block; color: var(--muted); }
+.line-table tfoot td { font-weight: 600; border-bottom: 0; }
+.line-table .sub small.words { font-style: italic; }
+.line-table { min-width: 520px; }
+.ai-sub-title { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin: 12px 0 6px; }
+
+/* CC emails: several addresses as tags in one box (05-Dec-26) */
+.cc-box { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; height: auto; min-height: 44px; padding: 6px 8px; cursor: text; }
+.cc-box:focus-within { border-color: #a5b4fc; box-shadow: 0 0 0 4px rgba(99, 102, 241, .14); }
+.cc-box.bad { border-color: var(--bad); }
+.cc-box .chip.static { font-weight: 500; max-width: 100%; overflow-wrap: anywhere; }
+.cc-box input { flex: 1; min-width: 140px; border: 0; outline: 0; background: none; font: inherit; color: inherit; padding: 4px 2px; }
+.field-error { color: var(--bad); font-size: 12.5px; margin-top: 4px; }
+.input.bad { border-color: var(--bad); }
+.cc-list { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+
+/* AI check countdown under the Vouchers box + drop area (07-Dec-26) */
+.ai-mini .link-btn { margin: 0 0 0 8px; font-size: inherit; }
+.files.drop-on { outline: 2px dashed var(--brand, #6d4cf0); outline-offset: 4px; border-radius: 10px; }
+
+/* Description: wraps onto the next line and grows (07-Dec-26) */
+textarea.input.auto-grow { resize: none; overflow: hidden; min-height: 44px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Attachments in two groups on the request page (07-Dec-26) */
+.att-group + .att-group { margin-top: 14px; }
+.att-title { font-size: 12.5px; font-weight: 600; margin-bottom: 6px; }
+
+/* GL account edit at the Finance step (05-Dec-26) */
+.gl-cell { display: inline-flex; align-items: center; gap: 6px; }
+.gl-cell .input { width: 130px; padding: 4px 8px; height: auto; font-size: 13px; }
+
+/* Bulk upload of sub-expense lines (03-Dec-26) */
+.bulk { display: flex; flex-direction: column; gap: 12px; min-width: min(640px, 100%); }
+.bulk-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.bulk-drop { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 22px; border: 2px dashed var(--line); border-radius: 12px; color: var(--muted); cursor: pointer; text-align: center; }
+.bulk-drop:hover { border-color: var(--brand, #6d4cf0); color: var(--ink); }
+.bulk-paste { font-size: 12px; white-space: pre; }
+.bulk-sum { font-size: 13px; }
+.bulk-sum .bad-text { color: var(--bad); font-weight: 600; }
+.bulk-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 340px; overflow: auto; }
+.bulk-rows li { display: flex; align-items: flex-start; gap: 8px; padding: 7px 10px; border-radius: 8px; font-size: 13px; }
+.bulk-rows li > svg { flex: none; margin-top: 2px; }
+.bulk-rows li.ok { background: var(--good-soft); } .bulk-rows li.ok > svg { color: var(--good); }
+.bulk-rows li.warn { background: var(--warn-soft); } .bulk-rows li.warn > svg { color: var(--warn); }
+.bulk-rows li.bad { background: var(--bad-soft); } .bulk-rows li.bad > svg { color: var(--bad); }
+.bulk-rows .grow { flex: 1; min-width: 0; }
+.bulk-rows small { display: block; color: var(--muted); }
+.bulk-rows li.bad small { color: var(--bad); }
+.bulk-row-no { flex: none; width: 52px; color: var(--muted); font-size: 12px; margin-top: 1px; }
+
+/* Export to Excel (08-Dec-26) */
+.export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.export-count { margin: 12px 0 0; }
+@media (max-width: 560px) { .export-grid { grid-template-columns: 1fr; } }

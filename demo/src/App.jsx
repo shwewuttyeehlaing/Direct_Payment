@@ -9,7 +9,7 @@ import Approvals from './pages/Approvals'
 import RequestDetail from './pages/RequestDetail'
 import HowItWorks from './pages/HowItWorks'
 import SampleRoutes from './pages/SampleRoutes'
-import { USERS, routeFor, loadRequests, nextFormId, resetRequests, saveRequests, loadDrafts, saveDrafts, amountInWords } from './data'
+import { USERS, routeFor, loadRequests, nextFormId, resetRequests, saveRequests, loadDrafts, saveDrafts, amountInWords, linesForSave, billToOf } from './data'
 
 const Ctx = createContext(null)
 export const useDemo = () => useContext(Ctx)
@@ -35,7 +35,8 @@ export default function App() {
   }
   // submit one saved draft: new form number, files move to it, draft removed
   const submitDraft = async (d) => {
-    const created = submit({ ...d.form, amount: Number(d.form.amount), amountText: amountInWords(d.form.amount, d.form.currency),
+    const created = submit({ ...d.form, amount: Number(d.form.amount), amountText: amountInWords(d.form.amount, d.form.currency), lines: linesForSave(d.form),
+      billTo: billToOf(d.form.kind === 'SUPPLIER' ? d.form.paymentFor : d.form.expenseFor),   // follows the BU (07-Dec-26)
       ...(d.aiCheck && { aiCheck: d.aiCheck }) })
     let filesOk = false
     try {
@@ -84,6 +85,19 @@ export default function App() {
     return { ...r, steps, status, history: [...r.history, { action, by: `${step.approverName} (${step.role})`, at: now, comment }] }
   }))
 
+  /* Cancel (user 07-Dec-26): the requester cancels their own request while it is in approval and NOBODY has
+     acted on it yet (user 08-Dec-26: no step approved). Kept (not deleted) with who / when / why; the waiting steps
+     become CANCELLED; it no longer counts in "% paid" of its invoices. */
+  const canCancel = (r) => !!r && r.status === 'IN_APPROVAL' && r.requesterId === user?.id
+    && !r.steps.some((s) => s.status === 'APPROVED' || s.actedAt)
+  const cancelRequest = (formId, reason) => update((list) => list.map((r) => {
+    if (r.formId !== formId || !canCancel(r) || !String(reason || '').trim()) return r
+    const now = new Date().toISOString()
+    return { ...r, status: 'CANCELLED', cancelledAt: now, cancelledBy: r.requesterName, cancelReason: reason.trim(),
+      steps: r.steps.map((s) => (s.status === 'PENDING' || s.status === 'WAITING' ? { ...s, status: 'CANCELLED' } : s)),
+      history: [...r.history, { action: 'Cancelled', by: `${r.requesterName} (requester)`, at: now, comment: reason.trim() }] }
+  }))
+
   // small changes to one request (AI check result, files saved, ...)
   const patchRequest = (formId, patch) => update((list) => list.map((r) => (r.formId === formId ? { ...r, ...patch } : r)))
 
@@ -93,7 +107,7 @@ export default function App() {
 
   const home = user.isApprover ? '/inbox' : '/new'
   return (
-    <Ctx.Provider value={{ user, requests, submit, decide, patchRequest, reset, signOut,
+    <Ctx.Provider value={{ user, requests, submit, decide, patchRequest, reset, signOut, canCancel, cancelRequest,
       drafts: drafts.filter((d) => d.requesterId === user.id), saveDraft, deleteDraft, submitDraft }}>
       <Routes>
         <Route path="/menu" element={<MainMenu />} />

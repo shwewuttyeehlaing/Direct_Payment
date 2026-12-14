@@ -3,15 +3,16 @@ import { Inbox, Clock, ChevronRight } from 'lucide-react'
 import { useDemo } from '../App'
 import { Empty, Progress, StatusPill } from '../components/ui'
 import { AmountTag, HumanCheckPill } from '../components/AiCheck'
-import { KINDS, branchName, fmtDateTime, money } from '../data'
+import ExportButton from '../components/ExportButton'
+import { KINDS, branchName, fmtDateTime, money, actsOn } from '../data'
 
 const hoursSince = (iso) => (iso ? Math.max(0, Math.round((Date.now() - new Date(iso)) / 36e5)) : 0)
 const SHORT = { SUPPORTING: 'SPT', MARKETING: 'MKT', SUPPLIER: 'SUPL' }
 
 export default function Approvals() {
   const { user, requests } = useDemo()
-  // Demo approver acts as every role, so every request in approval is in the inbox.
-  const rows = requests.filter((r) => r.status === 'IN_APPROVAL')
+  // Demo approver acts as every role; a test account (e.g. Test Finance) sees only requests waiting at its step.
+  const rows = requests.filter((r) => r.status === 'IN_APPROVAL' && actsOn(user, r.steps.find((s) => s.status === 'PENDING')))
   const total = rows.reduce((s, r) => s + (r.currency === 'MMK' ? r.amount : 0), 0)
 
   return (
@@ -24,6 +25,7 @@ export default function Approvals() {
         <div className="welcome-stats">
           <div><small>Waiting for you</small><b>{rows.length}</b></div>
           <div><small>Total (MMK)</small><b className="mono">{total.toLocaleString('en-US')}</b></div>
+          <ExportButton />
         </div>
       </div>
       {!rows.length ? (

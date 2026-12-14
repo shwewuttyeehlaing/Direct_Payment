@@ -57,7 +57,8 @@ const SCHEMA = {
         type: 'object',
         additionalProperties: false,
         required: ['file_name', 'page', 'seller', 'bill_to', 'invoice_no', 'invoice_date', 'invoice_date_iso', 'total_as_written', 'total_found', 'total',
-          'currency', 'handwritten', 'has_corrections', 'readable', 'unreadable_parts', 'paid_mark', 'paid_mark_text', 'duplicate_of'],
+          'currency', 'handwritten', 'has_corrections', 'readable', 'unreadable_parts', 'paid_mark', 'paid_mark_text', 'duplicate_of',
+          'what_for', 'for_line'],
         properties: {
           file_name: { type: 'string' },
           page: { type: 'string', description: 'Page number(s) in the file, or "" for an image' },
@@ -80,6 +81,8 @@ const SCHEMA = {
           paid_mark: { type: 'boolean', description: 'true if the English word "Paid" appears anywhere on the invoice: stamp, handwriting or printed text (also labels like "Amount Paid:")' },
           paid_mark_text: { type: 'string', description: 'The paid words exactly as written, e.g. "PAID" or "Amount Paid:"; "" if none' },
           duplicate_of: { type: 'string', description: 'If this is the same receipt as an earlier entry (e.g. photo + PDF), that entry\'s file_name + page; else ""' },
+          what_for: { type: 'string', description: 'What was bought or charged, in a few English words (e.g. "desk staplers, correction tape")' },
+          for_line: { type: 'integer', description: 'The number of the form\'s sub-expense line this invoice pays (see the list in the message); 0 if no list or no line fits' },
         },
       },
     },
@@ -117,6 +120,9 @@ supporting papers (waybills, delivery notes) mixed in.
   e.g. "total amount (handwritten, bottom right)", "date (top right)", "supplier name", "item 2 quantity". A person will check
   exactly these by hand, so be specific. Use [] only when everything needed (supplier, date, items, total) is clear.
 - invoice_no: the invoice / receipt number as printed (e.g. "LFT365/2026"), without "No." / "Invoice No:". Not a PO, shipment or tax ID number. "" if there is none.
+- for_line: when the message lists the form's sub-expense lines, give the line this invoice pays. Match by what was
+  bought (what_for) against the sub expense and description, then the supplier, then the amount (a line may pay only
+  a part, e.g. 40% of the invoice total). Give each line to at most one invoice. Use 0 when there is no list or no line fits.
 - invoice_date_iso: the invoice date as YYYY-MM-DD. Myanmar invoices write the day first (20-11-2026 = 20 November 2026);
   convert Myanmar digits and month names. If there is no date or you cannot read it, use "". Never guess a date.`
 
@@ -213,7 +219,9 @@ export function createApi(env) {
         for (const [i, f] of files.entries()) {
           const stored = `${i + 1}_${safeName(f.name)}`
           await fs.writeFile(path.join(dir, stored), Buffer.from(f.data || '', 'base64'))
-          meta.push({ name: safeName(f.name), original: String(f.name || ''), type: f.type || 'application/octet-stream', stored })
+          // group (07-Dec-26): 'voucher' = invoice / receipt (the AI reads it), 'other' = supporting document (not read)
+          meta.push({ name: safeName(f.name), original: String(f.name || ''), type: f.type || 'application/octet-stream', stored,
+            group: f.group === 'other' ? 'other' : 'voucher' })
         }
         await fs.writeFile(path.join(dir, 'files.json'), JSON.stringify(meta))
         return send(res, 200, { saved: meta.length })
@@ -224,7 +232,7 @@ export function createApi(env) {
         const formId = safeId(parts[1])
         if (!formId) return send(res, 400, { error: 'Bad form id' })
         const meta = JSON.parse(await fs.readFile(path.join(UPLOADS, formId, 'files.json'), 'utf8').catch(() => '[]'))
-        return send(res, 200, { files: meta.map(({ name, original, type }) => ({ name, original: original || name, type })) })
+        return send(res, 200, { files: meta.map(({ name, original, type, group }) => ({ name, original: original || name, type, group: group || 'voucher' })) })
       }
 
       // ---- draft submitted: its files move to the new form number
@@ -265,8 +273,9 @@ export function createApi(env) {
         const { formId: rawId, form = {} } = await readJson(req)
         const formId = safeId(rawId)
         if (!formId) return send(res, 400, { error: 'Bad form id' })
-        const files = await loadFiles(formId)
-        if (!files.length) return send(res, 400, { error: 'This request has no saved attachments to check.' })
+        // only the vouchers (invoices / receipts) are read; "other documents" are kept for people (07-Dec-26)
+        const files = (await loadFiles(formId)).filter((f) => f.group !== 'other')
+        if (!files.length) return send(res, 400, { error: 'This request has no vouchers (invoices / receipts) to check.' })
 
         // open .zip / Outlook .msg attachments and read the PDFs and pictures inside (user, 01-Dec-26)
         const readable = [], skipped = []          // skipped: { name, why }
@@ -289,18 +298,29 @@ export function createApi(env) {
         }
         if (!blocks.length) return send(res, 400, { error: `The AI could not read any file: ${skipped.map((s) => `${s.name} (${s.why})`).join(', ')}` })
 
+        // the form's sub-expense lines (08-Dec-26): the AI says which line each invoice pays
+        const lines = Array.isArray(form.lines) ? form.lines.slice(0, 50) : []
+        const clean = (v) => String(v ?? '').replace(/\s+/g, ' ').slice(0, 200)
+        const linesText = lines.length ? `\nSub-expense lines on the form:\n${lines.map((l, n) => `${n + 1}. ${clean(l.subExpense) || 'no sub expense'} · supplier: ${clean(l.supplier) || '-'} · description: ${clean(l.description) || '-'} · amount ${clean(l.amount) || '-'}${l.pct && Number(l.pct) < 100 ? ` (${clean(l.pct)}% of the invoice)` : ''}`).join('\n')}` : ''
         client ??= new Anthropic({ apiKey: key, timeout: 300_000 })
         const model = env.AI_MODEL || MODEL, effort = env.AI_EFFORT || EFFORT
         const t0 = Date.now()
-        const response = await client.beta.messages.create({
+        // the browser cancelled (the requester added / removed a voucher): stop the AI call too, nothing to pay for (07-Dec-26)
+        const stop = new AbortController()
+        res.on('close', () => { if (!res.writableEnded) stop.abort() })
+        let response
+        try { response = await client.beta.messages.create({
           model,
           max_tokens: 16000,
           betas: ['server-side-fallback-2026-07-01'],
           fallbacks: 'default',                        // if Claude declines, the API retries on a fallback model
           system: SYSTEM,
           output_config: { effort, format: { type: 'json_schema', schema: SCHEMA } },
-          messages: [{ role: 'user', content: [...blocks, { type: 'text', text: `Read every invoice / receipt in these files. Request ${formId}, currency on the form: ${form.currency || 'MMK'}.` }] }],
-        })
+          messages: [{ role: 'user', content: [...blocks, { type: 'text', text: `Read every invoice / receipt in these files. Request ${formId}, currency on the form: ${form.currency || 'MMK'}.${linesText}` }] }],
+        }, { signal: stop.signal }) } catch (e) {
+          if (stop.signal.aborted) { console.log(`[ai-check] ${formId} cancelled by the requester after ${Math.round((Date.now() - t0) / 100) / 10}s`); return undefined }
+          throw e
+        }
         const seconds = Math.round((Date.now() - t0) / 100) / 10
         console.log(`[ai-check] ${formId} ${model} effort=${effort} ${seconds}s files=${blocks.length / 2} MB=${(used / 1048576).toFixed(1)} in=${response.usage?.input_tokens} out=${response.usage?.output_tokens}`)
         if (response.stop_reason === 'refusal') return send(res, 502, { error: 'The AI declined to read these files. Please check them by hand.' })
@@ -310,6 +330,7 @@ export function createApi(env) {
         const original = Object.fromEntries(files.map((f) => [f.name, f.original || f.name]))
         const read = JSON.parse(text)
         for (const x of [...(read.invoices || []), ...(read.supporting_documents || [])]) x.file_name = original[x.file_name] || x.file_name
+        for (const i of read.invoices || []) { const l = lines[(i.for_line || 0) - 1]; i.line_id = l?.id ? String(l.id) : '' }   // line ids, not numbers: lines can move later
         const result = summarise(read, form, skipped)
         return send(res, 200, { ...result, model: response.model, effort, seconds, checkedAt: new Date().toISOString() })
       }

@@ -13,6 +13,7 @@ demo/uploads/
 # Real company files: kept on this PC only (decided 01-Dec-26)
 invoices/
 master doc/
+*.zip
 
 # Editor / OS clutter
 *.log

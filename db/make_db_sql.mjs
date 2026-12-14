@@ -1,10 +1,10 @@
 /* =====================================================================
    Makes the data scripts for the Direct Payment database from the SharePoint CSV exports.
      node make_db_sql.mjs
-   Reads   C:\MyFolder\DirectPayment\*.csv  (AmountMapping, Approvers for dp, SPEXP-HO/BR-Approvers,
-           SPEXP-BR-AccApprovers, EXP-MKT-Approvers)  +  dropdown lists from the demo (demo/src/data.js)
-   Writes  02_dp_starting_data.sql   INSERTs for lists, tiers, approvers and rules
-           03_dp_check_routes.sql    one check per CSV rule row: dp.route_preview() must give the CSV approvers
+   Reads   master doc\*.csv  (AmountMapping, Approvers for dp, SPEXP-HO/BR-Approvers, EXP-MKT-Approvers,
+           BICApproversList)  +  lists, suppliers and routeFor() from the demo (demo/src/data.js)
+   Writes  02_dp_starting_data.sql   INSERTs for lists, tiers, approvers, branches, suppliers and rules
+           03_dp_check_routes.sql    dp.route_preview() must give the same approvers as the demo
    Run it again after a new CSV export, then run 02 (it empties the rule tables first) and 03.
    ===================================================================== */
 import fs from 'node:fs'
@@ -12,7 +12,7 @@ import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
-const CSV_DIR = path.resolve(HERE, '..')
+const CSV_DIR = path.resolve(HERE, '..', 'master doc')   // the SharePoint CSV exports live here (07-Dec-26)
 const DEMO_SRC = path.resolve(HERE, '..', 'demo', 'src')
 const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: '2-digit' }).replace(/ /g, '-')
 
@@ -33,11 +33,13 @@ function readCsv(file) {
   return body.map((r) => Object.fromEntries(head.map((h, i) => [h.trim(), (r[i] ?? '').trim()])))
 }
 // dropdown lists: same source as the demo, so the database and the demo cannot drift apart
-const dataCode = fs.readFileSync(path.join(DEMO_SRC, 'data.js'), 'utf8').replace("import RULES from './rules.json'",
-  `import RULES from '${pathToFileURL(path.join(DEMO_SRC, 'rules.json')).href}' with { type: 'json' }`)
+// every "import X from './y.json'" in data.js (rules.json, step_permissions.json ...) -> a file URL Node can load
+const dataCode = fs.readFileSync(path.join(DEMO_SRC, 'data.js'), 'utf8').replace(/import (\w+) from '\.\/([\w.-]+\.json)'/g,
+  (_, name, file) => `import ${name} from '${pathToFileURL(path.join(DEMO_SRC, file)).href}' with { type: 'json' }`)
 const tmp = path.join(HERE, '.data-copy.mjs')
 fs.writeFileSync(tmp, dataCode)
-const { LISTS, EXPENSE_TYPES, SUB_EXPENSES, SUB_EXPENSES_ARE_SAMPLE } = await import(pathToFileURL(tmp).href)
+const { LISTS, EXPENSE_TYPES, SUB_EXPENSES, SUB_EXPENSES_ARE_SAMPLE, BRANCHES, branchName, SUPPLIERS, CHARGED_TO, routeFor } =
+  await import(pathToFileURL(tmp).href)
 fs.unlinkSync(tmp)
 
 /* ---------- SQL helpers ---------- */
@@ -85,9 +87,22 @@ for (const r of readCsv('SPEXP-BR-Approvers.csv')) {
 }
 const sup = uniq(supRows, (r) => [r.office, r.bu, r.type, r.dept, r.tier].join('|'), (r) => [r.dpt, r.mgt, r.acc, r.fin].join('/'), 'Supporting')
 
-// Branch account
-const accRows = readCsv('SPEXP-BR-AccApprovers.csv')
-const acc = uniq(accRows, (r) => [r.Branch, r.BU, r.Expense].join('|'), (r) => r.Name, 'Branch account')
+// Branches (BICApproversList, v1.25): only branches with an HO account person are on the forms (same as the Power Apps)
+const idByEmail = Object.fromEntries(approvers.filter((r) => r.ApproverEmail).map((r) => [r.ApproverEmail.toLowerCase(), r.ID]))
+const idOk = (v) => (/^\d+$/.test(v || '') && people[v] ? v : '')
+const formBranches = new Set(BRANCHES.map((b) => b.value))
+const branchRows = [[q('HO'), q(branchName('HO')), 'FALSE', 'NULL', 'NULL', 'NULL', 'NULL', 'NULL', 'NULL',
+  q('Cashier (nilar.pg / cashier@)'), q('nilar.pg@pahtama.com'), q('cashier@pahtama.com')]]
+for (const r of readCsv('BICApproversList.csv')) {
+  if (!r.BranchCode || !r.HOAccEmail) continue
+  if (!formBranches.has(r.BranchCode)) warnings.push(`BICApproversList branch ${r.BranchCode} is not in the form's branch list`)
+  const ho = idByEmail[r.HOAccEmail.toLowerCase()] || ''
+  if (!ho) warnings.push(`HO account ${r.HOAccEmail} of ${r.BranchName} is not in Approvers for dp`)
+  const nm = branchName(r.BranchCode)
+  branchRows.push([q(r.BranchCode), q(nm), r.IsMini === 'Y' ? 'TRUE' : 'FALSE', n(idOk(r.UserID)), n(idOk(r.UserID2)), n(idOk(r.UserID3)),
+    r.BRACCEmail ? q(`${nm} branch account`) : 'NULL', q(r.BRACCEmail), n(ho), q(`${nm} cashier`), q(r.BRCashierEmail), 'NULL'])
+}
+for (const b of BRANCHES) if (!branchRows.some((r) => r[0] === q(b.value))) warnings.push(`form branch ${b.value} is not in BICApproversList`)
 
 // Marketing: sub-groups -> PG / PDG (user decision 25-Nov-26); main BU rows win on a clash
 const BU_MAP = { PG: 'PG', PDG: 'PDG', PG_: 'PG', Premium: 'PDG', 'PDG-PSL': 'PDG' }
@@ -137,6 +152,7 @@ const listRows = [
   ...LISTS.paymentType.map((v, i) => [q('payment_type'), q(v), q(v), i + 1]),
   ...LISTS.currency.map((c, i) => [q('currency'), q(c.value), q(c.label), i + 1]),
   ...LISTS.budgetSource.map((v, i) => [q('budget_source'), q(v), q(v), i + 1]),
+  ...LISTS.payService.map((v, i) => [q('pay_service'), q(v), q(v), i + 1]),   // Payment type "Pay" (07-Dec-26)
 ]
 
 const data = `/* =====================================================================================
@@ -155,7 +171,7 @@ ${warnings.map((w) => `   WARNING: ${w}`).join('\n')}
 
 BEGIN;
 
-TRUNCATE dp.rule_supporting, dp.rule_branch_account, dp.rule_marketing, dp.amount_tiers, dp.lists, dp.expense_types, dp.sub_expense_types;
+TRUNCATE dp.rule_supporting, dp.branches, dp.rule_marketing, dp.rule_charged_to, dp.rule_supplier, dp.suppliers, dp.amount_tiers, dp.lists, dp.expense_types, dp.sub_expense_types;
 DELETE FROM dp.approvers;   -- after the rule tables (they point at approvers)
 
 -- dropdowns (from the live forms, read 19-Nov-26; Refresh Delight removed)
@@ -171,17 +187,33 @@ ${insert('dp.approvers', ['approver_id', 'approver_name', 'approver_email', 'tem
 -- Supporting rules (SPEXP-HO-Approvers.csv, SPEXP-BR-Approvers.csv)
 ${insert('dp.rule_supporting', ['office', 'bu', 'expense_type', 'department', 'tier', 'dpt_approver_id', 'mgt_approver_id', 'acc_check_id', 'fin_approver_id'],
   sup.map((r) => [q(r.office), q(r.bu), q(r.type), `'${r.dept.replace(/'/g, "''")}'`, q(r.tier), n(r.dpt), n(r.mgt), n(r.acc), n(r.fin)]))}
--- Branch account person (SPEXP-BR-AccApprovers.csv)
-${insert('dp.rule_branch_account', ['branch_code', 'branch_name', 'bu', 'expense_type', 'account_name', 'account_email'],
-  acc.map((r) => [q(r.Branch), q(r.BranchName), q(r.BU), q(r.Expense), q(r.Name), q(r.Email)]))}
+-- Branches (BICApproversList.csv) + HO cashier
+${insert('dp.branches', ['branch_code', 'branch_name', 'is_mini', 'bic_approver_id', 'mini_t2_approver_id', 'mini_t3_approver_id',
+  'branch_account_name', 'branch_account_email', 'ho_account_id', 'cashier_name', 'cashier_email', 'cashier_email2'], branchRows)}
+-- Marketing "Charged to" -> Account check / AR principal check (Power App, read 09-Dec-26)
+${insert('dp.rule_charged_to', ['budget_source', 'acc_check_id', 'ar_from_rule', 'ar_check_id'],
+  Object.entries(CHARGED_TO).map(([k, v]) => [q(k), n(v.acc), v.ar === 'rule' ? 'TRUE' : 'FALSE', v.ar === 'rule' ? 'NULL' : n(v.ar)]))}
+-- Suppliers: Local / Import (DirectPaymentRequest(SupplierPayment)_List.csv, Foreign = IMPORT)
+${insert('dp.suppliers', ['supplier_name', 'supplier_type'], SUPPLIERS.map((s) => [q(s.name), q(s.type)]))}
 -- Marketing rules / DOA (EXP-MKT-Approvers.csv)
 ${insert('dp.rule_marketing', ['bu', 'expense_type', 'principal', 'brand', 'tier', 'dpt_approver_id', 'mgt_approver_id', 'acc_check_id', 'ar_check_id', 'fin_approver_id', 'source_group'],
   mk.map((r) => [q(r.bu), q(r.ExpType), q(r.Principal), q(r.Brand), q(r.Amount), n(r.DptApproverID), n(r.MgtApproverID), n(r.AccCheckID), n(r.ArAccCheckID), n(r.FinApproverID), q(r.group)]))}
+-- Supplier route: FIXED, from the user 07-Dec-26 (not a SharePoint list). Step 2 depends on Local / Import (dp.suppliers).
+${insert('dp.rule_supplier', ['step_no', 'supplier_type', 'role', 'approver_id', 'approver_name', 'approver_email', 'temp_approver_name', 'temp_approver_email'], [
+  [1, q('ALL'), q('Department approver'), 13, 'NULL', 'NULL', 'NULL', 'NULL'],     // Theingi Aung, tga@
+  [2, q('LOCAL'), q('Account check'), 123, 'NULL', 'NULL', 'NULL', 'NULL'],       // Thandar Htet, acc-payable04@
+  [2, q('IMPORT'), q('Account check'), 114, 'NULL', 'NULL', 'NULL', 'NULL'],      // Moe Sandar, acc-payable03@
+  [3, q('ALL'), q('Finance'), 3, 'NULL', 'NULL', 'NULL', 'NULL'],                 // Ronald Lee, ronaldlee@
+  [4, q('ALL'), q('Cashier'), 'NULL', q('Cashier (nilar.pg / cashier@)'), q('nilar.pg@pahtama.com'), 'NULL', q('cashier@pahtama.com')],
+])}
 -- How many rows (compare with the numbers at the end of 03_dp_check_routes.sql)
 SELECT 'approvers' AS table_name, count(*) FROM dp.approvers UNION ALL
+SELECT 'rule_supplier', count(*) FROM dp.rule_supplier UNION ALL
 SELECT 'rule_supporting', count(*) FROM dp.rule_supporting UNION ALL
-SELECT 'rule_branch_account', count(*) FROM dp.rule_branch_account UNION ALL
+SELECT 'branches', count(*) FROM dp.branches UNION ALL
 SELECT 'rule_marketing', count(*) FROM dp.rule_marketing UNION ALL
+SELECT 'rule_charged_to', count(*) FROM dp.rule_charged_to UNION ALL
+SELECT 'suppliers', count(*) FROM dp.suppliers UNION ALL
 SELECT 'expense_types', count(*) FROM dp.expense_types UNION ALL
 SELECT 'sub_expense_types', count(*) FROM dp.sub_expense_types UNION ALL
 SELECT 'lists', count(*) FROM dp.lists;
@@ -190,68 +222,66 @@ COMMIT;
 `
 fs.writeFileSync(path.join(HERE, '02_dp_starting_data.sql'), data)
 
-/* ---------- 03_dp_check_routes.sql : every CSV rule row, read straight from the CSV ---------- */
-const nameOf = (id) => people[id]?.ApproverName ?? `#${id} not in approver list`
-const tempOf = (id) => people[id]?.TempApproverName || ''
-const show = (role, id) => `${role}=${nameOf(id)}${tempOf(id) ? ` (temp ${tempOf(id)})` : ''}`
+/* ---------- 03_dp_check_routes.sql : the database route must equal the demo's route (demo/src/data.js routeFor) ---------- */
 const amountFor = (tier) => (tier === 'T6' ? caps.MMK.T5 + 1 : caps.MMK[tier])
-const cases = []   // [label, kind, branch, bu, type, department, principal, brand, amount, onlyRoles, expected]
-const roles = (arr) => `ARRAY[${arr.map(q).join(',')}]::VARCHAR[]`
+const cases = []   // [label, kind, branch, bu, type, department, principal, brand, amount, budget, expected]
+let noRoute = 0
+function addCase(label, f, dbPrincipal, dbBrand) {
+  const rt = routeFor({ currency: 'MMK', ...f })
+  if (!rt.steps?.length) { noRoute++; return }
+  const expected = rt.steps.map((x) => `${x.role}=${x.approverName}${x.temp ? ` (temp ${x.temp})` : ''}`).join(' > ')
+  cases.push([label, f.kind, f.branch, f.expenseFor || 'PG', f.expenseType || null, f.department || null,
+    dbPrincipal ?? null, dbBrand ?? null, f.amount, f.budgetSource || null, expected])
+}
+const branchCodes = BRANCHES.map((b) => b.value).filter((c) => c !== 'HO')
 
 for (const r of readCsv('SPEXP-HO-Approvers.csv')) {
   const [type, bu] = splitBU(r.ExpenseType)
   if (bu === 'Refresh Delight') continue
-  const exp = [show('Department approver', r.DptApproverID)]
-  if (r.MgtApproverID) exp.push(show('Management', r.MgtApproverID))
-  if (r.AccCheckID) exp.push(show('Account check', r.AccCheckID))
-  exp.push(show('Finance', r.FinApproverID))
-  cases.push([`HO | ${r.ExpenseType} | ${r.Department || '-'} | ${r.Amount}`, 'SUPPORTING', 'HO', bu, type, r.Department || 'Corporate Service', null, null, amountFor(r.Amount), 'NULL', exp.join(' > ')])
+  addCase(`HO | ${r.ExpenseType} | ${r.Department || '-'} | ${r.Amount}`,
+    { kind: 'SUPPORTING', branch: 'HO', expenseFor: bu, expenseType: type, department: r.Department || 'Corporate Service', amount: amountFor(r.Amount) })
 }
 for (const r of readCsv('SPEXP-BR-Approvers.csv')) {
   const [type, bu] = splitBU(r['Expense Type'])
-  const exp = [show('Department approver', r.DptApproverID)]
-  if (r.MgtApproverID) exp.push(show('Management', r.MgtApproverID))
-  exp.push(show('Finance', r.FinApproverID))
-  cases.push([`BR | ${r['Expense Type']} | ${r.Amount}`, 'SUPPORTING', 'TGU', bu, type, 'Sub-Distribution', null, null, amountFor(r.Amount), roles(['Department approver', 'Management', 'Finance']), exp.join(' > ')])
+  for (const br of branchCodes) {
+    addCase(`BR ${br} | ${r['Expense Type']} | ${r.Amount}`,
+      { kind: 'SUPPORTING', branch: br, expenseFor: bu, expenseType: type, department: 'Sub-Distribution', amount: amountFor(r.Amount) })
+  }
 }
-const brTypes = new Set(readCsv('SPEXP-BR-Approvers.csv').map((r) => splitBU(r['Expense Type']).join('|')))
-let accNoRule = 0
-for (const r of accRows) {
-  if (!brTypes.has(`${r.Expense}|${r.BU}`)) { accNoRule++; continue }
-  cases.push([`Branch account | ${r.BranchName} | ${r.Expense} | ${r.BU}`, 'SUPPORTING', r.Branch, r.BU, r.Expense, 'Sub-Distribution', null, null, 100000, roles(['Branch account']), `Branch account=${r.Name}`])
-}
+const mkPlaces = [...Object.keys(CHARGED_TO).map((b) => ['HO', b]), ['MDY', 'Principal Claims'], ['HTD', 'PDG Budget']]
 for (const r of readCsv('EXP-MKT-Approvers.csv')) {
   if (!BU_MAP[r.BU] || r.Principal === 'TEST') continue
-  if (BU_MAP[r.BU] !== r.BU && [...clashes].some((c) => c.startsWith(`${BU_MAP[r.BU]} | ${r.ExpType} | ${r.Principal} / ${r.Brand}:`))) continue
-  const exp = []
-  if (r.DptApproverID) exp.push(show('Department approver', r.DptApproverID))
-  if (r.MgtApproverID) exp.push(show('Management', r.MgtApproverID))
-  if (r.AccCheckID) exp.push(show('Account check', r.AccCheckID))
-  if (r.ArAccCheckID) exp.push(show('AR principal check', r.ArAccCheckID))
-  if (r.FinApproverID) exp.push(show('Finance', r.FinApproverID))
-  cases.push([`MKT | ${r.BU} | ${r.ExpType} | ${r.Principal} / ${r.Brand} | ${r.Amount}`, 'MARKETING', 'HO', BU_MAP[r.BU], r.ExpType, 'Market Development', r.Principal, r.Brand, amountFor(r.Amount), 'NULL', exp.join(' > ')])
+  for (const [br, budget] of mkPlaces) {
+    addCase(`MKT ${br} | ${budget} | ${r.BU} | ${r.ExpType} | ${r.Principal} / ${r.Brand} | ${r.Amount}`,
+      { kind: 'MARKETING', branch: br, expenseFor: BU_MAP[r.BU], expenseType: r.ExpType, department: 'Market Development',
+        principal: r.Principal, brand: r.Brand, lines: [{ principal: r.Principal, brand: r.Brand }], budgetSource: budget, amount: amountFor(r.Amount) },
+      r.Principal, r.Brand)
+  }
+}
+for (const sp of SUPPLIERS) {
+  addCase(`SUP | ${sp.name}`, { kind: 'SUPPLIER', branch: 'HO', paymentFor: 'PG', supplier: sp.name, amount: 1000000 }, sp.name, null)
 }
 
 const check = `/* =====================================================================================
-   Direct Payment Request - check the approval routes against the CSVs (read only, changes nothing)
+   Direct Payment Request - check the approval routes against the demo (read only, changes nothing)
    Version History
-     ${today}  made by make_db_sql.mjs (${cases.length} checks, one per CSV rule row)
+     ${today}  made by make_db_sql.mjs (${cases.length} checks)
 
    HOW TO RUN: after 01 and 02. The LAST result must say  mismatches = 0.
-   Not checked (not loaded on purpose): Refresh Delight, TEST rows, the PDG-PSL copy of Clearance Sales,
-   ${accNoRule} branch-account rows whose expense type has no SPEXP-BR rule (OM Expense).
+   Each check = one rule row (Supporting HO, Supporting at every branch, Marketing at HO with every "Charged to"
+   and at 2 branches, every supplier). Expected = the demo's route for the same form.
    ===================================================================================== */
 
 SET client_min_messages = warning;
 DROP TABLE IF EXISTS pg_temp.dp_route_check;
 CREATE TEMP TABLE dp_route_check AS
-WITH cases (label, kind, branch_code, bu, expense_type, department, principal, brand, amount, only_roles, expected) AS (VALUES
-${cases.map((c) => `  (${q(c[0])}, ${q(c[1])}, ${q(c[2])}, ${q(c[3])}, ${q(c[4])}, ${q(c[5])}, ${c[6] === null ? 'NULL::VARCHAR' : q(c[6])}, ${c[7] === null ? 'NULL::VARCHAR' : q(c[7])}, ${c[8]}, ${c[9] === 'NULL' ? 'NULL::VARCHAR[]' : c[9]}, ${q(c[10])})`).join(',\n')}
+WITH cases (label, kind, branch_code, bu, expense_type, department, principal, brand, amount, budget_source, expected) AS (VALUES
+${cases.map((c) => `  (${q(c[0])}, ${q(c[1])}, ${q(c[2])}, ${q(c[3])}, ${c[4] === null ? 'NULL::VARCHAR' : q(c[4])}, ${c[5] === null ? 'NULL::VARCHAR' : q(c[5])}, ${c[6] === null ? 'NULL::VARCHAR' : q(c[6])}, ${c[7] === null ? 'NULL::VARCHAR' : q(c[7])}, ${c[8]}, ${c[9] === null ? 'NULL::VARCHAR' : q(c[9])}, ${q(c[10])})`).join(',\n')}
 )
 SELECT c.label, c.expected,
        (SELECT string_agg(x.role || '=' || COALESCE(x.approver_name, '(nobody)') || COALESCE(' (temp ' || x.temp_approver_name || ')', ''), ' > ' ORDER BY x.step_no)
-        FROM dp.route_preview(c.kind, c.branch_code, c.bu, c.expense_type, c.department, c.principal, c.brand, c.amount, 'MMK') x
-        WHERE c.only_roles IS NULL OR x.role = ANY (c.only_roles)) AS actual
+        FROM dp.route_preview(c.kind, c.branch_code, c.bu, c.expense_type, c.department, c.principal, c.brand, c.amount, 'MMK',
+                              c.budget_source) x) AS actual
 FROM cases c;
 
 -- 1) the rows that do not match (should be empty)
@@ -265,9 +295,9 @@ FROM dp_route_check;
 `
 fs.writeFileSync(path.join(HERE, '03_dp_check_routes.sql'), check)
 
-console.log(`02_dp_starting_data.sql: ${approvers.length} approvers, ${sup.length} supporting rule rows, ${acc.length} branch account rows, ${mk.length} marketing rule rows, ${kindRows.length} expense types, ${listRows.length} list values`)
+console.log(`02_dp_starting_data.sql: ${approvers.length} approvers, ${sup.length} supporting rule rows, ${branchRows.length} branches, ${SUPPLIERS.length} suppliers, ${mk.length} marketing rule rows, ${kindRows.length} expense types, ${listRows.length} list values`)
 console.log(`sub expenses: ${subRows.length} rows (${usedPairs.size} Expense For + expense type pairs)${SUB_EXPENSES_ARE_SAMPLE ? ' - SAMPLE' : ''}`)
-console.log(`03_dp_check_routes.sql: ${cases.length} checks`)
+console.log(`03_dp_check_routes.sql: ${cases.length} checks (${noRoute} forms with no route in the demo skipped)`)
 console.log('not loaded:', skipped)
 if (clashes.size) console.log('clashes:', [...clashes])
 if (warnings.length) console.log('warnings:', warnings)

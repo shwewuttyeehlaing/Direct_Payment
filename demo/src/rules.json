@@ -172,7 +172,7 @@
    "temp": ""
   },
   "38": {
-   "name": "Aye Thitsar",
+   "name": "May Zun Oo",
    "temp": "Lin Lin Soe"
   },
   "39": {
@@ -563,13 +563,13 @@
  "supportingHO": {
   "Admin Expense|PG|": {
    "T1": {
-    "dpt": "38",
+    "dpt": "36",
     "mgt": "",
     "acc": "120",
     "fin": "99"
    },
    "T2": {
-    "dpt": "38",
+    "dpt": "36",
     "mgt": "",
     "acc": "120",
     "fin": "99"
@@ -601,39 +601,39 @@
   },
   "Admin Expense|PDG|": {
    "T1": {
-    "dpt": "38",
+    "dpt": "36",
     "mgt": "",
-    "acc": "114",
+    "acc": "111",
     "fin": "99"
    },
    "T2": {
-    "dpt": "38",
+    "dpt": "36",
     "mgt": "",
-    "acc": "114",
+    "acc": "111",
     "fin": "99"
    },
    "T3": {
     "dpt": "87",
     "mgt": "",
-    "acc": "114",
+    "acc": "111",
     "fin": "39"
    },
    "T4": {
     "dpt": "87",
     "mgt": "2",
-    "acc": "114",
+    "acc": "111",
     "fin": "41"
    },
    "T5": {
     "dpt": "87",
     "mgt": "2",
-    "acc": "114",
+    "acc": "111",
     "fin": "3"
    },
    "T6": {
     "dpt": "87",
     "mgt": "2",
-    "acc": "114",
+    "acc": "111",
     "fin": "3"
    }
   },
@@ -1059,37 +1059,37 @@
    "T1": {
     "dpt": "13",
     "mgt": "",
-    "acc": "114",
+    "acc": "111",
     "fin": "99"
    },
    "T2": {
     "dpt": "13",
     "mgt": "",
-    "acc": "114",
+    "acc": "111",
     "fin": "99"
    },
    "T3": {
     "dpt": "13",
     "mgt": "",
-    "acc": "114",
+    "acc": "111",
     "fin": "39"
    },
    "T4": {
     "dpt": "13",
     "mgt": "2",
-    "acc": "114",
+    "acc": "111",
     "fin": "41"
    },
    "T5": {
     "dpt": "13",
     "mgt": "2",
-    "acc": "114",
+    "acc": "111",
     "fin": "3"
    },
    "T6": {
     "dpt": "13",
     "mgt": "2",
-    "acc": "114",
+    "acc": "111",
     "fin": "3"
    }
   },
@@ -1173,37 +1173,37 @@
    "T1": {
     "dpt": "44",
     "mgt": "",
-    "acc": "114",
+    "acc": "111",
     "fin": "99"
    },
    "T2": {
     "dpt": "44",
     "mgt": "",
-    "acc": "114",
+    "acc": "111",
     "fin": "99"
    },
    "T3": {
     "dpt": "44",
     "mgt": "",
-    "acc": "114",
+    "acc": "111",
     "fin": "39"
    },
    "T4": {
     "dpt": "44",
     "mgt": "2",
-    "acc": "114",
+    "acc": "111",
     "fin": "41"
    },
    "T5": {
     "dpt": "44",
     "mgt": "2",
-    "acc": "114",
+    "acc": "111",
     "fin": "3"
    },
    "T6": {
     "dpt": "44",
     "mgt": "2",
-    "acc": "114",
+    "acc": "111",
     "fin": "3"
    }
   },
@@ -1694,6 +1694,128 @@
     "HR Expense": "Htet Htet Lwin",
     "Order Management (OM) Expense": "Htet Htet Lwin"
    }
+  }
+ },
+ "bic": {
+  "BGO": {
+   "branchName": "Bago",
+   "mini": false,
+   "bic": "16",
+   "t2": "",
+   "t3": "",
+   "hoAcc": "120",
+   "hasBrAcc": true,
+   "hasCashier": true
+  },
+  "MGW": {
+   "branchName": "Magway",
+   "mini": false,
+   "bic": "19",
+   "t2": "",
+   "t3": "",
+   "hoAcc": "86",
+   "hasBrAcc": true,
+   "hasCashier": true
+  },
+  "MDY": {
+   "branchName": "Mandalay",
+   "mini": false,
+   "bic": "24",
+   "t2": "",
+   "t3": "",
+   "hoAcc": "123",
+   "hasBrAcc": true,
+   "hasCashier": true
+  },
+  "MLM": {
+   "branchName": "Mawlamyine",
+   "mini": false,
+   "bic": "21",
+   "t2": "",
+   "t3": "",
+   "hoAcc": "123",
+   "hasBrAcc": true,
+   "hasCashier": true
+  },
+  "NPT": {
+   "branchName": "Naypyitaw",
+   "mini": false,
+   "bic": "26",
+   "t2": "",
+   "t3": "",
+   "hoAcc": "109",
+   "hasBrAcc": true,
+   "hasCashier": true
+  },
+  "PTN": {
+   "branchName": "Pathein",
+   "mini": false,
+   "bic": "29",
+   "t2": "",
+   "t3": "",
+   "hoAcc": "86",
+   "hasBrAcc": true,
+   "hasCashier": true
+  },
+  "TGU": {
+   "branchName": "Taungoo",
+   "mini": false,
+   "bic": "34",
+   "t2": "",
+   "t3": "",
+   "hoAcc": "107",
+   "hasBrAcc": true,
+   "hasCashier": true
+  },
+  "TGI": {
+   "branchName": "Taunggyi",
+   "mini": false,
+   "bic": "35",
+   "t2": "",
+   "t3": "",
+   "hoAcc": "107",
+   "hasBrAcc": true,
+   "hasCashier": true
+  },
+  "MDYPDG": {
+   "branchName": "MDY-PDG",
+   "mini": false,
+   "bic": "24",
+   "t2": "",
+   "t3": "",
+   "hoAcc": "121",
+   "hasBrAcc": true,
+   "hasCashier": true
+  },
+  "HTD": {
+   "branchName": "Hinthada",
+   "mini": true,
+   "bic": "131",
+   "t2": "61",
+   "t3": "69",
+   "hoAcc": "86",
+   "hasBrAcc": true,
+   "hasCashier": true
+  },
+  "PYP": {
+   "branchName": "Pyapon",
+   "mini": true,
+   "bic": "131",
+   "t2": "61",
+   "t3": "69",
+   "hoAcc": "109",
+   "hasBrAcc": true,
+   "hasCashier": true
+  },
+  "MYA": {
+   "branchName": "Myaungmya",
+   "mini": true,
+   "bic": "115",
+   "t2": "61",
+   "t3": "69",
+   "hoAcc": "107",
+   "hasBrAcc": true,
+   "hasCashier": true
   }
  },
  "marketing": {
