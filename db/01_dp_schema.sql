@@ -179,6 +179,8 @@
                       then the CREATE TABLE dp.branches and dp.rule_charged_to, the step_permissions rows for
                       'Branch in charge' and 'HO account', the CREATE OR REPLACE of dp.route_preview, dp.route_for_request,
                       dp.submit_request, then 02 and 03 again)
+     15-Dec-26  v1.26 Part payment: the requester types the invoice amount and the %, amount = what is paid now.
+                     requests + request_lines: invoice_amount, pay_percent (already ran v1.25? run 01c_dp_upgrade_v126.sql)
 
    HOW TO RUN - in database processapproval (pgAdmin / DBeaver / psql), in this order:
      1. 01_dp_schema.sql          tables + functions (this file)
@@ -459,6 +461,8 @@ CREATE TABLE IF NOT EXISTS dp.requests (
     currency            VARCHAR(3)     NOT NULL DEFAULT 'MMK',
     amount              NUMERIC(18,2),
     amount_text         VARCHAR(500),                         -- 'one million two hundred thousand kyats'
+    invoice_amount      NUMERIC(18,2),                        -- v1.26 Supplier: the invoice; amount = invoice_amount x pay_percent
+    pay_percent         NUMERIC(5,2)   NOT NULL DEFAULT 100,  -- v1.26 100 = Full
     tier                VARCHAR(2),                           -- set at submit
 
     -- how to pay: Supplier (v1.14); Supporting / Marketing have it on each line (dp.request_lines), NULL here
@@ -501,6 +505,7 @@ CREATE TABLE IF NOT EXISTS dp.requests (
     CONSTRAINT ck_dp_requests_supplier_ho CHECK (kind <> 'SUPPLIER' OR office = 'HO'),   -- Supplier = Head Office only
     CONSTRAINT ck_dp_requests_currency CHECK (currency IN ('MMK','USD','THB')),
     CONSTRAINT ck_dp_requests_amount   CHECK (amount IS NULL OR amount > 0),
+    CONSTRAINT ck_dp_requests_pay_percent CHECK (pay_percent > 0 AND pay_percent <= 100),
     -- a draft may be half filled; once submitted every required box must be there
     CONSTRAINT ck_dp_requests_submitted CHECK (status = 'DRAFT' OR (
         form_id IS NOT NULL AND (description IS NOT NULL OR kind <> 'SUPPLIER') AND amount IS NOT NULL AND amount_text IS NOT NULL
@@ -538,6 +543,8 @@ CREATE TABLE IF NOT EXISTS dp.request_lines (
     amount              NUMERIC(18,2),
     currency            VARCHAR(3)     NOT NULL DEFAULT 'MMK', -- every line of one request uses the same currency
     amount_text         VARCHAR(500),                         -- 'thirty thousand kyats'
+    invoice_amount      NUMERIC(18,2),                        -- v1.26 the invoice; amount = invoice_amount x pay_percent
+    pay_percent         NUMERIC(5,2)   NOT NULL DEFAULT 100,  -- v1.26 100 = Full
     supplier_name       VARCHAR(200),
     payment_type        VARCHAR(50),                          -- -> dp.lists 'payment_type'
     payee_name          VARCHAR(200),                         -- Bank Transfer / Cheque
@@ -555,6 +562,7 @@ CREATE TABLE IF NOT EXISTS dp.request_lines (
     CONSTRAINT pk_dp_request_lines PRIMARY KEY (request_id, line_no),
     CONSTRAINT fk_dp_request_lines_request FOREIGN KEY (request_id) REFERENCES dp.requests (request_id) ON DELETE CASCADE,
     CONSTRAINT ck_dp_request_lines_amount   CHECK (amount IS NULL OR amount > 0),
+    CONSTRAINT ck_dp_request_lines_pay_percent CHECK (pay_percent > 0 AND pay_percent <= 100),
     CONSTRAINT ck_dp_request_lines_currency CHECK (currency IN ('MMK','USD','THB')),
     CONSTRAINT ck_dp_request_lines_pay_phone CHECK (pay_phone IS NULL OR pay_phone ~ '^(09|\+?959)[0-9]{7,9}$')   -- v1.17
     -- a draft line may be half filled; dp.submit_request checks that every line is complete

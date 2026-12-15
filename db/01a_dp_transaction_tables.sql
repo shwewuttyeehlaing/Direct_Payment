@@ -35,6 +35,8 @@ CREATE TABLE IF NOT EXISTS dp.requests (
     currency            VARCHAR(3)     NOT NULL DEFAULT 'MMK',
     amount              NUMERIC(18,2),
     amount_text         VARCHAR(500),
+    invoice_amount      NUMERIC(18,2),
+    pay_percent         NUMERIC(5,2)   NOT NULL DEFAULT 100,
     tier                VARCHAR(2),
 
     payment_type        VARCHAR(50),
@@ -73,6 +75,7 @@ CREATE TABLE IF NOT EXISTS dp.requests (
     CONSTRAINT ck_dp_requests_supplier_ho CHECK (kind <> 'SUPPLIER' OR office = 'HO'),
     CONSTRAINT ck_dp_requests_currency CHECK (currency IN ('MMK','USD','THB')),
     CONSTRAINT ck_dp_requests_amount   CHECK (amount IS NULL OR amount > 0),
+    CONSTRAINT ck_dp_requests_pay_percent CHECK (pay_percent > 0 AND pay_percent <= 100),
     CONSTRAINT ck_dp_requests_submitted CHECK (status = 'DRAFT' OR (
         form_id IS NOT NULL AND (description IS NOT NULL OR kind <> 'SUPPLIER') AND amount IS NOT NULL AND amount_text IS NOT NULL
         AND requester_position IS NOT NULL AND department IS NOT NULL AND submitted_at IS NOT NULL)),
@@ -102,6 +105,8 @@ CREATE TABLE IF NOT EXISTS dp.request_lines (
     amount              NUMERIC(18,2),
     currency            VARCHAR(3)     NOT NULL DEFAULT 'MMK',
     amount_text         VARCHAR(500),
+    invoice_amount      NUMERIC(18,2),
+    pay_percent         NUMERIC(5,2)   NOT NULL DEFAULT 100,
     supplier_name       VARCHAR(200),
     payment_type        VARCHAR(50),
     payee_name          VARCHAR(200),
@@ -117,6 +122,7 @@ CREATE TABLE IF NOT EXISTS dp.request_lines (
     CONSTRAINT pk_dp_request_lines PRIMARY KEY (request_id, line_no),
     CONSTRAINT fk_dp_request_lines_request FOREIGN KEY (request_id) REFERENCES dp.requests (request_id) ON DELETE CASCADE,
     CONSTRAINT ck_dp_request_lines_amount   CHECK (amount IS NULL OR amount > 0),
+    CONSTRAINT ck_dp_request_lines_pay_percent CHECK (pay_percent > 0 AND pay_percent <= 100),
     CONSTRAINT ck_dp_request_lines_currency CHECK (currency IN ('MMK','USD','THB')),
     CONSTRAINT ck_dp_request_lines_pay_phone CHECK (pay_phone IS NULL OR pay_phone ~ '^(09|\+?959)[0-9]{7,9}$')
 );

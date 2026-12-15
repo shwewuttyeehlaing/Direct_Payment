@@ -6,7 +6,7 @@ import { ChainTimeline, Modal, Spinner, StatusPill, useToast } from '../componen
 import AiCheckResult, { HumanCheckPill } from '../components/AiCheck'
 import AiProgress from '../components/AiProgress'
 import useStickySide from '../components/useStickySide'
-import { KINDS, branchName, currencyName, daysSince, fmtDateTime, money, invoicePaymentsIn, canStep, glNameOf, invoiceLeft, payOf, usesLines, linesForAi, actsOn, stepRole } from '../data'
+import { KINDS, branchName, currencyName, daysSince, fmtDateTime, money, invoicePaymentsIn, canStep, glNameOf, invoiceLeft, payOf, usesLines, linesForAi, actsOn, stepRole, hasPart, formInvoiceAmount, invoiceAmountOf } from '../data'
 
 /* GL account for the step allowed to change it (08-Dec-26): shows the requester's GL; only "Edit" opens the box */
 function GlCell({ line, onSave }) {
@@ -183,6 +183,7 @@ export default function RequestDetail() {
             {!lines && (r.bank || r.bankAccountNo) && <><KV k="Payee name" v={r.payeeName} />
               <KV k="Payee's bank" v={r.bank} /><KV k="Payee's bank account" v={r.bankAccount || r.bankAccountNo} mono={!r.bankAccount} /></>}
             <KV k="Currency" v={currencyName(r.currency)} /><KV k="Amount" v={money(r.amount, r.currency)} mono />
+            {hasPart(r) && <KV k="Invoice amount" v={money(formInvoiceAmount(r), r.currency)} mono />}
             <KV k="Form number" v={r.formId} mono />
           </div>
           {!lines && r.description && <div className="note"><MessageSquare size={15} />{r.description}</div>}
@@ -208,7 +209,8 @@ export default function RequestDetail() {
                       <td>{l.supplier}</td>
                       <td className="sub">{l.paymentType}{l.bank && <small>{l.payeeName} · {String(l.bankAccount || '').startsWith(l.bank) ? l.bankAccount : `${l.bank} · ${l.bankAccount}`}</small>}
                         {l.payService && <small>{l.payService} · <span className="mono">{l.payPhone}</span> · {l.payeeName}</small>}</td>
-                      <td className="num mono">{money(l.amount, l.currency)}</td>
+                      <td className="num mono">{money(l.amount, l.currency)}
+                        {l.payMode === 'part' && <small className="muted" style={{ display: 'block' }}>{l.payPct}% of {money(invoiceAmountOf(l), l.currency)}</small>}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -265,7 +267,7 @@ export default function RequestDetail() {
             </div>
             {ai.busy && <AiProgress startedAt={ai.startedAt} files={r.attachments?.filter((a) => a.group !== 'other').length || 1} phase="read" />}
             {ai.error && <div className="alert bad">{ai.error}</div>}
-            {r.aiCheck && <AiCheckResult result={r.aiCheck} amount={r.amount} expect={{ billTo: r.billTo, supplier: r.kind === 'SUPPLIER' ? r.supplier : r.supplierName, description: r.description || '', lines: r.lines, paidBefore: invoicePaymentsIn(requests, r.formId) }} />}
+            {r.aiCheck && <AiCheckResult result={r.aiCheck} amount={r.amount} invoiceAmount={hasPart(r) ? formInvoiceAmount(r) : null} expect={{ billTo: r.billTo, supplier: r.kind === 'SUPPLIER' ? r.supplier : r.supplierName, description: r.description || '', lines: r.lines, paidBefore: invoicePaymentsIn(requests, r.formId) }} />}
             {!r.aiCheck && !ai.busy && !ai.error && <p className="muted small">{r.filesSaved ? 'Not checked yet' : 'No stored files to check'}</p>}
           </section>
         )}

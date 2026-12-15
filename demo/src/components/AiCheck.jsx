@@ -265,11 +265,13 @@ function InvoiceRow({ r, onSetPay }) {
 /* expect = { billTo, supplier, description, lines }: entries on the form, compared with each invoice */
 /* onSetPay(key, patch): when given, each invoice has Pay = Full / Part % (requester); otherwise read only */
 /* onUseAmount(value): when given, "Different" has a button that sets the form amount to the invoices total / paying now */
-export default function AiCheckResult({ result, amount, onEditSum, onSetPay, onUseAmount, expect }) {
+/* invoiceAmount: the form's invoice amount when something is paid in part (15-Dec-26); shown under the Form amount */
+export default function AiCheckResult({ result, amount, invoiceAmount, onEditSum, onSetPay, onUseAmount, expect }) {
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState('')
   if (!result) return null
   const c = compare(result, amount)
+  const partForm = Number(invoiceAmount) > 0 && Math.abs(Number(invoiceAmount) - c.amount) >= 0.5
   const s = STATUS[c.status] || STATUS.unclear
   const rows = aiRows(result, expect)
   const lRows = lineRows(result, expect)
@@ -302,8 +304,9 @@ export default function AiCheckResult({ result, amount, onEditSum, onSetPay, onU
           {c.edited && !editing && <small className="muted">Edited{result.sumEditedBy ? ` by ${result.sumEditedBy}` : ''} · AI read {fmt(result.sum)}</small>}
         </div>
         <div className="ai-amt">
-          <small className="muted ai-amt-label">Form amount</small>
+          <small className="muted ai-amt-label">{partForm ? 'Form amount · pay now' : 'Form amount'}</small>
           <b className="ai-amt-num mono">{fmt(c.amount)} <span className="muted">{result.currency}</span></b>
+          {partForm && <small className="muted">Invoice amount {fmt(invoiceAmount)}</small>}
         </div>
         <div className={`ai-amt-result ${s.tone}`}>
           <s.icon size={18} />

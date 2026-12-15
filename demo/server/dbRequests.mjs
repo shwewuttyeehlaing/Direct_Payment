@@ -3,11 +3,12 @@
 // then dp.submit_request() makes the form number + dp.steps + dp.history.
 import path from 'node:path'
 
-const REQ_COLS = ['kind', 'office', 'branch_code', 'branch_name', 'expense_for', 'expense_type', 'sub_expense', 'gl_code', 'gl_name',
+const REQ_ALL = ['kind', 'office', 'branch_code', 'branch_name', 'expense_for', 'expense_type', 'sub_expense', 'gl_code', 'gl_name',
   'gl_edited', 'payment_for', 'supplier_name', 'principal', 'brand', 'budget_source', 'description', 'currency', 'amount', 'amount_text',
-  'payment_type', 'payee_name', 'payee_bank', 'payee_bank_account', 'pay_service', 'pay_phone',
+  'invoice_amount', 'pay_percent', 'payment_type', 'payee_name', 'payee_bank', 'payee_bank_account', 'pay_service', 'pay_phone',
   'requester_email', 'requester_name', 'requester_position', 'department', 'cc_emails']
-const LINE_COLS = ['line_no', 'sub_expense', 'gl_code', 'gl_name', 'gl_edited', 'amount', 'currency', 'amount_text', 'supplier_name',
+const LINE_ALL = ['line_no', 'sub_expense', 'gl_code', 'gl_name', 'gl_edited', 'amount', 'currency', 'amount_text',
+  'invoice_amount', 'pay_percent', 'supplier_name',
   'payment_type', 'payee_name', 'payee_bank', 'payee_bank_account', 'pay_service', 'pay_phone', 'description', 'principal', 'brand', 'branch_code']
 const INV_COLS = ['invoice_no', 'invoice_no_norm', 'supplier_name', 'invoice_total', 'total_typed', 'currency', 'pay_percent', 'pay_amount',
   'line_no', 'file_name', 'page']
@@ -29,11 +30,25 @@ const tidy = (row) => {
   const r = { ...row }
   if (r.pay_phone && !PHONE.test(r.pay_phone)) r.pay_phone = null
   if (!(Number(r.amount) > 0)) { r.amount = null; r.amount_text = null }
+  if (!(Number(r.invoice_amount) > 0)) r.invoice_amount = null
+  if (!(Number(r.pay_percent) > 0 && Number(r.pay_percent) <= 100)) r.pay_percent = 100
   return r
+}
+
+// columns a database has: a database without the v1.26 upgrade (01c) still works, without invoice_amount / pay_percent
+const known = {}
+async function colsOf(c, table, list) {
+  if (!known[table]) {
+    const { rows } = await c.query(`SELECT column_name FROM information_schema.columns WHERE table_schema = 'dp' AND table_name = $1`, [table])
+    known[table] = new Set(rows.map((r) => r.column_name))
+  }
+  return list.filter((k) => known[table].has(k))
 }
 
 async function writeRequest(c, p, folder) {
   const req = tidy(p.request)
+  const REQ_COLS = await colsOf(c, 'requests', REQ_ALL)
+  const LINE_COLS = await colsOf(c, 'request_lines', LINE_ALL)
   let id = Number(p.dbId) || null
   if (id) {
     const { rows } = await c.query('SELECT status FROM dp.requests WHERE request_id = $1 FOR UPDATE', [id])

@@ -16,7 +16,8 @@ import { BRANCHES, KINDS, LISTS, amountInWords, branchName, routeFor, expenseFor
   usesLines, emptyLine, linesOf, linesSummary, lineMissing, linesForSave, invoicePaymentsIn, canStep,
   supplierGlOf, SUPPLIER_GL_IS_SAMPLE, supplierTypeOf, SUPPLIER_TYPES_ARE_SAMPLE, billToOf,
   needsPayInfo, isMyanmarMobile, cleanPhone, vouchersRequired, withFormPay, linePairs, payOf, pctOk, sameInvoice,
-  laterPaymentsIn, laterDetailsMismatch, laterPaymentForm, invoiceLeft, invoiceKey, linesForAi, copyRequestForm, copyKeepsFiles } from '../data'
+  laterPaymentsIn, laterDetailsMismatch, laterPaymentForm, invoiceLeft, invoiceKey, linesForAi, copyRequestForm, copyKeepsFiles,
+  withPayNow, invoiceAmountOf, formInvoiceAmount, hasPart } from '../data'
 
 const aiKeyOf = (currency, files) => `${currency}|${files.map((a) => `${a.name}:${a.size}`).join(',')}`
 
@@ -80,6 +81,7 @@ export default function NewRequest() {
   const otherRef = useRef(null)    // Other documents box
   const [f, setF] = useState(() => empty(user))
   const set = (p) => setF((x) => ({ ...x, ...p }))
+  const setPay = (p) => setF((x) => withPayNow({ ...x, ...p }))      // Amount / Full or part (Part: Amount = invoice x %)
 
   const isMkt = f.kind === 'MARKETING'
   const isSup = f.kind === 'SUPPLIER'
@@ -635,13 +637,9 @@ export default function NewRequest() {
                 <Field label="Currency" required>
                   <SearchSelect value={f.currency} options={LISTS.currency} disabled={locked} onChange={(currency) => set({ currency })} />
                 </Field>
-                <Field label="Amount" required>
-                  {/* plain text box: no up/down arrows, mouse wheel does not change it; shows 1,200,000 */}
-                  <input className="input mono" type="text" inputMode="decimal" autoComplete="off"
-                    value={formatAmountInput(f.amount)} placeholder="0"
-                    onChange={(e) => set({ amount: cleanAmountInput(e.target.value) })} onBlur={autoCheck} />
-                </Field>
-                {isSup && <PayPart value={f} info={supInfo} onChange={set} />}
+                {/* plain text box: no up/down arrows, mouse wheel does not change it; shows 1,200,000 */}
+                <AmountBox value={f} onChange={setPay} onBlur={autoCheck} />
+                {isSup && <PayPart value={f} info={supInfo} onChange={setPay} />}
                 {/* Payment type: every form, Supplier too (05-Dec-26) */}
                 {(
                   <Field label={isBranch && !isMkt ? 'Payment method' : 'Payment type'} required>
@@ -649,7 +647,7 @@ export default function NewRequest() {
                       onChange={(paymentType) => set({ paymentType, ...clearPayee(f.kind, f.branch, paymentType) })} />
                   </Field>
                 )}
-                {isSup && <PayInfoRow value={f} info={supInfo} onChange={set} />}
+                {isSup && <PayInfoRow value={f} info={supInfo} onChange={setPay} />}
                 <Field label="Amount (in words)" className="span3">
                   <div className="input readonly">{words || '—'}</div>
                 </Field>
@@ -758,7 +756,7 @@ export default function NewRequest() {
               {ai.busy && <AiProgress startedAt={ai.startedAt} files={vouchers.length} phase={ai.phase} />}
               {ai.error && <div className="alert bad small">{ai.error}</div>}
               {aiStale && <div className="alert warn small">Files or currency changed — this result is old.</div>}
-              {ai.result && <AiCheckResult result={aiShown} amount={Number(f.amount)} expect={expect}
+              {ai.result && <AiCheckResult result={aiShown} amount={Number(f.amount)} invoiceAmount={hasPart(f) ? formInvoiceAmount(f) : null} expect={expect}
                 // no Edit pencil on the invoices total: nobody may change the AI amount (Finance, 03-Dec-26)
                 // Full / Part % is chosen next to the Amount (07-Dec-26): read only here
                 // "Use 22,500": one sub-expense line (or Supplier) -> that amount; several lines -> fix them by hand
@@ -836,8 +834,10 @@ export default function NewRequest() {
 function SubExpenseLines({ f, lines, onChange, onAmountBlur, infos = [], locked = false }) {
   const subs = subExpenseOptions(f.expenseFor, f.expenseType)
   const noSubs = !!f.expenseType && subs.length === 0
-  const put = (i, p) => onChange(lines.map((l, k) => (k === i ? { ...l, ...p } : l)))
+  const put = (i, p) => onChange(lines.map((l, k) => (k === i ? withPayNow({ ...l, ...p }) : l)))
   const total = lines.reduce((s, l) => s + (Number(l.amount) || 0), 0)
+  const invTotal = lines.reduce((s, l) => s + invoiceAmountOf(l), 0)
+  const anyPart = lines.some((l) => l.payMode === 'part')
   const curs = [...new Set(lines.map((l) => l.currency))]
   // Principal + Brand + Branch per line (02-Dec-26, like the Promotion form): required on every line (user 08-Dec-26).
   // Later payment: copied values are locked; a box the earlier request left empty (old data) can still be filled
@@ -855,7 +855,7 @@ function SubExpenseLines({ f, lines, onChange, onAmountBlur, infos = [], locked 
             <div className="line-head">
               <span className="line-no">{i + 1}</span>
               <b>{l.subExpense || 'Sub expense'}</b>
-              {Number(l.amount) > 0 && <span className="mono muted">{money(l.amount, l.currency)}</span>}
+              {Number(l.amount) > 0 && <span className="mono muted">{money(l.amount, l.currency)}{l.payMode === 'part' && ` · ${l.payPct}% of ${fmtN(invoiceAmountOf(l))}`}</span>}
               <span className="grow" />
               {lines.length > 1 && !locked && (
                 <button type="button" className="icon-btn" aria-label={`Remove line ${i + 1}`} onClick={() => onChange(lines.filter((_, k) => k !== i))}><X size={15} /></button>
@@ -899,10 +899,7 @@ function SubExpenseLines({ f, lines, onChange, onAmountBlur, infos = [], locked 
               <Field label="Supplier" required>
                 <input className="input" value={l.supplier} readOnly={locked} onChange={(e) => put(i, { supplier: e.target.value.replace(/;/g, ',') })} placeholder="Shop / company on the invoice" />
               </Field>
-              <Field label="Amount" required>
-                <input className="input mono" type="text" inputMode="decimal" autoComplete="off" placeholder="0"
-                  value={formatAmountInput(l.amount)} onChange={(e) => put(i, { amount: cleanAmountInput(e.target.value) })} onBlur={onAmountBlur} />
-              </Field>
+              <AmountBox value={l} onChange={(p) => put(i, p)} onBlur={onAmountBlur} />
               <PayPart value={l} info={infos[i] || null} onChange={(p) => put(i, p)} />
               <Field label="Currency" required>
                 <SearchSelect value={l.currency} options={LISTS.currency} disabled={locked} onChange={(currency) => put(i, { currency })} />
@@ -942,6 +939,7 @@ function SubExpenseLines({ f, lines, onChange, onAmountBlur, infos = [], locked 
       <div className="lines-total">
         <span>Total</span>
         <b className="mono">{curs.length > 1 ? 'Different currencies' : money(total, curs[0] || 'MMK')}</b>
+        {curs.length === 1 && anyPart && invTotal > 0 && <small className="muted">Pay now · invoices {money(invTotal, curs[0])}</small>}
         {curs.length === 1 && total > 0 && <small className="muted">{amountInWords(total, curs[0])}</small>}
       </div>
       {curs.length > 1 && <div className="alert bad small">All lines must use one currency.</div>}
@@ -955,16 +953,29 @@ function SubExpenseLines({ f, lines, onChange, onAmountBlur, infos = [], locked 
    Choosing Full / Part % sets the Amount = invoice total x %. A <div>, not a <label>: clicking the label
    text must not press the first button. */
 const fmtN = (n) => Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 })
-const payPatch = (info, payMode, payPct) => {
-  const total = info?.total ?? null
-  const pct = payMode === 'part' ? Number(payPct) || 0 : 100
-  return { payMode, payPct: payMode === 'part' ? payPct : '',
-    ...(total != null && (payMode === 'full' || pctOk(payPct)) && { amount: String(Math.round(total * pct) / 100) }) }
+// Full: Amount = the invoice. Part (15-Dec-26): invoiceAmount = the invoice, Amount = invoice x % (worked out by withPayNow)
+const payPatch = (value, info, payMode, payPct) => {
+  const inv = info?.total ?? invoiceAmountOf(value)
+  const invS = inv > 0 ? String(inv) : ''
+  return payMode === 'part'
+    ? { payMode, payPct, invoiceAmount: invS }
+    : { payMode, payPct: '', invoiceAmount: undefined, ...(invS && { amount: invS }) }
+}
+/* Amount box: Full = what is paid (= the invoice); Part = the invoice amount, "Pay now" is shown under it */
+function AmountBox({ value, onChange, onBlur }) {
+  const part = value.payMode === 'part'
+  const shown = part ? (value.invoiceAmount ?? (invoiceAmountOf(value) ? String(invoiceAmountOf(value)) : '')) : value.amount
+  return (
+    <Field label={part ? 'Invoice amount' : 'Amount'} required>
+      <input className="input mono" type="text" inputMode="decimal" autoComplete="off" placeholder="0" value={formatAmountInput(shown)}
+        onChange={(e) => onChange(part ? { invoiceAmount: cleanAmountInput(e.target.value) } : { amount: cleanAmountInput(e.target.value) })} onBlur={onBlur} />
+    </Field>
+  )
 }
 function PayPart({ value, info, onChange }) {
   const part = value.payMode === 'part'
   const raw = value.payPct ?? ''
-  const pick = (payMode, payPct) => onChange(payPatch(info, payMode, payPct))
+  const pick = (payMode, payPct) => onChange(payPatch(value, info, payMode, payPct))
   const bad = part && raw !== '' && !pctOk(raw)
   return (
     <div className="field">
@@ -987,20 +998,26 @@ function PayPart({ value, info, onChange }) {
      Invoice 45,000 × 70% = 31,500 · Paid before 50% (DPF-HO-41702) · Left 50%  [Pay 50%]
    Red when this payment + earlier payments are over 100%. Nothing before the AI has read the invoice. */
 function PayInfoRow({ value, info, onChange }) {
-  if (!info || info.total == null) return null
   const part = value.payMode === 'part'
+  const read = info?.total ?? null                    // what the AI read on the invoice
+  const typed = part ? invoiceAmountOf(value) : 0     // what the requester typed (Part)
+  if (read == null && !typed) return null
+  const total = part && typed ? typed : read
   const pct = part && pctOk(value.payPct) ? Number(value.payPct) : 100
-  const before = info.beforePct || 0
+  const before = info?.beforePct || 0
   const left = Math.max(0, Math.round((100 - before) * 100) / 100)
   const over = before > 0 && before + pct > 100.5
   return (
     <div className={`span3 pay-info ${over ? 'over' : ''}`}>
-      <span>Invoice <b className="mono">{fmtN(info.total)}</b></span>
-      <span>× {pct}% = <b className="mono">{fmtN(Math.round(info.total * pct) / 100)}</b></span>
+      <span>Invoice <b className="mono">{fmtN(total)}</b></span>
+      {part && !pctOk(value.payPct)
+        ? <span>× —% = Pay now <b className="mono">—</b></span>
+        : <span>× {pct}% = Pay now <b className="mono">{fmtN(Math.round(total * pct) / 100)}</b></span>}
+      {read != null && part && typed && Math.abs(read - typed) >= 0.5 && <span className="pay-left">AI read {fmtN(read)}</span>}
       {before > 0 && <span>Paid before {before}% ({info.beforeForms.join(', ')})</span>}
       {before > 0 && <span className="pay-left">Left {left}%</span>}
       {before > 0 && left > 0 && Math.abs(pct - left) >= 0.01 && (
-        <button type="button" className="link-btn" onClick={() => onChange(payPatch(info, 'part', String(left)))}>Pay {left}%</button>
+        <button type="button" className="link-btn" onClick={() => onChange(payPatch(value, info, 'part', String(left)))}>Pay {left}%</button>
       )}
     </div>
   )
@@ -1040,7 +1057,7 @@ function withMine(next, mine = {}, branch) {
 // the requester chose less than what is left (e.g. 30% of the 50% left): keep their %
 function withPct(next, pct, total) {
   if (!(pct > 0) || total == null) return next
-  const p = { payMode: 'part', payPct: String(pct), amount: String(Math.round(total * pct) / 100) }
+  const p = { payMode: 'part', payPct: String(pct), invoiceAmount: String(total), amount: String(Math.round(total * pct) / 100) }
   if (!next.lines) return Number(next.payPct || 100) > pct ? { ...next, ...p } : next
   if (Number(next.lines[0].payPct || 100) <= pct) return next
   const l = { ...next.lines[0], ...p }

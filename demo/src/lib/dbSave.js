@@ -1,9 +1,11 @@
 // 14-Dec-26  ShweWYH
 // Save draft / Submit into the database (server/dbRequests.mjs). No database in .env -> { db: false }, the demo works as before.
-import { amountInWords, branchName, compare, linePairs, linesForSave, normNo, payOf, usesLines } from '../data'
+import { amountInWords, branchName, compare, invoiceAmountOf, linePairs, linesForSave, normNo, payOf, pctOk, usesLines } from '../data'
 
 const CURS = ['MMK', 'USD', 'THB']
 const cut = (s, n) => (s == null ? null : String(s).slice(0, n))
+// Full = 100% of the invoice; Part = invoice_amount x pay_percent (15-Dec-26)
+const payCols = (x) => ({ invoice_amount: invoiceAmountOf(x) || null, pay_percent: x.payMode === 'part' && pctOk(x.payPct) ? Number(x.payPct) : 100 })
 
 export function dbPayload(f, aiCheck, user, { dbId = null, folder = null } = {}) {
   const sup = f.kind === 'SUPPLIER'
@@ -19,6 +21,7 @@ export function dbPayload(f, aiCheck, user, { dbId = null, folder = null } = {})
     principal: cut(f.principal, 110), brand: cut(f.brand, 210), budget_source: f.kind === 'MARKETING' ? f.budgetSource : null,
     description: sup ? f.description : null,
     currency: cur, amount: Number(f.amount) || null, amount_text: amountInWords(f.amount, cur),
+    ...(sup ? payCols(f) : { invoice_amount: null, pay_percent: 100 }),
     ...(sup && { payment_type: f.paymentType, payee_name: f.payeeName, payee_bank: f.bank, payee_bank_account: f.bankAccount,
       pay_service: f.payService, pay_phone: f.payPhone }),
     requester_email: user.email, requester_name: f.requesterName || user.name, requester_position: f.requesterPosition,
@@ -26,7 +29,7 @@ export function dbPayload(f, aiCheck, user, { dbId = null, folder = null } = {})
   }
   const dbLines = lines.map((l) => ({
     line_no: l.lineNo, sub_expense: cut(l.subExpense, 100), gl_code: l.glCode, gl_name: l.glName, gl_edited: !!l.glEdited,
-    amount: l.amount, currency: l.currency || cur, amount_text: l.amountText, supplier_name: cut(l.supplier, 200),
+    amount: l.amount, currency: l.currency || cur, amount_text: l.amountText, ...payCols(l), supplier_name: cut(l.supplier, 200),
     payment_type: l.paymentType, payee_name: l.payeeName, payee_bank: l.bank, payee_bank_account: l.bankAccount,
     pay_service: l.payService, pay_phone: l.payPhone, description: l.description,
     principal: cut(l.principal, 110), brand: cut(l.brand, 210), branch_code: l.branch || f.branch,

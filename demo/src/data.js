@@ -886,6 +886,18 @@ export function payOf(aiCheck, i) {
    each line is paired with the invoice whose total x % = the line amount, the rest in order. */
 export const pctOk = (v) => { const n = Number(v); return n > 0 && n < 100 }
 const pctOf = (x) => (x?.payMode === 'part' && pctOk(x.payPct) ? Number(x.payPct) : 100)
+/* Part payment (user 15-Dec-26): the requester types the INVOICE amount and the %; Amount = what is paid now = invoice x %.
+   Lines / forms from before 15-Dec-26 have no invoiceAmount: their Amount is already "pay now" (the invoice is worked back). */
+export const payNowOf = (invoice, pct) => { const n = Number(invoice); return n > 0 && pctOk(pct) ? String(Math.round(n * Number(pct)) / 100) : '' }
+export function invoiceAmountOf(x) {
+  if (x?.payMode !== 'part') return Number(x?.amount) || 0
+  if (x.invoiceAmount != null && x.invoiceAmount !== '') return Number(x.invoiceAmount) || 0
+  return pctOk(x.payPct) && Number(x.amount) > 0 ? Math.round(Number(x.amount) * 10000 / Number(x.payPct)) / 100 : 0
+}
+export const withPayNow = (x) => (x?.payMode === 'part' && x.invoiceAmount != null ? { ...x, amount: payNowOf(x.invoiceAmount, x.payPct) } : x)
+// the invoice amount of the whole form (sum of the lines); equal to the Amount when nothing is paid in part
+export const formInvoiceAmount = (f) => (usesLines(f.kind) ? linesOf(f).reduce((s, l) => s + invoiceAmountOf(l), 0) : invoiceAmountOf(f))
+export const hasPart = (f) => (usesLines(f.kind) ? linesOf(f).some((l) => l.payMode === 'part') : f.payMode === 'part')
 export function linePairs(f, result) {
   const free = (result?.invoices || []).filter((i) => !i.duplicate_of)
   const lines = linesOf(f)
@@ -1031,7 +1043,8 @@ export function invoiceLeft(inv, paidBefore = []) {
 export const copyKeepsFiles = (r) => r?.status === 'REJECTED' || r?.status === 'CANCELLED'
 export function copyRequestForm(r) {
   const keep = copyKeepsFiles(r)
-  const pay = (x) => (keep && x.payMode === 'part' && pctOk(x.payPct) ? { payMode: 'part', payPct: String(x.payPct) } : { payMode: 'full', payPct: '' })
+  const pay = (x) => (keep && x.payMode === 'part' && pctOk(x.payPct)
+    ? { payMode: 'part', payPct: String(x.payPct), invoiceAmount: String(invoiceAmountOf(x)) } : { payMode: 'full', payPct: '' })
   const head = { kind: r.kind, branch: r.branch, expenseFor: r.expenseFor || '', expenseType: r.expenseType || '',
     budgetSource: r.budgetSource || '', currency: r.currency || 'MMK', ccEmails: r.ccEmails || '', copiedFrom: r.formId }
   if (usesLines(r.kind)) {
@@ -1054,7 +1067,7 @@ export function laterPaymentForm(r, inv, paidBefore = []) {
   const { left } = invoiceLeft(inv, paidBefore)
   const total = payOf(r.aiCheck, inv).total
   const amount = total != null ? String(Math.round(total * left) / 100) : ''
-  const pay = left > 0 && left < 100 ? { payMode: 'part', payPct: String(left) } : { payMode: 'full', payPct: '' }
+  const pay = left > 0 && left < 100 ? { payMode: 'part', payPct: String(left), ...(total != null && { invoiceAmount: String(total) }) } : { payMode: 'full', payPct: '' }
   const head = { kind: r.kind, expenseFor: r.expenseFor || '', expenseType: r.expenseType || '', billTo: r.billTo || '',
     budgetSource: r.budgetSource || '', paymentFor: r.paymentFor || '', supplier: r.supplier || '',
     glCode: r.kind === 'SUPPLIER' ? r.glCode || '' : '', glName: r.kind === 'SUPPLIER' ? r.glName || '' : '', currency: r.currency || 'MMK',
