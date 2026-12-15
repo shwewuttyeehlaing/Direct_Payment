@@ -9,7 +9,7 @@ import Approvals from './pages/Approvals'
 import RequestDetail from './pages/RequestDetail'
 import HowItWorks from './pages/HowItWorks'
 import SampleRoutes from './pages/SampleRoutes'
-import { dbPayload, dbSubmit, dbDeleteDraft, stepsFromDb } from './lib/dbSave'
+import { dbPayload, dbSubmit, dbDeleteDraft, dbCancel, stepsFromDb } from './lib/dbSave'
 import { USERS, routeFor, loadRequests, nextFormId, resetRequests, saveRequests, loadDrafts, saveDrafts, amountInWords, linesForSave, billToOf } from './data'
 
 const Ctx = createContext(null)
@@ -99,7 +99,34 @@ export default function App() {
      become CANCELLED; it no longer counts in "% paid" of its invoices. */
   const canCancel = (r) => !!r && r.status === 'IN_APPROVAL' && r.requesterId === user?.id
     && !r.steps.some((s) => s.status === 'APPROVED' || s.actedAt)
-  const cancelRequest = (formId, reason) => update((list) => list.map((r) => {
+  // -> { error } when the database refuses (then nothing changes here either)
+  const cancelRequest = async (formId, reason) => {
+    const r0 = reqRef.current.find((r) => r.formId === formId)
+    if (r0?.dbId) {
+      const db = await dbCancel(r0.dbId, user.email, reason).catch((e) => ({ error: e.message }))
+      if (db.error) return { error: db.error }
+    }
+    cancelLocal(formId, reason)
+    return {}
+  }
+  /* Edit (user 15-Dec-26): same rule as Cancel. The request keeps its form number; the route is worked out again and
+     starts at step 1. db = { steps } when the database took the change. */
+  const editRequest = (formId, form, db, changes) => {
+    let edited
+    update((list) => list.map((r) => {
+      if (r.formId !== formId || !canCancel(r)) return r
+      const now = new Date().toISOString()
+      const route = routeFor(form)
+      const steps = db ? stepsFromDb(db.steps)
+        : route.steps.map((s, i) => ({ ...s, status: i === 0 ? 'PENDING' : 'WAITING', assignedAt: i === 0 ? now : null }))
+      edited = { ...r, ...form, formId, status: 'IN_APPROVAL', steps, tier: route.tier || null, routeSource: db ? 'db' : route.source,
+        editedAt: now, history: [...r.history, { action: 'Edited', by: `${r.requesterName} (requester)`, at: now, comment: changes || null },
+          { action: 'Submitted again', by: r.requesterName, at: now }] }
+      return edited
+    }))
+    return edited
+  }
+  const cancelLocal = (formId, reason) => update((list) => list.map((r) => {
     if (r.formId !== formId || !canCancel(r) || !String(reason || '').trim()) return r
     const now = new Date().toISOString()
     return { ...r, status: 'CANCELLED', cancelledAt: now, cancelledBy: r.requesterName, cancelReason: reason.trim(),
@@ -116,7 +143,7 @@ export default function App() {
 
   const home = user.isApprover ? '/inbox' : '/new'
   return (
-    <Ctx.Provider value={{ user, requests, submit, decide, patchRequest, reset, signOut, canCancel, cancelRequest,
+    <Ctx.Provider value={{ user, requests, submit, decide, patchRequest, reset, signOut, canCancel, cancelRequest, editRequest,
       drafts: drafts.filter((d) => d.requesterId === user.id), saveDraft, deleteDraft, submitDraft }}>
       <Routes>
         <Route path="/menu" element={<MainMenu />} />

@@ -897,6 +897,32 @@ export function invoiceAmountOf(x) {
 export const withPayNow = (x) => (x?.payMode === 'part' && x.invoiceAmount != null ? { ...x, amount: payNowOf(x.invoiceAmount, x.payPct) } : x)
 // the invoice amount of the whole form (sum of the lines); equal to the Amount when nothing is paid in part
 export const formInvoiceAmount = (f) => (usesLines(f.kind) ? linesOf(f).reduce((s, l) => s + invoiceAmountOf(l), 0) : invoiceAmountOf(f))
+/* Edit request (15-Dec-26): what the requester changed, for History, e.g. "Amount: 71,000 MMK → 62,600 MMK; Files: 1 → 2" */
+export function editChanges(r, f) {
+  const out = []
+  const cmp = (label, a, b, show = (x) => (x === '' || x == null ? '—' : x)) => {
+    if (String(a ?? '') !== String(b ?? '')) out.push(`${label}: ${show(a)} → ${show(b)}`)
+  }
+  cmp('Amount', Number(r.amount) || 0, Number(f.amount) || 0, (x) => money(x, f.currency))
+  cmp('Currency', r.currency, f.currency)
+  cmp('Expense for', r.expenseFor, f.expenseFor)
+  cmp('Expense type', r.expenseType, f.expenseType)
+  cmp('Charged to', r.budgetSource, f.budgetSource)
+  cmp('Payment for', r.paymentFor, f.paymentFor)
+  cmp('Supplier', r.kind === 'SUPPLIER' ? r.supplier : r.supplierName, f.kind === 'SUPPLIER' ? f.supplier : f.supplierName)
+  if (usesLines(f.kind)) {
+    cmp('Sub expense lines', linesOf(r).length, linesOf(f).length)
+    const key = (l) => [l.subExpense, l.amount, l.payMode, l.payPct, l.invoiceAmount, l.supplier, l.paymentType, l.description, l.principal, l.brand, l.branch].join('|')
+    const changed = linesOf(f).map((l, i) => (linesOf(r)[i] && key(linesOf(r)[i]) !== key(l) ? i + 1 : null)).filter(Boolean)
+    if (changed.length) out.push(`Line ${changed.join(', ')} changed`)
+  } else {
+    cmp('Payment type', r.paymentType, f.paymentType)
+    if ((r.description || '') !== (f.description || '')) out.push('Description changed')
+  }
+  const names = (x) => (x.attachments || []).map((a) => a.name).sort().join(', ')
+  if (names(r) !== names(f)) out.push(`Files: ${(r.attachments || []).length} → ${(f.attachments || []).length}`)
+  return out.join('; ') || 'Nothing changed'
+}
 export const hasPart = (f) => (usesLines(f.kind) ? linesOf(f).some((l) => l.payMode === 'part') : f.payMode === 'part')
 export function linePairs(f, result) {
   const free = (result?.invoices || []).filter((i) => !i.duplicate_of)

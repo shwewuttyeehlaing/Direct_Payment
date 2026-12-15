@@ -127,6 +127,7 @@ export default function RequestDetail() {
             <button className="btn ghost sm" onClick={() => window.print()}><Printer size={15} />Print</button>
             {user.isRequester && r.requesterId === user.id && (
               <button className="btn ghost sm" onClick={() => nav(`/new?copy=${encodeURIComponent(r.formId)}`)}><Copy size={15} />Copy to new request</button>)}
+            {canCancel(r) && <button className="btn ghost sm" onClick={() => nav(`/new?edit=${encodeURIComponent(r.formId)}`)}><Pencil size={15} />Edit request</button>}
             {canCancel(r) && <button className="btn danger-soft sm" onClick={() => setCancelOpen(true)}><Ban size={15} />Cancel request</button>}
           </div>
           <div className="dh-row">
@@ -301,8 +302,10 @@ export default function RequestDetail() {
       {/* Cancel by the requester (07-Dec-26): reason required; kept with its history, not deleted */}
       <Modal open={cancelOpen} onClose={() => setCancelOpen(false)} title={`Cancel ${r.formId}?`}
         footer={<><button className="btn ghost" onClick={() => setCancelOpen(false)}>Keep it</button>
-          <button className="btn danger" disabled={!cancelWhy.trim()} onClick={() => {
-            cancelRequest(r.formId, cancelWhy); setCancelOpen(false); setCancelWhy(''); toast(`${r.formId} cancelled`)
+          <button className="btn danger" disabled={!cancelWhy.trim()} onClick={async () => {
+            const out = await cancelRequest(r.formId, cancelWhy); setCancelOpen(false)
+            if (out.error) { toast(`Not cancelled: ${out.error}`, 'bad'); return }
+            setCancelWhy(''); toast(`${r.formId} cancelled`)
           }}><Ban size={16} />Cancel request</button></>}>
         <label className="field"><span className="field-label">Reason<b className="req">*</b></span>
           <textarea className="input" rows={3} autoFocus value={cancelWhy} onChange={(e) => setCancelWhy(e.target.value)}

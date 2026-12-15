@@ -68,6 +68,10 @@ async function call(url, body, method = 'POST') {
 export const dbSaveDraft = (payload) => call('/api/db/draft', payload)
 // -> { db:false } | { db:true, formId, steps } | { db:true, error }
 export const dbSubmit = (payload) => call('/api/db/submit', payload)
+// Edit a submitted request (same form number) -> { db:false } | { db:true, formId, steps } | { db:true, error }
+export const dbEdit = (payload) => call('/api/db/edit', payload)
+// -> { db:false } | { db:true, formId } | { db:true, error }
+export const dbCancel = (dbId, email, reason) => call('/api/db/cancel', { dbId, email, reason })
 export const dbDeleteDraft = (dbId) => (dbId ? call(`/api/db/draft/${dbId}`, null, 'DELETE').catch(() => {}) : Promise.resolve())
 
 // dp.steps rows -> the demo's steps

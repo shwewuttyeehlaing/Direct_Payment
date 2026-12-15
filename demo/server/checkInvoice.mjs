@@ -34,7 +34,7 @@ import { fileURLToPath } from 'node:url'
 import Anthropic from '@anthropic-ai/sdk'
 import { expandAttachment } from './containers.mjs'
 import { dbPool, dbRoute } from './db.mjs'
-import { saveDraftDb, submitDb, deleteDraftDb } from './dbRequests.mjs'
+import { saveDraftDb, submitDb, deleteDraftDb, editDb, cancelDb } from './dbRequests.mjs'
 
 const MODEL = process.env.AI_MODEL || 'claude-opus-5-5'           // .env AI_MODEL / AI_EFFORT change speed vs care
 const EFFORT = process.env.AI_EFFORT || 'low'          // user 01-Dec-26: low effort (about a third faster than high)
@@ -294,6 +294,14 @@ export function createApi(env) {
         if (req.method === 'POST' && parts[1] === 'submit' && parts.length === 2) {
           const p = await readJson(req)
           return dbCall('submit', () => submitDb(db, p))
+        }
+        if (req.method === 'POST' && parts[1] === 'edit' && parts.length === 2) {
+          const p = await readJson(req)
+          return dbCall('edit', () => editDb(db, p))
+        }
+        if (req.method === 'POST' && parts[1] === 'cancel' && parts.length === 2) {
+          const p = await readJson(req)
+          return dbCall('cancel', () => cancelDb(db, p))
         }
         return send(res, 404, { error: 'Not found' })
       }

@@ -181,6 +181,8 @@
                       dp.submit_request, then 02 and 03 again)
      15-Dec-26  v1.26 Part payment: the requester types the invoice amount and the %, amount = what is paid now.
                      requests + request_lines: invoice_amount, pay_percent (already ran v1.25? run 01c_dp_upgrade_v126.sql)
+     15-Dec-26  v1.27 Edit request: dp.reopen_request (same rule as cancel), dp.submit_request keeps the form number
+                     (already ran v1.26? run 01d_dp_upgrade_v127.sql)
 
    HOW TO RUN - in database processapproval (pgAdmin / DBeaver / psql), in this order:
      1. 01_dp_schema.sql          tables + functions (this file)
@@ -1085,7 +1087,7 @@ BEGIN
         WHERE q.request_id = p_request_id AND g.bu = r.payment_for AND g.supplier_name = r.supplier_name;
     END IF;
 
-    v_form := dp.next_form_id(r.kind, r.branch_code);
+    v_form := COALESCE(r.form_id, dp.next_form_id(r.kind, r.branch_code));   -- v1.27 an edited request keeps its number
 
     UPDATE dp.requests
     SET status = 'IN_APPROVAL', form_id = v_form, tier = dp.tier_of(r.amount, r.currency),
@@ -1101,7 +1103,7 @@ BEGIN
     FROM dp.route_for_request(p_request_id) x;
 
     INSERT INTO dp.history (request_id, action, by_name, by_email)
-    VALUES (p_request_id, 'Submitted', r.requester_name, p_by_email);
+    VALUES (p_request_id, CASE WHEN r.form_id IS NULL THEN 'Submitted' ELSE 'Submitted again' END, r.requester_name, p_by_email);
 
     RETURN v_form;
 END;
@@ -1243,6 +1245,39 @@ BEGIN
     WHERE request_id = p_request_id;
     INSERT INTO dp.history (request_id, action, by_name, by_email, comment)
     VALUES (p_request_id, 'Cancelled', r.requester_name || ' (requester)', r.requester_email, btrim(p_reason));
+    RETURN r.form_id;
+END;
+$$;
+
+-- v1.27 reopen_request: the requester edits their OWN request (same rule as cancel: in approval, nobody acted yet).
+-- Back to DRAFT with its form number and no steps; the app saves the changes, then dp.submit_request sends it again
+-- with the SAME form number. Run both in one transaction.
+CREATE OR REPLACE FUNCTION dp.reopen_request(p_request_id BIGINT, p_by_email VARCHAR, p_changes TEXT DEFAULT NULL)
+RETURNS VARCHAR LANGUAGE plpgsql AS $$
+DECLARE
+    r        dp.requests%ROWTYPE;
+    v_role   VARCHAR;
+BEGIN
+    SELECT * INTO r FROM dp.requests WHERE request_id = p_request_id FOR UPDATE;
+    IF NOT FOUND THEN RAISE EXCEPTION 'Request % not found', p_request_id; END IF;
+    IF lower(btrim(COALESCE(p_by_email, ''))) <> lower(r.requester_email) THEN
+        RAISE EXCEPTION 'Only the requester can edit %', r.form_id;
+    END IF;
+    IF r.status <> 'IN_APPROVAL' THEN
+        RAISE EXCEPTION '% cannot be edited: it is %', COALESCE(r.form_id, p_request_id::TEXT), lower(r.status);
+    END IF;
+    SELECT s.approver_name INTO v_role FROM dp.steps s
+    WHERE s.request_id = p_request_id AND (s.status = 'APPROVED' OR s.acted_at IS NOT NULL)
+    ORDER BY s.step_no LIMIT 1;
+    IF FOUND THEN
+        RAISE EXCEPTION '% cannot be edited: % has already approved it. Please ask your approver.', r.form_id, v_role;
+    END IF;
+
+    DELETE FROM dp.steps WHERE request_id = p_request_id;
+    UPDATE dp.requests SET status = 'DRAFT', current_step_no = NULL, tier = NULL, updated_at = now()
+    WHERE request_id = p_request_id;
+    INSERT INTO dp.history (request_id, action, by_name, by_email, comment)
+    VALUES (p_request_id, 'Edited', r.requester_name || ' (requester)', r.requester_email, NULLIF(btrim(COALESCE(p_changes, '')), ''));
     RETURN r.form_id;
 END;
 $$;

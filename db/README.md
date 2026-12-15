@@ -8,6 +8,7 @@ Run these in database **processapproval**, in this order (pgAdmin, DBeaver or ps
 | `01_dp_schema.sql` | Creates schema `dp`: rule tables + functions (+ request tables if missing). Run **once**. |
 | `01b_dp_upgrade_v125.sql` | Only if `01_dp_schema.sql` v1.24 (or older) was already run: brings it to v1.25. |
 | `01c_dp_upgrade_v126.sql` | Only if v1.25 was already run: adds `invoice_amount` + `pay_percent` (part payment) to `requests` and `request_lines`. |
+| `01d_dp_upgrade_v127.sql` | Only if v1.26 was already run: Edit request (`dp.reopen_request`; `dp.submit_request` keeps the form number). |
 | `02_dp_starting_data.sql` | Lists, amount tiers, approvers, branches, suppliers, approval rules. Can be run again; requests are not touched. |
 | `03_dp_check_routes.sql` | Read-only check: `dp.route_preview()` vs the demo's routes. The last result must say **mismatches = 0**. |
 

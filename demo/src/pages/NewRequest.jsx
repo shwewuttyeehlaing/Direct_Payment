@@ -7,7 +7,7 @@ import { ChainTimeline, Field, Modal, SearchSelect, Segmented, Spinner, useToast
 import AiCheckResult, { aiIssues, compare, issueSummary } from '../components/AiCheck'
 import DraftsCard from '../components/DraftsCard'
 import { useDbRoute } from '../lib/useDbRoute'
-import { dbPayload, dbSaveDraft, dbSubmit } from '../lib/dbSave'
+import { dbPayload, dbSaveDraft, dbSubmit, dbEdit } from '../lib/dbSave'
 import useStickySide from '../components/useStickySide'
 import AiProgress, { AiProgressText } from '../components/AiProgress'
 import { BRANCHES, KINDS, LISTS, amountInWords, branchName, routeFor, expenseForOptions, expenseTypeOptions, kindsFor, money, needsBankInfo,
@@ -17,7 +17,7 @@ import { BRANCHES, KINDS, LISTS, amountInWords, branchName, routeFor, expenseFor
   supplierGlOf, SUPPLIER_GL_IS_SAMPLE, supplierTypeOf, SUPPLIER_TYPES_ARE_SAMPLE, billToOf,
   needsPayInfo, isMyanmarMobile, cleanPhone, vouchersRequired, withFormPay, linePairs, payOf, pctOk, sameInvoice,
   laterPaymentsIn, laterDetailsMismatch, laterPaymentForm, invoiceLeft, invoiceKey, linesForAi, copyRequestForm, copyKeepsFiles,
-  withPayNow, invoiceAmountOf, formInvoiceAmount, hasPart } from '../data'
+  withPayNow, invoiceAmountOf, formInvoiceAmount, hasPart, editChanges } from '../data'
 
 const aiKeyOf = (currency, files) => `${currency}|${files.map((a) => `${a.name}:${a.size}`).join(',')}`
 
@@ -73,7 +73,7 @@ const withLines = (form) => {
 }
 
 export default function NewRequest() {
-  const { user, requests, submit, patchRequest, drafts, saveDraft, deleteDraft } = useDemo()
+  const { user, requests, submit, patchRequest, drafts, saveDraft, deleteDraft, canCancel, editRequest } = useDemo()
   const toast = useToast()
   const nav = useNavigate()
   const sideRef = useStickySide()
@@ -159,7 +159,7 @@ export default function NewRequest() {
   // Full / Part % comes from the form (next to the Amount, 07-Dec-26)
   const aiShown = ai.result ? withFormPay(f, ai.result) : null
   const aiNow = ai.result && !aiStale ? aiShown : null
-  const paidBeforeAll = invoicePaymentsIn(requests)               // the same invoices in other requests (part payments)
+  const paidBeforeAll = invoicePaymentsIn(requests, f.editOf)               // the same invoices in other requests (part payments)
   /* Next to Full / Part % (07-Dec-26): the invoice amount the AI read, and what other requests paid of it.
      { total, beforePct, beforeForms } per line (Supporting, Marketing) or for the form (Supplier, one invoice).
      Choosing Full / Part % sets the Amount = total x % by itself. */
@@ -230,7 +230,7 @@ export default function NewRequest() {
   })()
 
   // what must be filled (mirrors the * on the live forms) + no invoice marked "Paid" (27-Nov-26)
-  const checks = requestChecks(f, aiNow, invoicePaymentsIn(requests))   // + "not more than the % left" (07-Dec-26)
+  const checks = requestChecks(f, aiNow, invoicePaymentsIn(requests, f.editOf))   // + "not more than the % left" (07-Dec-26)
   // Submit waits until the AI has read the current files (if the AI check fails, Submit is allowed)
   // Submit stays faded until the AI check of the CURRENT files is finished (user 30-Nov-26);
   // if that check failed (e.g. no internet), Submit is allowed
@@ -248,7 +248,7 @@ export default function NewRequest() {
   const expect = { billTo: f.billTo, supplier: isSup ? f.supplier : f.supplierName, description: f.description,   // each invoice is compared with these
     amount: Number(f.amount),                                        // invoices total must equal it (03-Dec-26)
     ...(usesLines(f.kind) && { lines: linesOf(f) }),                 // Supporting: one invoice per line (02-Dec-26)
-    paidBefore: invoicePaymentsIn(requests) }                        // the same invoices in other requests (part payments)
+    paidBefore: invoicePaymentsIn(requests, f.editOf) }                        // the same invoices in other requests (part payments)
   const aiIss = aiIssues(aiNow, expect)
   const aiTone = aiIss.fix.length ? 'bad' : 'muted'
   // the result as saved with the request / draft: compared with the Amount at that moment (AI total kept in `sum`)
@@ -327,20 +327,28 @@ export default function NewRequest() {
     if (tooBig()) { toast('Attachments are over 30 MB in total. Please compress the PDFs.', 'bad'); return }
     setSending(true)
     const aiCheck = ai.result && !aiStale ? aiFinal() : null
+    const { editOf, ...form } = f                 // Edit request (15-Dec-26): same form number, sent again
+    const orig = editOf ? requests.find((x) => x.formId === editOf) : null
+    const changes = orig ? editChanges(orig, form) : null
     let db
     try {
-      db = await dbSubmit(dbPayload(f, aiCheck, user, { dbId: drafts.find((x) => x.draftId === draftId)?.dbId, folder: draftId }))
+      db = !editOf ? await dbSubmit(dbPayload(form, aiCheck, user, { dbId: drafts.find((x) => x.draftId === draftId)?.dbId, folder: draftId }))
+        : orig?.dbId ? await dbEdit({ ...dbPayload(form, aiCheck, user, { dbId: orig.dbId, folder: editOf }), changes })
+          : { db: false }                         // a request that is only in this browser
     } catch (e) { db = { error: e.message } }
-    if (db.error) { toast(`Not submitted: ${db.error}`, 'bad'); setSending(false); return }
-    const created = submit({ ...f, amount: Number(f.amount), amountText: words, lines: linesForSave(f),
+    if (db.error) { toast(`${editOf ? 'Not changed' : 'Not submitted'}: ${db.error}`, 'bad'); setSending(false); return }
+    const saved = { ...form, amount: Number(f.amount), amountText: words, lines: linesForSave(f),
       attachments: f.attachments.map(({ name, size, type, group }) => ({ name, size, type, group: group || 'voucher' })),
-      ...(aiCheck && { aiCheck }) }, db.db ? db : null)
+      ...(editOf ? { aiCheck: aiCheck || null } : aiCheck && { aiCheck }) }
+    const created = editOf ? editRequest(editOf, saved, db.db ? db : null, changes) : submit(saved, db.db ? db : null)
+    if (!created) { toast(`${editOf} can no longer be edited: an approver has acted on it`, 'bad'); setSending(false); return }
+    editDone.current = null
     try {
       const files = await filesPayload()
       const res = await fetch(`/api/files/${encodeURIComponent(created.formId)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ files }) })
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || `HTTP ${res.status}`)
       patchRequest(created.formId, { filesSaved: true })
-      toast(`${created.formId} submitted — now with ${created.steps[0].approverName}`)
+      toast(`${created.formId} ${editOf ? 'changed and sent again' : 'submitted'} — now with ${created.steps[0].approverName}`)
     } catch (e) {
       toast(`${created.formId} submitted, but the files were not saved: ${e.message}`, 'bad')
     }
@@ -381,6 +389,9 @@ export default function NewRequest() {
     const id = params.get('draft')
     if (!id && draftId) {                     // left the draft with the "New request" menu: start a clean form
       setF(empty(user)); setDraftId(null); setAi({ busy: false, error: null, result: null, key: null }); return
+    }
+    if (!params.get('edit') && f.editOf) {    // left an edit with the "New request" menu
+      editDone.current = null; setF(empty(user)); setAi({ busy: false, error: null, result: null, key: null }); return
     }
     const d = id && drafts.find((x) => x.draftId === id)
     if (!d || d.draftId === draftId) return
@@ -462,6 +473,36 @@ export default function NewRequest() {
       setLoadingDraft(false)
     })()
   }, [params, requests]) // eslint-disable-line react-hooks/exhaustive-deps
+  /* "Edit request" (user 15-Dec-26): /new?edit=DPF-HO-50001 -> the request with its files, same form type.
+     Allowed while nobody has acted on it (canCancel); Submit sends it again with the same number. */
+  const editDone = useRef(null)
+  useEffect(() => {
+    const id = params.get('edit')
+    if (!id || editDone.current === id) return
+    const r = requests.find((x) => x.formId === id && x.requesterId === user.id)
+    if (!r || !canCancel(r)) return
+    editDone.current = id
+    const { formId, status, submittedAt, steps, history, tier, routeSource, requesterId, requesterEmail, filesSaved, dbId,
+      aiCheck, editedAt, ...form } = r
+    setDraftId(null); setAi({ busy: false, error: null, result: null, key: null })
+    setF(withLines({ ...empty(user), ...form, attachments: [], editOf: formId }))
+    setLoadingDraft(true)
+    ;(async () => {
+      try {
+        const { files = [] } = await (await fetch(`/api/files/${encodeURIComponent(formId)}`)).json()
+        const loaded = await Promise.all(files.map(async (m) => {
+          const blob = await (await fetch(`/api/files/${encodeURIComponent(formId)}/${encodeURIComponent(m.name)}`)).blob()
+          const file = new File([blob], m.original || m.name, { type: m.type })
+          return { name: file.name, size: file.size, type: file.type, file, group: m.group || 'voucher' }
+        }))
+        setF((x) => ({ ...x, attachments: loaded }))
+        if (aiCheck) setAi({ busy: false, error: null, result: aiCheck, key: aiKeyOf(form.currency, loaded.filter((a) => a.group !== 'other')) })
+      } catch {
+        toast(`The files of ${formId} could not be loaded. Please add them again.`, 'bad')
+      }
+      setLoadingDraft(false)
+    })()
+  }, [params, requests]) // eslint-disable-line react-hooks/exhaustive-deps
   const startNew = () => { setF(empty(user)); setDraftId(null); setAi({ busy: false, error: null, result: null, key: null }); nav('/new') }
   // Drafts card: open a draft into the form (ask first if the form has something in it)
   const [pendingOpen, setPendingOpen] = useState(null)
@@ -475,13 +516,14 @@ export default function NewRequest() {
         <div className={`hero-strip tone-${tone}`}>
           <div>
             {draftId && <span className="pill warn"><Save size={12} />Draft {draftId}{loadingDraft ? ' · loading files…' : ''}</span>}
-            {f.copiedFrom && <span className="pill neutral">Copied from {f.copiedFrom}{loadingDraft ? ' · loading files…' : ''}</span>}
+            {f.editOf && <span className="pill warn"><Pencil size={12} />Editing {f.editOf}{loadingDraft ? ' · loading files…' : ''}</span>}
+            {f.copiedFrom && !f.editOf && <span className="pill neutral">Copied from {f.copiedFrom}{loadingDraft ? ' · loading files…' : ''}</span>}
             {f.laterOf && <span className="pill neutral">Later payment of {f.laterOf.invoiceNo} · {f.laterOf.formId}{loadingDraft ? ' · loading invoice…' : ''}</span>}
             <h2 className="hero-title">{f.kind ? `${KINDS[f.kind].label} · ${branchName(f.branch)}` : 'New direct payment request'}</h2>
           </div>
           <div className="id-cards">
             <div className="id-card"><Building2 size={15} /><div><small>Raised from</small><b>{branchName(f.branch)}</b></div></div>
-            <div className="id-card"><Replace size={15} /><div><small>Form number</small><b className="mono">{f.kind ? `${KINDS[f.kind].prefix}-${f.branch}-…` : '—'}</b></div></div>
+            <div className="id-card"><Replace size={15} /><div><small>Form number</small><b className="mono">{f.editOf || (f.kind ? `${KINDS[f.kind].prefix}-${f.branch}-…` : '—')}</b></div></div>
           </div>
         </div>
 
@@ -492,7 +534,7 @@ export default function NewRequest() {
               const Icon = KIND_ICONS[k]
               const on = f.kind === k
               return (
-                <button type="button" key={k} className={`channel-card tone-${m.tone} ${on ? 'on' : ''}`} aria-pressed={on} disabled={locked && !on} onClick={() => pickKind(k)}>
+                <button type="button" key={k} className={`channel-card tone-${m.tone} ${on ? 'on' : ''}`} aria-pressed={on} disabled={(locked || !!f.editOf) && !on} onClick={() => pickKind(k)}>
                   <span className="cc-check">{on && <Check size={14} strokeWidth={3} />}</span>
                   <span className="cc-icon"><Icon size={24} /></span>
                   <span className="cc-code">{m.label}</span>
@@ -770,11 +812,13 @@ export default function NewRequest() {
         <div className="action-bar">
           <span className="muted small">{ready ? 'Ready to submit' : aiPending && checks.every((c) => c.ok) ? 'AI is checking…' : (() => { const n = checks.filter((c) => !c.ok).length; return `${n} ${n === 1 ? 'thing' : 'things'} left` })()}</span>
           <div className="grow" />
-          <button type="button" className="btn ghost" onClick={startNew}><X size={16} />{draftId ? 'Close draft' : 'Clear'}</button>
-          <button type="button" className="btn soft" disabled={!f.kind || sending || loadingDraft} onClick={saveAsDraft}
-            title="Keep it and submit later — alone or together with other drafts"><Save size={16} />{draftId ? 'Save draft' : 'Save as draft'}</button>
+          {f.editOf
+            ? <button type="button" className="btn ghost" onClick={() => { const id = f.editOf; editDone.current = null; setF(empty(user)); nav(`/requests/${id}`) }}><X size={16} />Cancel edit</button>
+            : <button type="button" className="btn ghost" onClick={startNew}><X size={16} />{draftId ? 'Close draft' : 'Clear'}</button>}
+          {!f.editOf && <button type="button" className="btn soft" disabled={!f.kind || sending || loadingDraft} onClick={saveAsDraft}
+            title="Keep it and submit later — alone or together with other drafts"><Save size={16} />{draftId ? 'Save draft' : 'Save as draft'}</button>}
           <button type="button" className="btn primary" disabled={!ready || sending || loadingDraft} onClick={send}
-            title={aiPending ? 'Waiting for the AI check' : undefined}>{sending ? <Spinner /> : <Send size={16} />}Submit</button>
+            title={aiPending ? 'Waiting for the AI check' : undefined}>{sending ? <Spinner /> : <Send size={16} />}{f.editOf ? 'Submit changes' : 'Submit'}</button>
         </div>
       </div>
 

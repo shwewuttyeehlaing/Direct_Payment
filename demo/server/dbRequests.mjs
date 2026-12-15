@@ -107,15 +107,27 @@ export const saveDraftDb = (db, p) => inTx(db, async (c) => {
 })
 
 // Submit -> { dbId, formId, steps }. Any problem = nothing is kept (the draft stays as it was).
-export const submitDb = (db, p) => inTx(db, async (c) => {
-  const id = await writeRequest(c, p, p.folder || 'new')
-  const { rows: [{ form_id: formId }] } = await c.query('SELECT dp.submit_request($1, $2) AS form_id', [id, p.request.requester_email])
+export const submitDb = (db, p) => inTx(db, async (c) => submitRow(c, await writeRequest(c, p, p.folder || 'new'), p.request.requester_email))
+
+// Edit (v1.27): back to DRAFT (dp.reopen_request checks nobody acted yet), save the changes, submit again with the same number
+export const editDb = (db, p) => inTx(db, async (c) => {
+  const id = Number(p.dbId)
+  if (!id) throw new Error('This request is not in the database')
+  await c.query('SELECT dp.reopen_request($1, $2, $3)', [id, p.request.requester_email, p.changes || null])
+  return submitRow(c, await writeRequest(c, p, p.folder || 'edit'), p.request.requester_email)
+})
+
+export const cancelDb = (db, { dbId, email, reason }) =>
+  db.query('SELECT dp.cancel_request($1, $2, $3) AS form_id', [Number(dbId) || 0, email, reason]).then((r) => ({ formId: r.rows[0].form_id }))
+
+async function submitRow(c, id, email) {
+  const { rows: [{ form_id: formId }] } = await c.query('SELECT dp.submit_request($1, $2) AS form_id', [id, email])
   // the files are kept under the form number after Submit
   await c.query(`UPDATE dp.files SET storage_path = 'uploads/' || $2 || '/' || split_part(storage_path, '/', 3) WHERE request_id = $1`, [id, formId])
   const { rows } = await c.query(`SELECT step_no, role, approver_name, approver_email, temp_approver_name, status, assigned_at
                                     FROM dp.steps WHERE request_id = $1 ORDER BY step_no`, [id])
   return { dbId: id, formId, steps: rows }
-})
+}
 
 export const deleteDraftDb = (db, id) =>
   db.query(`DELETE FROM dp.requests WHERE request_id = $1 AND status = 'DRAFT'`, [Number(id) || 0]).then((r) => ({ deleted: r.rowCount }))
