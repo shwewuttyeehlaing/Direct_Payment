@@ -6,7 +6,7 @@ import { ChainTimeline, Modal, Spinner, StatusPill, useToast } from '../componen
 import AiCheckResult, { HumanCheckPill } from '../components/AiCheck'
 import AiProgress from '../components/AiProgress'
 import useStickySide from '../components/useStickySide'
-import { KINDS, branchName, currencyName, daysSince, fmtDateTime, money, invoicePaymentsIn, canStep, glNameOf, invoiceLeft, payOf, usesLines, linesForAi, actsOn, stepRole, hasPart, formInvoiceAmount, invoiceAmountOf } from '../data'
+import { KINDS, branchName, currencyName, daysSince, fmtDateTime, money, invoicePaymentsIn, canStep, glNameOf, leftToPay, usesLines, linesForAi, actsOn, stepRole, hasPart, formInvoiceAmount, invoiceAmountOf } from '../data'
 
 /* GL account for the step allowed to change it (08-Dec-26): shows the requester's GL; only "Edit" opens the box */
 function GlCell({ line, onSave }) {
@@ -76,10 +76,7 @@ export default function RequestDetail() {
   /* "Pay the rest" (07-Dec-26): an invoice of this request not paid in full yet (all requests counted, rejected not)
      -> a new request with the same details and the same invoice file */
   const allPaid = invoicePaymentsIn(requests)
-  const unpaid = r.status === 'REJECTED' || r.status === 'CANCELLED' || user.isApprover ? [] : (r.aiCheck?.invoices || [])
-    .filter((i) => !i.duplicate_of && i.invoice_no)
-    .map((i) => ({ i, ...invoiceLeft(i, allPaid), total: payOf(r.aiCheck, i).total }))
-    .filter((x) => x.paid > 0 && x.left > 0.004)
+  const unpaid = user.isApprover ? [] : leftToPay(r, allPaid)
   const pending = r.steps.find((s) => s.status === 'PENDING')
   const canDecide = r.status === 'IN_APPROVAL' && actsOn(user, pending) && pending
   const isCashier = stepRole(pending?.role) === 'Cashier'

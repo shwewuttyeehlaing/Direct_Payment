@@ -1058,6 +1058,17 @@ export function invoiceLeft(inv, paidBefore = []) {
   const paid = paidBefore.filter((x) => sameInvoice(inv, x)).reduce((s, x) => s + x.pct, 0)
   return { paid: Math.round(paid * 100) / 100, left: Math.max(0, Math.round((100 - paid) * 100) / 100) }
 }
+/* "Left to pay" (user 15-Dec-26): invoices of request r paid only in part so far (all requests counted, rejected /
+   cancelled not) -> [{ i, paid, left, total }]. latestOnly (the list tab): an invoice a newer request also pays is
+   shown only on that newer request. */
+export function leftToPay(r, allPaid, latestOnly = false) {
+  if (!r || r.status === 'REJECTED' || r.status === 'CANCELLED') return []
+  return (r.aiCheck?.invoices || []).filter((i) => !i.duplicate_of && i.invoice_no)
+    .map((i) => ({ i, ...invoiceLeft(i, allPaid), total: payOf(r.aiCheck, i).total }))
+    .filter((x) => x.paid > 0 && x.left > 0.004)
+    .filter((x) => !latestOnly || !allPaid.some((p) => p.formId !== r.formId && sameInvoice(x.i, p)
+      && (p.request.submittedAt || '') > (r.submittedAt || '')))
+}
 /* the form fields for a later payment of invoice `inv` of request `r`: its details + Part = what is left.
    Lines: only the line that paid this invoice. Payment type / payee / description are copied too, but stay editable. */
 /* ---------- Copy a request into a new form (user 08-Dec-26): a similar request, or a rejected one sent again ----------
