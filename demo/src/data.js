@@ -63,11 +63,11 @@ export const branchName = (code) => BRANCHES.find((b) => b.value === code)?.labe
    REAL = read from the live Power Apps dropdowns (19-Nov-26, view only).
    SAMPLE = made up, still needed from the team. */
 /* Bill to (user, 30-Nov-26): the requester picks ONE of two companies; every invoice must be made out to it.
-   "Pahtama Group Distribution" also accepts how invoices often write it: Pahtama, Pahtama Group,
+   "Pahtama Group" also accepts how invoices often write it: Pahtama, Pahtama Group,
    Pahtama Group Company Limited, ပထမ ကုမ္ပဏီ (any case / dots / "Co., Ltd"). */
-export const BILL_TO = ['Pahtama Group Distribution', 'Premium Distribution']
+export const BILL_TO = ['Pahtama Group', 'Premium Distribution']
 // Bill to follows the business unit (user 07-Dec-26): Expense for (Supporting / Marketing) or Payment for (Supplier)
-export const billToOf = (bu) => ({ PG: 'Pahtama Group Distribution', PDG: 'Premium Distribution' }[bu] || '')
+export const billToOf = (bu) => ({ PG: 'Pahtama Group', PDG: 'Premium Distribution' }[bu] || '')
 const IS_PAHTAMA = /pahtama|pa\s*hta\s*ma|ပထမ/i
 const IS_PREMIUM = /premium\s*distribution/i
 // is the Bill to written on an invoice the company chosen on the form? (nothing chosen: any of the two)

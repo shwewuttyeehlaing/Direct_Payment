@@ -645,7 +645,7 @@ export default function NewRequest() {
                   </>
                 )}
                 {/* the AI checks every invoice against these two (30-Nov-26) */}
-                {/* Bill to: filled from Expense for / Payment for - PG = Pahtama Group Distribution, PDG = Premium Distribution (07-Dec-26) */}
+                {/* Bill to: filled from Expense for / Payment for - PG = Pahtama Group, PDG = Premium Distribution (07-Dec-26) */}
                 <Field label="Bill to" required>
                   <div className="input readonly">{f.billTo || '—'}</div>
                 </Field>

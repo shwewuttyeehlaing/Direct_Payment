@@ -183,6 +183,8 @@
                      requests + request_lines: invoice_amount, pay_percent (already ran v1.25? run 01c_dp_upgrade_v126.sql)
      15-Dec-26  v1.27 Edit request: dp.reopen_request (same rule as cancel), dp.submit_request keeps the form number
                      (already ran v1.26? run 01d_dp_upgrade_v127.sql)
+     17-Dec-26  v1.28 Bill to for PG is now "Pahtama Group" (was "Pahtama Group Distribution", user)
+                     (already ran v1.27? run 01e_dp_upgrade_v128.sql)
 
    HOW TO RUN - in database processapproval (pgAdmin / DBeaver / psql), in this order:
      1. 01_dp_schema.sql          tables + functions (this file)
@@ -452,7 +454,7 @@ CREATE TABLE IF NOT EXISTS dp.requests (
     -- what (Supplier)
     payment_for         VARCHAR(3),                           -- PG | PDG
     supplier_name       TEXT,                                 -- every form type: shop(s) / company(ies) on the invoices, 'Shop A; Shop B' (AI compares)
-    bill_to             VARCHAR(100),                         -- PG = Pahtama Group Distribution, PDG = Premium Distribution (set by submit_request, v1.16); every invoice must be made out to it
+    bill_to             VARCHAR(100),                         -- PG = Pahtama Group, PDG = Premium Distribution (set by submit_request, v1.16); every invoice must be made out to it
     -- Marketing only
     principal           VARCHAR(110),
     brand               VARCHAR(210),
@@ -934,9 +936,9 @@ BEGIN
     IF r.status <> 'DRAFT' THEN RAISE EXCEPTION 'Request % is already submitted as %', p_request_id, r.form_id; END IF;
 
     -- v1.16: Bill to follows the business unit (Expense for, or Payment for on Supplier):
-    --        PG = Pahtama Group Distribution, PDG = Premium Distribution
+    --        PG = Pahtama Group, PDG = Premium Distribution
     UPDATE dp.requests
-    SET bill_to = CASE COALESCE(expense_for, payment_for) WHEN 'PG' THEN 'Pahtama Group Distribution'
+    SET bill_to = CASE COALESCE(expense_for, payment_for) WHEN 'PG' THEN 'Pahtama Group'
                                                           WHEN 'PDG' THEN 'Premium Distribution' END
     WHERE request_id = p_request_id AND COALESCE(expense_for, payment_for) IN ('PG', 'PDG');
     SELECT * INTO r FROM dp.requests WHERE request_id = p_request_id;
@@ -948,7 +950,7 @@ BEGIN
     v_missing := concat_ws(', ',
         CASE WHEN r.kind <> 'SUPPLIER' AND (r.expense_for IS NULL OR r.expense_type IS NULL) THEN 'Expense For / Expense type' END,
         CASE WHEN r.kind = 'SUPPLIER' AND r.payment_for IS NULL THEN 'Payment for' END,
-        CASE WHEN r.bill_to IS NULL OR r.bill_to NOT IN ('Pahtama Group Distribution', 'Premium Distribution') THEN 'Bill to' END,
+        CASE WHEN r.bill_to IS NULL OR r.bill_to NOT IN ('Pahtama Group', 'Premium Distribution') THEN 'Bill to' END,
         CASE WHEN r.supplier_name IS NULL OR btrim(r.supplier_name) = '' THEN 'Supplier name' END,
         -- Marketing: principal + brand + branch are on each line (v1.9); "Charged to" stays on the request
         CASE WHEN r.kind = 'MARKETING' AND r.budget_source IS NULL THEN 'Charged to' END,

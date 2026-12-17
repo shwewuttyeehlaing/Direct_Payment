@@ -74,7 +74,7 @@ export function aiRows(result, expect = {}) {
     if (!i.duplicate_of) {
       if (!i.bill_to) r.check.push('No Bill to on the invoice')
       else if (!billToMatches(i.bill_to, expect.billTo)) {
-        r.fix.push(`Bill to is “${i.bill_to}”, the form says “${expect.billTo || 'Pahtama Group Distribution or Premium Distribution'}”. Ask for a new invoice.`)
+        r.fix.push(`Bill to is “${i.bill_to}”, the form says “${expect.billTo || 'Pahtama Group or Premium Distribution'}”. Ask for a new invoice.`)
       }
       // (02-Dec-26) the Description is no longer compared with the invoice numbers
       // several suppliers allowed per request (01-Dec-26): "Shop A; Shop B"
