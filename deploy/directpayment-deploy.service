@@ -1,0 +1,8 @@
+[Unit]
+Description=Direct Payment auto deploy (pull main, build, restart)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/directpayment-deploy

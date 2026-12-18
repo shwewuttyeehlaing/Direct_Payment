@@ -1,0 +1,10 @@
+[Unit]
+Description=Check GitHub main for Direct Payment every 2 minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=2min
+Unit=directpayment-deploy.service
+
+[Install]
+WantedBy=timers.target
