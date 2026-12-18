@@ -10,6 +10,7 @@ Run these in database **processapproval**, in this order (pgAdmin, DBeaver or ps
 | `01c_dp_upgrade_v126.sql` | Only if v1.25 was already run: adds `invoice_amount` + `pay_percent` (part payment) to `requests` and `request_lines`. |
 | `01d_dp_upgrade_v127.sql` | Only if v1.26 was already run: Edit request (`dp.reopen_request`; `dp.submit_request` keeps the form number). |
 | `01e_dp_upgrade_v128.sql` | Only if v1.27 was already run: Bill to for PG = "Pahtama Group". |
+| `01f_dp_upgrade_v129.sql` | Only if v1.28 was already run: Principal + Brand optional on Supporting lines; Cashier may change the payee bank (`dp.change_line_bank` / `dp.change_request_bank`). |
 | `02_dp_starting_data.sql` | Lists, amount tiers, approvers, branches, suppliers, approval rules. Can be run again; requests are not touched. |
 | `03_dp_check_routes.sql` | Read-only check: `dp.route_preview()` vs the demo's routes. The last result must say **mismatches = 0**. |
 

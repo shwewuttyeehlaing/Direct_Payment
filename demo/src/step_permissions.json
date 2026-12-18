@@ -18,5 +18,15 @@
   { "permission": "export_all", "role": "HO account", "is_allowed": false },
   { "permission": "export_all", "role": "AR principal check", "is_allowed": false },
   { "permission": "export_all", "role": "Finance", "is_allowed": true },
-  { "permission": "export_all", "role": "Cashier", "is_allowed": true }
+  { "permission": "export_all", "role": "Cashier", "is_allowed": true },
+  { "permission": "edit_bank", "role": "REQUESTER", "is_allowed": false },
+  { "permission": "edit_bank", "role": "Department approver", "is_allowed": false },
+  { "permission": "edit_bank", "role": "Management", "is_allowed": false },
+  { "permission": "edit_bank", "role": "Account check", "is_allowed": false },
+  { "permission": "edit_bank", "role": "Branch in charge", "is_allowed": false },
+  { "permission": "edit_bank", "role": "Branch account", "is_allowed": false },
+  { "permission": "edit_bank", "role": "HO account", "is_allowed": false },
+  { "permission": "edit_bank", "role": "AR principal check", "is_allowed": false },
+  { "permission": "edit_bank", "role": "Finance", "is_allowed": false },
+  { "permission": "edit_bank", "role": "Cashier", "is_allowed": true }
 ]

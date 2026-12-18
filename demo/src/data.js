@@ -782,8 +782,8 @@ export function lineMissing(f, l) {
   const subs = subExpenseOptions(f.expenseFor, f.expenseType)
   return [
     ...(subs.length && !l.subExpense ? ['Sub expense'] : []),
-    ...(!l.principal ? ['Principal'] : []),   // Principal + Brand + Branch: required on every line (user 08-Dec-26)
-    ...(!l.brand ? ['Brand'] : []),
+    ...(f.kind === 'MARKETING' && !l.principal ? ['Principal'] : []),   // Marketing only; optional on Supporting (user 18-Dec-26)
+    ...(f.kind === 'MARKETING' && !l.brand ? ['Brand'] : []),
     ...(!l.branch ? ['Branch'] : []),
     ...(Number(l.amount) > 0 && l.currency ? [] : ['Amount']),
     ...(l.payMode === 'part' && !pctOk(l.payPct) ? ['Part %'] : []),
@@ -833,7 +833,7 @@ const xDate = (iso) => (iso ? new Date(iso).toLocaleString('sv-SE', { hour12: fa
 const stepAt = (r, role) => xDate(r.steps.find((s) => stepRole(s.role) === role && s.status === 'APPROVED')?.actedAt)
 export const EXPORT_COLUMNS = ['Form number', 'Submitted', 'Status', 'Form type', 'Branch', 'Requester', 'Position', 'Department',
   'Expense for / Payment for', 'Expense type', 'Bill to', 'Line', 'Principal', 'Brand', 'Line branch', 'Sub expense', 'GL account', 'GL changed by',
-  'Supplier', 'Payment type', 'Payee name', "Payee's bank", "Payee's bank account", 'Pay service', 'Pay phone no', 'Description',
+  'Supplier', 'Payment type', 'Payee name', "Payee's bank", "Payee's bank account", "Cashier's bank", "Cashier's bank account", 'Bank changed by', 'Pay service', 'Pay phone no', 'Description',
   'Currency', 'Amount', 'Full / Part', 'Part %', 'Request total', 'Waiting at', 'Finance approved', 'Paid', 'Reject / cancel reason', 'Copied from']
 export function exportRows(list) {
   return list.flatMap((r) => {
@@ -847,14 +847,15 @@ export function exportRows(list) {
     const pay = (x) => [x.payMode === 'part' ? 'Part' : 'Full', x.payMode === 'part' ? Number(x.payPct) || '' : '']
     if (!usesLines(r.kind)) {
       return [[...head, 1, '', '', '', '', r.glCode || '', r.glEdited ? r.glEditedBy || 'yes' : '', r.supplier || r.supplierName || '', r.paymentType || '',
-        r.payeeName || '', r.bank || '', r.bankAccount || r.bankAccountNo || '', r.payService || '', r.payPhone || '', r.description || '',
+        r.payeeName || '', r.bank || '', r.bankAccount || r.bankAccountNo || '', ...cashierBankCols(r), r.payService || '', r.payPhone || '', r.description || '',
         r.currency, Number(r.amount) || 0, ...pay(r), ...tail]]
     }
     return linesOf(r).map((l, i) => [...head, i + 1, l.principal || '', l.brand || '', l.branch ? branchName(l.branch) : '', l.subExpense || '',
       l.glCode || '', l.glEdited ? l.glEditedBy || 'yes' : '', l.supplier || '', l.paymentType || '', l.payeeName || '', l.bank || '', l.bankAccount || '',
-      l.payService || '', l.payPhone || '', l.description || '', l.currency || r.currency, Number(l.amount) || 0, ...pay(l), ...tail])
+      ...cashierBankCols(l), l.payService || '', l.payPhone || '', l.description || '', l.currency || r.currency, Number(l.amount) || 0, ...pay(l), ...tail])
   })
 }
+const cashierBankCols = (x) => [x.cashierBank || '', x.cashierBankAccount || '', x.cashierBank ? x.bankChangedBy || '' : '']
 export const EXPORT_STEP_COLUMNS = ['Form number', 'Step', 'Role', 'Approver', 'Status', 'For', 'Acted at', 'Remarks']
 export const exportStepRows = (list) => list.flatMap((r) => r.steps.map((s) => [r.formId, s.stepNo, stepRole(s.role), s.approverName,
   s.status, s.forWhat || '', xDate(s.actedAt), s.comment || '']))

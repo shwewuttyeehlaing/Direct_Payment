@@ -43,6 +43,10 @@ CREATE TABLE IF NOT EXISTS dp.requests (
     payee_name          VARCHAR(200),
     payee_bank          VARCHAR(100),
     payee_bank_account  VARCHAR(200),
+    cashier_bank        VARCHAR(100),                         -- v1.29 the Cashier's choice (NULL = pay the requester's bank)
+    cashier_bank_account VARCHAR(200),
+    bank_changed_by     VARCHAR(200),                         -- v1.29 e.g. 'Nilar (Cashier)'
+    bank_changed_at     TIMESTAMP,
     pay_service         VARCHAR(50),
     pay_phone           VARCHAR(20),
 
@@ -112,6 +116,10 @@ CREATE TABLE IF NOT EXISTS dp.request_lines (
     payee_name          VARCHAR(200),
     payee_bank          VARCHAR(100),
     payee_bank_account  VARCHAR(200),
+    cashier_bank        VARCHAR(100),                         -- v1.29 the Cashier's choice (NULL = pay the requester's bank)
+    cashier_bank_account VARCHAR(200),
+    bank_changed_by     VARCHAR(200),                         -- v1.29 e.g. 'Nilar (Cashier)'
+    bank_changed_at     TIMESTAMP,
     pay_service         VARCHAR(50),
     pay_phone           VARCHAR(20),
     description         TEXT,

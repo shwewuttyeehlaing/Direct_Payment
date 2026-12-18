@@ -264,6 +264,13 @@
 .rest-bar { display: grid; gap: 6px; margin-top: 12px; }
 .rest-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
   padding: 8px 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); font-size: 13px; }
+/* Cashier's bank choice next to the requester's (18-Dec-26) */
+.bank-choice { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.bank-choice small { display: block; width: 100%; font-weight: 400; }
+.bank-edit { display: grid; gap: 6px; min-width: 240px; max-width: 340px; font-weight: 400; }
+.bank-btns { display: flex; gap: 6px; }
+.bank-cashier { margin-top: 6px; font-size: 12px; }
+.bank-cashier .bank-choice b { color: var(--warn); }
 /* "Left to pay" tag under the status in the request lists (15-Dec-26) */
 .left-tag { display: block; margin-top: 5px; font-size: 12px; font-weight: 600; color: var(--warn, #b45309); }
 .left-tag .mono { white-space: nowrap; }

@@ -883,7 +883,8 @@ function SubExpenseLines({ f, lines, onChange, onAmountBlur, infos = [], locked 
   const invTotal = lines.reduce((s, l) => s + invoiceAmountOf(l), 0)
   const anyPart = lines.some((l) => l.payMode === 'part')
   const curs = [...new Set(lines.map((l) => l.currency))]
-  // Principal + Brand + Branch per line (02-Dec-26, like the Promotion form): required on every line (user 08-Dec-26).
+  // Principal + Brand + Branch per line (02-Dec-26, like the Promotion form). Principal + Brand: required on Marketing,
+  // optional on Supporting (user 18-Dec-26); Branch: every line.
   // Later payment: copied values are locked; a box the earlier request left empty (old data) can still be filled
   const isMkt = f.kind === 'MARKETING'
   const fixed = isMkt ? fixedPrincipalOf(f.expenseFor, f.expenseType) : null
@@ -908,14 +909,15 @@ function SubExpenseLines({ f, lines, onChange, onAmountBlur, infos = [], locked 
             <div className="grid g3">
               {(
                 <>
-                  <Field label="Principal" required>
+                  <Field label="Principal" required={isMkt}>
                     {fixed ? <div className="input readonly">{fixed.principal}</div> : (
-                      <SearchSelect value={l.principal} disabled={!f.expenseFor || (locked && !!l.principal)} options={principalOptions(f.expenseFor)}
+                      <SearchSelect value={l.principal} disabled={!f.expenseFor || (locked && !!l.principal)}
+                        options={!isMkt && l.principal ? [{ value: '', label: 'None' }, ...principalOptions(f.expenseFor)] : principalOptions(f.expenseFor)}
                         placeholder={f.expenseFor ? 'Search principal…' : 'Choose Expense For first'}
                         onChange={(principal) => { const b = brandOptions(f.expenseFor, principal); put(i, { principal, brand: b.length === 1 ? b[0] : '' }) }} />
                     )}
                   </Field>
-                  <Field label="Brand" required>
+                  <Field label="Brand" required={isMkt}>
                     {fixed ? <div className="input readonly">{fixed.brand}</div> : (
                       <SearchSelect value={l.brand} disabled={!l.principal || (locked && !!l.brand)} options={brandOptions(f.expenseFor, l.principal)}
                         placeholder={l.principal ? 'Select…' : 'Choose the principal first'} onChange={(brand) => put(i, { brand })} />

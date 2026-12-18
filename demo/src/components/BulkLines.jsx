@@ -66,13 +66,15 @@ function checkRecord(f, rec, currency) {
     if ((c.principal && norm(c.principal) !== norm(fixed.principal)) || (c.brand && norm(c.brand) !== norm(fixed.brand))) warn.push(`Principal / brand is fixed: ${fixed.principal} / ${fixed.brand}`)
   } else {
     const p = findIn(principalOptions(f.expenseFor), c.principal)
-    if (!c.principal) bad.push('Principal is empty')   // required on every line (08-Dec-26) else if (!p) bad.push(`Principal “${c.principal}” is not in the ${f.expenseFor} list`)
+    if (!c.principal) { if (isMkt || c.brand) bad.push('Principal is empty') }   // optional on Supporting (18-Dec-26)
+    else if (!p) bad.push(`Principal “${c.principal}” is not in the ${f.expenseFor} list`)
     else {
       line.principal = p
       const brands = brandOptions(f.expenseFor, p)
       const b = c.brand ? findIn(brands, c.brand) : brands.length === 1 ? brands[0] : null
-      if (!b) bad.push(c.brand ? `Brand “${c.brand}” is not a brand of ${p}` : 'Brand is empty')
-      else line.brand = b
+      if (b) line.brand = b
+      else if (c.brand) bad.push(`Brand “${c.brand}” is not a brand of ${p}`)
+      else if (isMkt) bad.push('Brand is empty')
     }
   }
   // Branch: code or name ("HO", "Yangon (Head Office)", "Yangon"); empty = the requester's branch

@@ -2,11 +2,43 @@ import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, Ban, Check, Copy, X, Paperclip, Printer, MessageSquare, Sparkles, ExternalLink, Pencil } from 'lucide-react'
 import { useDemo } from '../App'
-import { ChainTimeline, Modal, Spinner, StatusPill, useToast } from '../components/ui'
+import { ChainTimeline, Modal, SearchSelect, Spinner, StatusPill, useToast } from '../components/ui'
 import AiCheckResult, { HumanCheckPill } from '../components/AiCheck'
 import AiProgress from '../components/AiProgress'
 import useStickySide from '../components/useStickySide'
-import { KINDS, branchName, currencyName, daysSince, fmtDateTime, money, invoicePaymentsIn, canStep, glNameOf, leftToPay, usesLines, linesForAi, actsOn, stepRole, hasPart, formInvoiceAmount, invoiceAmountOf } from '../data'
+import { KINDS, branchName, currencyName, daysSince, fmtDateTime, money, invoicePaymentsIn, canStep, glNameOf, leftToPay, usesLines, linesForAi, actsOn, stepRole, hasPart, formInvoiceAmount, invoiceAmountOf, BANKS, needsBankInfo } from '../data'
+
+const acctLabel = (bank, acct) => (String(acct || '').startsWith(bank || '\u0000') ? acct : [bank, acct].filter(Boolean).join(' · '))
+
+/* Cashier's bank choice (user 18-Dec-26): our account at the requester's bank may be short, so the Cashier may pay to
+   another bank account of the payee. The requester's choice stays as it was; this box shows the Cashier's. */
+function CashierBank({ x, canEdit, onSave }) {
+  const [edit, setEdit] = useState(false)
+  const [bank, setBank] = useState('')
+  const [acct, setAcct] = useState('')
+  const cur = x.cashierBankAccount || x.bankAccount
+  if (edit) {
+    return (
+      <span className="bank-edit">
+        <SearchSelect value={bank} options={Object.keys(BANKS)} onChange={(b) => { setBank(b); const a = BANKS[b] || []; setAcct(a.length === 1 ? a[0] : '') }} />
+        <SearchSelect value={acct} options={BANKS[bank] || []} disabled={!bank} onChange={setAcct} />
+        <span className="bank-btns">
+          <button type="button" className="btn soft sm" disabled={!bank || !acct || acct === cur} onClick={() => { onSave(bank, acct); setEdit(false) }}><Check size={14} />Save</button>
+          <button type="button" className="btn ghost sm" onClick={() => setEdit(false)}><X size={14} />Cancel</button>
+        </span>
+      </span>
+    )
+  }
+  return (
+    <span className="bank-choice">
+      {x.cashierBank
+        ? <><b>{acctLabel(x.cashierBank, x.cashierBankAccount)}</b><small className="muted">{x.bankChangedBy} · {fmtDateTime(x.bankChangedAt)}</small></>
+        : <span className="muted">Same as requester</span>}
+      {canEdit && <button type="button" className="btn ghost sm" onClick={() => { setBank(x.cashierBank || x.bank || ''); setAcct(cur || ''); setEdit(true) }}>
+        <Pencil size={13} />Change</button>}
+    </span>
+  )
+}
 
 /* GL account for the step allowed to change it (08-Dec-26): shows the requester's GL; only "Edit" opens the box */
 function GlCell({ line, onSave }) {
@@ -109,6 +141,21 @@ export default function RequestDetail() {
     toast(`Line ${i + 1}: GL changed to ${glCode}`)
   }
 
+  // Cashier's bank choice (18-Dec-26): only the step allowed 'edit_bank' (Cashier); i = line index, null = Supplier form
+  const canEditBank = !!(canDecide && canStep(pending.role, 'edit_bank'))
+  const bankBox = (x) => !!x.bank && needsBankInfo(r.kind, r.branch, x.paymentType) && (!!x.cashierBank || canEditBank)
+  const saveBank = (i, bank, account) => {
+    const x = i == null ? r : lines[i]
+    const back = bank === x.bank && account === x.bankAccount          // the requester's own bank again = no Cashier choice
+    const at = new Date().toISOString(), by = `${pending.approverName} (${pending.role})`
+    const patch = back ? { cashierBank: null, cashierBankAccount: null, bankChangedBy: null, bankChangedAt: null }
+      : { cashierBank: bank, cashierBankAccount: account, bankChangedBy: by, bankChangedAt: at }
+    const comment = `${i == null ? '' : `Line ${i + 1}: `}${x.cashierBankAccount || x.bankAccount || '—'} → ${account}`
+    patchRequest(r.formId, { ...(i == null ? patch : { lines: lines.map((y, k) => (k === i ? { ...y, ...patch } : y)) }),
+      history: [...r.history, { action: 'Bank changed', by, at, comment }] })
+    toast(back ? 'Back to the requester’s bank' : `Bank changed to ${account}`)
+  }
+
   const confirm = () => {
     decide(r.formId, decision === 'APPROVE', comment.trim())
     toast(decision === 'APPROVE' ? (isCashier ? `${r.formId} marked as paid` : `${r.formId} approved`) : `${r.formId} rejected`, decision === 'APPROVE' ? 'good' : 'bad')
@@ -179,7 +226,8 @@ export default function RequestDetail() {
             {!lines && <KV k="Payment type" v={r.paymentType} />}
             {!lines && r.payService && <><KV k="Pay service" v={r.payService} /><KV k="Pay phone no" v={r.payPhone} mono /><KV k="Payee name" v={r.payeeName} /></>}
             {!lines && (r.bank || r.bankAccountNo) && <><KV k="Payee name" v={r.payeeName} />
-              <KV k="Payee's bank" v={r.bank} /><KV k="Payee's bank account" v={r.bankAccount || r.bankAccountNo} mono={!r.bankAccount} /></>}
+              <KV k="Payee's bank" v={r.bank} /><KV k="Payee's bank account" v={r.bankAccount || r.bankAccountNo} mono={!r.bankAccount} />
+              {bankBox(r) && <KV k="Cashier's bank account" v={<CashierBank x={r} canEdit={canEditBank} onSave={(b, a) => saveBank(null, b, a)} />} />}</>}
             <KV k="Currency" v={currencyName(r.currency)} /><KV k="Amount" v={money(r.amount, r.currency)} mono />
             {hasPart(r) && <KV k="Invoice amount" v={money(formInvoiceAmount(r), r.currency)} mono />}
             <KV k="Form number" v={r.formId} mono />
@@ -205,7 +253,8 @@ export default function RequestDetail() {
                         {l.glEdited && <span className="pill warn" style={{ marginLeft: 6 }} title={l.glEditedBy ? `${l.glEditedBy} · was ${l.glDefault || '—'}` : undefined}>changed</span>}
                       </td>
                       <td>{l.supplier}</td>
-                      <td className="sub">{l.paymentType}{l.bank && <small>{l.payeeName} · {String(l.bankAccount || '').startsWith(l.bank) ? l.bankAccount : `${l.bank} · ${l.bankAccount}`}</small>}
+                      <td className="sub">{l.paymentType}{l.bank && <small>{l.payeeName} · {bankBox(l) && 'Requester: '}{acctLabel(l.bank, l.bankAccount)}</small>}
+                        {bankBox(l) && <div className="bank-cashier"><span className="muted">Cashier: </span><CashierBank x={l} canEdit={canEditBank} onSave={(b, a) => saveBank(i, b, a)} /></div>}
                         {l.payService && <small>{l.payService} · <span className="mono">{l.payPhone}</span> · {l.payeeName}</small>}</td>
                       <td className="num mono">{money(l.amount, l.currency)}
                         {l.payMode === 'part' && <small className="muted" style={{ display: 'block' }}>{l.payPct}% of {money(invoiceAmountOf(l), l.currency)}</small>}</td>

@@ -185,6 +185,11 @@
                      (already ran v1.26? run 01d_dp_upgrade_v127.sql)
      17-Dec-26  v1.28 Bill to for PG is now "Pahtama Group" (was "Pahtama Group Distribution", user)
                      (already ran v1.27? run 01e_dp_upgrade_v128.sql)
+     18-Dec-26  v1.29 Principal + Brand optional on Supporting lines again (user); still required on Marketing.
+                     Cashier may pay to another bank account of the payee (user): cashier_bank, cashier_bank_account,
+                     bank_changed_by, bank_changed_at on requests + request_lines; switch edit_bank (Cashier on);
+                     dp.change_line_bank / dp.change_request_bank; the requester's choice is kept
+                     (already ran v1.28? run 01f_dp_upgrade_v129.sql)
 
    HOW TO RUN - in database processapproval (pgAdmin / DBeaver / psql), in this order:
      1. 01_dp_schema.sql          tables + functions (this file)
@@ -474,6 +479,10 @@ CREATE TABLE IF NOT EXISTS dp.requests (
     payee_name          VARCHAR(200),                         -- Bank Transfer / Cheque / Pay
     payee_bank          VARCHAR(100),
     payee_bank_account  VARCHAR(200),
+    cashier_bank        VARCHAR(100),                         -- v1.29 the Cashier's choice (NULL = pay the requester's bank)
+    cashier_bank_account VARCHAR(200),
+    bank_changed_by     VARCHAR(200),                         -- v1.29 e.g. 'Nilar (Cashier)'
+    bank_changed_at     TIMESTAMP,
     pay_service         VARCHAR(50),                          -- v1.17 Payment type 'Pay': KBZPay | WavePay | CB Pay | AYA Pay ... (dp.lists 'pay_service')
     pay_phone           VARCHAR(20),                          -- v1.17 the wallet's Myanmar mobile number, e.g. 09xxxxxxxxx
 
@@ -554,6 +563,10 @@ CREATE TABLE IF NOT EXISTS dp.request_lines (
     payee_name          VARCHAR(200),                         -- Bank Transfer / Cheque
     payee_bank          VARCHAR(100),
     payee_bank_account  VARCHAR(200),
+    cashier_bank        VARCHAR(100),                         -- v1.29 the Cashier's choice (NULL = pay the requester's bank)
+    cashier_bank_account VARCHAR(200),
+    bank_changed_by     VARCHAR(200),                         -- v1.29 e.g. 'Nilar (Cashier)'
+    bank_changed_at     TIMESTAMP,
     pay_service         VARCHAR(50),                          -- v1.17 Payment type 'Pay' (mobile wallet)
     pay_phone           VARCHAR(20),                          -- v1.17 Myanmar mobile number
     description         TEXT,
@@ -665,6 +678,12 @@ INSERT INTO dp.step_permissions (permission, role, is_allowed) VALUES
     ('export_all', 'Account check', TRUE), ('export_all', 'Branch account', FALSE), ('export_all', 'AR principal check', FALSE),
     ('export_all', 'Finance', TRUE), ('export_all', 'Cashier', TRUE),
     ('export_all', 'Branch in charge', FALSE), ('export_all', 'HO account', FALSE);
+-- v1.29 edit_bank: the Cashier may pay to another of the payee's banks (our account at the chosen bank may be short)
+INSERT INTO dp.step_permissions (permission, role, is_allowed) VALUES
+    ('edit_bank', 'REQUESTER', FALSE), ('edit_bank', 'Department approver', FALSE), ('edit_bank', 'Management', FALSE),
+    ('edit_bank', 'Account check', FALSE), ('edit_bank', 'Branch account', FALSE), ('edit_bank', 'AR principal check', FALSE),
+    ('edit_bank', 'Finance', FALSE), ('edit_bank', 'Cashier', TRUE),
+    ('edit_bank', 'Branch in charge', FALSE), ('edit_bank', 'HO account', FALSE);
     -- (v1.15: the Supplier route uses the same role names, so it needs no rows of its own)
 
 -- supplier_gl: Supplier form - the GL account of each supplier, per business unit (v1.13, 05-Dec-26).
@@ -978,8 +997,8 @@ BEGIN
                    OR l.description IS NULL OR btrim(l.description) = ''
                    OR l.amount IS NULL OR l.amount_text IS NULL
                    OR l.branch_code IS NULL                                                   -- every line (v1.9)
-                   OR l.principal IS NULL OR btrim(l.principal) = ''                         -- every line (v1.21)
-                   OR l.brand IS NULL OR btrim(l.brand) = ''
+                   OR (r.kind = 'MARKETING' AND (l.principal IS NULL OR btrim(l.principal) = ''   -- Marketing only (v1.29)
+                                              OR l.brand IS NULL OR btrim(l.brand) = ''))
                    OR (l.payment_type ~ '^(Bank Transfer|Cheque)' AND NOT (r.kind = 'MARKETING' AND r.office = 'BR')
                        AND (l.payee_name IS NULL OR l.payee_bank IS NULL OR l.payee_bank_account IS NULL))
                    OR (l.payment_type = 'Pay'                                  -- v1.17 mobile wallet
@@ -1211,6 +1230,67 @@ BEGIN
 END;
 $$;
 
+-- v1.29 change_line_bank / change_request_bank: the Cashier pays to another bank account of the payee.
+-- The requester's payee_bank / payee_bank_account stay; the Cashier's choice goes to cashier_bank / cashier_bank_account.
+-- Choosing the requester's own bank again clears the Cashier's choice. History gets a row.
+-- Example: SELECT dp.change_line_bank(7, 1, 'KBZ Bank', 'KBZ Bank · Current A/C · 0001', 'nilar@pahtama.com');
+CREATE OR REPLACE FUNCTION dp.change_line_bank(p_request_id BIGINT, p_line_no INT, p_bank VARCHAR, p_account VARCHAR, p_by_email VARCHAR)
+RETURNS VOID LANGUAGE plpgsql AS $$
+DECLARE
+    l      dp.request_lines%ROWTYPE;
+    v_by   VARCHAR;
+    v_back BOOLEAN;
+BEGIN
+    v_by := dp.acting_step(p_request_id, 'edit_bank', p_by_email);
+    SELECT * INTO l FROM dp.request_lines WHERE request_id = p_request_id AND line_no = p_line_no FOR UPDATE;
+    IF NOT FOUND THEN RAISE EXCEPTION 'Request % has no line %', p_request_id, p_line_no; END IF;
+    IF l.payment_type IS NULL OR l.payment_type !~ '^(Bank Transfer|Cheque)' THEN
+        RAISE EXCEPTION 'Line % is not paid by bank', p_line_no;
+    END IF;
+    IF btrim(COALESCE(p_bank, '')) = '' OR btrim(COALESCE(p_account, '')) = '' THEN RAISE EXCEPTION 'Bank and bank account are required'; END IF;
+    v_back := btrim(p_bank) = l.payee_bank AND btrim(p_account) = l.payee_bank_account;
+
+    UPDATE dp.request_lines
+    SET cashier_bank         = CASE WHEN v_back THEN NULL ELSE btrim(p_bank) END,
+        cashier_bank_account = CASE WHEN v_back THEN NULL ELSE btrim(p_account) END,
+        bank_changed_by      = CASE WHEN v_back THEN NULL ELSE v_by END,
+        bank_changed_at      = CASE WHEN v_back THEN NULL ELSE now() END
+    WHERE request_id = p_request_id AND line_no = p_line_no;
+
+    INSERT INTO dp.history (request_id, action, by_name, by_email, comment)
+    VALUES (p_request_id, 'Bank changed', v_by, p_by_email,
+            'Line ' || p_line_no || ': ' || COALESCE(l.cashier_bank_account, l.payee_bank_account, '-') || ' -> ' || btrim(p_account));
+    UPDATE dp.requests SET updated_at = now() WHERE request_id = p_request_id;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION dp.change_request_bank(p_request_id BIGINT, p_bank VARCHAR, p_account VARCHAR, p_by_email VARCHAR)
+RETURNS VOID LANGUAGE plpgsql AS $$
+DECLARE
+    r      dp.requests%ROWTYPE;
+    v_by   VARCHAR;
+    v_back BOOLEAN;
+BEGIN
+    v_by := dp.acting_step(p_request_id, 'edit_bank', p_by_email);
+    SELECT * INTO r FROM dp.requests WHERE request_id = p_request_id;
+    IF r.kind <> 'SUPPLIER' THEN RAISE EXCEPTION 'Request % has sub-expense lines: use dp.change_line_bank', r.form_id; END IF;
+    IF r.payment_type IS NULL OR r.payment_type !~ '^(Bank Transfer|Cheque)' THEN RAISE EXCEPTION '% is not paid by bank', r.form_id; END IF;
+    IF btrim(COALESCE(p_bank, '')) = '' OR btrim(COALESCE(p_account, '')) = '' THEN RAISE EXCEPTION 'Bank and bank account are required'; END IF;
+    v_back := btrim(p_bank) = r.payee_bank AND btrim(p_account) = r.payee_bank_account;
+
+    UPDATE dp.requests
+    SET cashier_bank         = CASE WHEN v_back THEN NULL ELSE btrim(p_bank) END,
+        cashier_bank_account = CASE WHEN v_back THEN NULL ELSE btrim(p_account) END,
+        bank_changed_by      = CASE WHEN v_back THEN NULL ELSE v_by END,
+        bank_changed_at      = CASE WHEN v_back THEN NULL ELSE now() END,
+        updated_at           = now()
+    WHERE request_id = p_request_id;
+    INSERT INTO dp.history (request_id, action, by_name, by_email, comment)
+    VALUES (p_request_id, 'Bank changed', v_by, p_by_email,
+            COALESCE(r.cashier_bank_account, r.payee_bank_account, '-') || ' -> ' || btrim(p_account));
+END;
+$$;
+
 -- v1.20 cancel_request: the requester cancels their OWN request while it is in approval and NOBODY has acted on it
 -- yet (v1.21, user 08-Dec-26: no step approved; was "not yet with the Cashier").
 -- Kept (not deleted): status CANCELLED + who / when / why, waiting steps CANCELLED, a history row.
@@ -1325,7 +1405,10 @@ SELECT r.request_id,
        CASE WHEN r.status = 'CANCELLED' THEN r.cancel_reason
             ELSE (SELECT s.remarks FROM dp.steps s WHERE s.request_id = r.request_id AND s.status = 'REJECTED' LIMIT 1)
        END                                                       AS reject_or_cancel_reason,
-       c.form_id                                                 AS copied_from
+       c.form_id                                                 AS copied_from,
+       CASE WHEN l.request_id IS NULL THEN r.cashier_bank ELSE l.cashier_bank END                 AS cashier_bank,       -- v1.29
+       CASE WHEN l.request_id IS NULL THEN r.cashier_bank_account ELSE l.cashier_bank_account END AS cashier_bank_account,
+       CASE WHEN l.request_id IS NULL THEN r.bank_changed_by ELSE l.bank_changed_by END           AS bank_changed_by
   FROM dp.requests r
   LEFT JOIN dp.request_lines l ON l.request_id = r.request_id
   LEFT JOIN dp.requests c      ON c.request_id = r.copied_from
