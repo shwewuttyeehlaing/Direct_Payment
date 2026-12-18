@@ -264,6 +264,21 @@
 .rest-bar { display: grid; gap: 6px; margin-top: 12px; }
 .rest-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
   padding: 8px 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); font-size: 13px; }
+/* request page: one card per sub-expense line (18-Dec-26) */
+.ln-list { display: grid; gap: 12px; }
+.ln-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 12px; background: var(--surface); }
+.ln-head { display: flex; align-items: flex-start; gap: 10px; }
+.ln-title { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ln-title b { font-size: 15px; }
+.ln-title small { font-style: italic; }
+.ln-amt { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; white-space: nowrap; }
+.ln-amt b { font-size: 15px; }
+.ln-bank { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); }
+.ln-bank .kv.cashier .bank-choice > b { font-size: 14px; font-weight: 650; color: var(--warn); }
+.ln-bank .kv.cashier .bank-choice > .muted { font-weight: 500; }
+.ln-card .note { margin-top: 0; }
+.ln-total { display: flex; justify-content: space-between; padding: 4px 16px 0; font-weight: 650; }
+@media (max-width: 700px) { .ln-bank { grid-template-columns: 1fr; } }
 /* Cashier's bank choice next to the requester's (18-Dec-26) */
 .bank-choice { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 .bank-choice small { display: block; width: 100%; font-weight: 400; }

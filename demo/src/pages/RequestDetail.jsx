@@ -239,30 +239,39 @@ export default function RequestDetail() {
         {lines && (
           <section className="card section">
             <h3 className="h3">Sub expenses ({lines.length})</h3>
-            <div className="line-table-wrap">
-              <table className="line-table">
-                <thead><tr><th>#</th>{isMktR && <><th>Principal</th><th>Brand</th><th>Branch</th></>}<th>Sub expense</th><th>GL</th><th>Supplier</th><th>Payment</th><th className="num">Amount</th></tr></thead>
-                <tbody>
-                  {lines.map((l, i) => (
-                    <tr key={l.id || i}>
-                      <td className="muted">{i + 1}</td>
-                      {isMktR && <><td>{l.principal || (r.kind === 'MARKETING' && r.principal) || '—'}</td><td>{l.brand || '—'}</td><td>{l.branch ? branchName(l.branch) : '—'}</td></>}
-                      <td className="sub">{l.subExpense || '—'}<small>{l.description}</small><small className="words">{l.amountText}</small></td>
-                      <td className="mono">
-                        {canEditGl ? <GlCell line={l} onSave={(code) => saveGl(i, code)} /> : (l.glCode || '—')}
-                        {l.glEdited && <span className="pill warn" style={{ marginLeft: 6 }} title={l.glEditedBy ? `${l.glEditedBy} · was ${l.glDefault || '—'}` : undefined}>changed</span>}
-                      </td>
-                      <td>{l.supplier}</td>
-                      <td className="sub">{l.paymentType}{l.bank && <small>{l.payeeName} · {bankBox(l) && 'Requester: '}{acctLabel(l.bank, l.bankAccount)}</small>}
-                        {bankBox(l) && <div className="bank-cashier"><span className="muted">Cashier: </span><CashierBank x={l} canEdit={canEditBank} onSave={(b, a) => saveBank(i, b, a)} /></div>}
-                        {l.payService && <small>{l.payService} · <span className="mono">{l.payPhone}</span> · {l.payeeName}</small>}</td>
-                      <td className="num mono">{money(l.amount, l.currency)}
-                        {l.payMode === 'part' && <small className="muted" style={{ display: 'block' }}>{l.payPct}% of {money(invoiceAmountOf(l), l.currency)}</small>}</td>
-                    </tr>
-                  ))}
-                </tbody>
-                <tfoot><tr><td colSpan={isMktR ? 8 : 5}>Total</td><td className="num mono">{money(r.amount, r.currency)}</td></tr></tfoot>
-              </table>
+            {/* one card per line (user 18-Dec-26): labelled boxes instead of a 9-column table, nothing cut off */}
+            <div className="ln-list">
+              {lines.map((l, i) => (
+                <div key={l.id || i} className="ln-card">
+                  <div className="ln-head">
+                    <span className="line-no">{i + 1}</span>
+                    <div className="ln-title"><b>{l.subExpense || '—'}</b><small className="muted">{l.amountText}</small></div>
+                    <div className="ln-amt"><b className="mono">{money(l.amount, l.currency)}</b>
+                      {l.payMode === 'part' && <small className="muted">{l.payPct}% of {money(invoiceAmountOf(l), l.currency)}</small>}</div>
+                  </div>
+                  <div className="kv-grid">
+                    {isMktR && <><KV k="Principal" v={l.principal || (r.kind === 'MARKETING' && r.principal)} /><KV k="Brand" v={l.brand} />
+                      <KV k="Branch" v={l.branch ? branchName(l.branch) : ''} /></>}
+                    <KV k="GL account" v={<>
+                      {canEditGl ? <GlCell line={l} onSave={(code) => saveGl(i, code)} /> : <span className="mono">{l.glCode || '—'}</span>}
+                      {l.glEdited && <span className="pill warn" style={{ marginLeft: 6 }} title={l.glEditedBy ? `${l.glEditedBy} · was ${l.glDefault || '—'}` : undefined}>changed</span>}
+                    </>} />
+                    <KV k="Supplier" v={l.supplier} />
+                    <KV k="Payment type" v={l.paymentType} />
+                    {l.payeeName && <KV k="Payee name" v={l.payeeName} />}
+                    {l.payService && <><KV k="Pay service" v={l.payService} /><KV k="Pay phone no" v={l.payPhone} mono /></>}
+                  </div>
+                  {l.bank && (
+                    <div className="ln-bank">
+                      <div className="kv"><span>{bankBox(l) ? "Requester's bank account" : "Payee's bank account"}</span><b>{acctLabel(l.bank, l.bankAccount)}</b></div>
+                      {bankBox(l) && <div className="kv cashier"><span>Cashier's bank account</span>
+                        <b><CashierBank x={l} canEdit={canEditBank} onSave={(b, a) => saveBank(i, b, a)} /></b></div>}
+                    </div>
+                  )}
+                  {l.description && <div className="note"><MessageSquare size={15} />{l.description}</div>}
+                </div>
+              ))}
+              <div className="ln-total"><span>Total</span><b className="mono">{money(r.amount, r.currency)}</b></div>
             </div>
           </section>
         )}
